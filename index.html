@@ -9,15 +9,15 @@
   <style>
     :root {
       --bg: #090b0e;
-      --surface: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.09);
+      --surface: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f3f5f8;
       --muted: #98a1b2;
       --accent: #c8ff3d;
+      --danger: #ff6b6b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -32,7 +32,7 @@
     }
 
     .wrap {
-      width: min(1040px, 100% - 40px);
+      width: min(980px, 100% - 32px);
       margin: 0 auto;
     }
 
@@ -40,10 +40,10 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(9, 11, 14, 0.72);
+      background: rgba(9, 11, 14, 0.8);
       border-bottom: 1px solid var(--border);
     }
 
@@ -51,19 +51,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 12px 18px;
+      padding: 12px 0;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
       letter-spacing: -0.02em;
       font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .brand img {
@@ -73,25 +74,119 @@
       display: block;
     }
 
-    .nav-links {
+    .tabs {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .tab-link {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
       text-decoration: none;
-      transition: color 0.18s ease;
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .tab-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-link.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .tab-official {
+      border-color: rgba(200, 255, 61, 0.35);
+      color: var(--text);
+      background: rgba(200, 255, 61, 0.07);
+    }
+
+    .tab-official:hover,
+    .tab-official.active {
+      background: rgba(200, 255, 61, 0.16);
+      border-color: rgba(200, 255, 61, 0.65);
+    }
+
+    .bang {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #090b0e;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(200, 255, 61, 0.55);
+      animation: pulseBang 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBang {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b0d10;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Hero */
-    .hero {
-      padding: 96px 0 72px;
-    }
+    .hero { padding: 72px 0 40px; }
 
     .badge {
       display: inline-flex;
@@ -103,7 +198,7 @@
       border: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .dot {
@@ -115,36 +210,42 @@
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4.4rem);
-      line-height: 1.06;
+      font-size: clamp(2.25rem, 6.5vw, 4.1rem);
+      line-height: 1.07;
       letter-spacing: -0.04em;
       max-width: 720px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero p {
-      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
       color: var(--muted);
       max-width: 560px;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
+      appearance: none;
+      border: 0;
+      font: inherit;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
-      border-radius: 12px;
+      gap: 8px;
+      padding: 13px 20px;
+      min-height: 46px;
+      border-radius: 13px;
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -162,50 +263,112 @@
       border: 1px solid var(--border);
     }
 
-    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+    /* Callout Banner on Home */
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      margin: 12px 0 40px;
+      border-radius: 18px;
+      border: 1px solid rgba(200, 255, 61, 0.35);
+      background: rgba(200, 255, 61, 0.06);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .alert-banner:hover {
+      border-color: rgba(200, 255, 61, 0.65);
+      background: rgba(200, 255, 61, 0.1);
+    }
+
+    .alert-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .alert-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #090b0e;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .alert-banner strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .alert-banner span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
 
     /* Sections */
-    section { padding: 48px 0; }
+    section { padding: 34px 0; }
 
     .section-label {
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 600;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     h2 {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
       letter-spacing: -0.03em;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 22px;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
     .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
+      font-size: 1.04rem;
+      margin-bottom: 6px;
       letter-spacing: -0.01em;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     .project-card {
@@ -213,7 +376,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 14px;
     }
 
     .project-tag {
@@ -221,53 +384,129 @@
       border-radius: 999px;
       border: 1px solid rgba(200, 255, 61, 0.35);
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
-    /* Contact & Footer */
-    .contact-card {
+    /* Official Tab */
+    .official-head {
+      padding: 52px 0 24px;
+    }
+
+    .official-head p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      margin-top: 10px;
+    }
+
+    .channels-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .channel-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .mail-link {
-      color: var(--text);
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(200, 255, 61, 0.5);
-      padding-bottom: 2px;
+      color: var(--text);
+      min-height: 68px;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .mail-link:hover { color: var(--accent); }
+    .channel-card:hover {
+      border-color: rgba(200, 255, 61, 0.48);
+      background: rgba(255, 255, 255, 0.07);
+    }
 
-    .socials {
-      margin-top: 16px;
+    .channel-info {
+      min-width: 0;
+    }
+
+    .channel-name {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .channel-handle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+
+    .verified-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #090b0e;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .warning-box {
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(255, 107, 107, 0.08);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      margin-bottom: 24px;
+    }
+
+    .warning-title {
+      color: #ff9c9c;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-box p {
+      color: #f3d6d6;
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .fake-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .social-note {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .fake-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      color: #ffb8b8;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     footer {
-      margin-top: 56px;
-      padding: 28px 0 42px;
+      margin-top: 48px;
+      padding: 24px 0 40px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -278,97 +517,401 @@
 
     footer a:hover { color: var(--text); }
 
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .grid-3 { grid-template-columns: 1fr; }
-      .hero { padding: 64px 0 48px; }
-      .nav-links { gap: 14px; font-size: 0.86rem; }
+      .hero { padding: 48px 0 28px; }
+      .official-head { padding: 36px 0 20px; }
+      .nav { flex-wrap: wrap; gap: 10px; }
+      .brand { order: 1; }
+      .lang-switch { order: 2; }
+      .tabs {
+        order: 3;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        gap: 6px;
+      }
+      .tab-link {
+        font-size: 0.84rem;
+        padding: 8px 12px;
+      }
+      .actions .btn {
+        flex: 1 1 100%;
+      }
+      .alert-banner {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">
+      <a class="brand" href="#home" data-tab="home">
         <img src="logo.svg" alt="SmugYard logo" />
         <span>SmugYard</span>
       </a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#games">Games</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="#contact">Contact</a>
+
+      <nav class="tabs" aria-label="Navigation">
+        <a class="tab-link" href="#home" data-tab="home" data-i18n="nav_home">Home</a>
+        <a class="tab-link tab-official" href="#official" data-tab="official">
+          <span data-i18n="nav_official">Official</span>
+          <span class="bang" aria-hidden="true">!</span>
+        </a>
+        <a class="tab-link" href="privacy.html" data-i18n="nav_privacy">Privacy</a>
       </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="de">DE</button>
+        <button class="lang-btn" type="button" data-lang="uk">UK</button>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="badge">
-        <span class="dot"></span>
-        <span>Independent Mobile Game Studio</span>
-      </div>
-      <h1>Small games.<br />Sharp feel.</h1>
-      <p>SmugYard builds clean, fast-paced 2D games for Android — lightweight, responsive, and designed without visual clutter.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#games">Upcoming Releases</a>
-        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
-      </div>
-    </section>
+    <!-- HOME TAB -->
+    <div id="view-home" class="view active">
+      <section class="hero">
+        <div class="badge">
+          <span class="dot"></span>
+          <span data-i18n="badge">Independent Mobile Game Studio</span>
+        </div>
+        <h1 data-i18n-html="hero_title">Small games.<br />Sharp feel.</h1>
+        <p data-i18n="hero_desc">SmugYard builds clean, fast-paced 2D games for Android — lightweight, responsive, and designed without visual clutter.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-tab="official">
+            <span class="bang" aria-hidden="true" style="box-shadow:none;animation:none;">!</span>
+            <span data-i18n="cta_official">Official Channels</span>
+          </button>
+          <a class="btn btn-ghost" href="#games" data-i18n="cta_games">Games</a>
+        </div>
+      </section>
 
-    <section id="about">
-      <div class="section-label">Philosophy</div>
-      <h2>How we build</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Instant Pickup</h3>
-          <p>Tight controls and clear goals from the first second — no slow intros or bloated menus.</p>
+      <a class="alert-banner" href="#official" data-tab="official">
+        <div class="alert-banner-left">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <div>
+            <strong data-i18n="banner_title">Check our only official accounts</strong>
+            <span data-i18n="banner_desc">We are NOT on X, TikTok, or Instagram. Tap to see verified links.</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Minimal Visuals</h3>
-          <p>High-contrast, distraction-free UI and crisp 2D motion that run smoothly on any device.</p>
-        </div>
-        <div class="card">
-          <h3>Privacy Respect</h3>
-          <p>No unnecessary permissions or hidden junk. Every app links to a clear privacy policy.</p>
-        </div>
-      </div>
-    </section>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
 
-    <section id="games">
-      <div class="section-label">Releases</div>
-      <h2>Games</h2>
-      <div class="card project-card">
-        <div>
-          <h3>Project 01 — Unannounced</h3>
-          <p>Our debut 2D Android arcade title is currently in early prototyping.</p>
+      <section id="about">
+        <div class="section-label" data-i18n="about_label">Philosophy</div>
+        <h2 data-i18n="about_title">How we build</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-i18n="c1_title">Instant Pickup</h3>
+            <p data-i18n="c1_desc">Tight controls and clear goals from the first second — no slow intros or bloated menus.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="c2_title">Minimal Visuals</h3>
+            <p data-i18n="c2_desc">High-contrast, distraction-free UI and crisp 2D motion that run smoothly on any device.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="c3_title">Privacy Respect</h3>
+            <p data-i18n="c3_desc">No unnecessary permissions or hidden junk. Every app links to a clear privacy policy.</p>
+          </div>
         </div>
-        <span class="project-tag">IN DEVELOPMENT</span>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact">
-      <div class="section-label">Contact</div>
-      <div class="card contact-card">
-        <div>
-          <h3>Say hello</h3>
-          <p>For support, feedback, or inquiries regarding SmugYard releases.</p>
+      <section id="games">
+        <div class="section-label" data-i18n="games_label">Releases</div>
+        <h2 data-i18n="games_title">Games</h2>
+        <div class="card project-card">
+          <div>
+            <h3 data-i18n="p1_title">Project 01 — Unannounced</h3>
+            <p data-i18n="p1_desc">Our debut 2D Android arcade title is currently in early prototyping.</p>
+          </div>
+          <span class="project-tag" data-i18n="p1_tag">IN DEVELOPMENT</span>
         </div>
-        <a class="mail-link" href="mailto:smugyard@gmail.com">smugyard@gmail.com</a>
+      </section>
+    </div>
+
+    <!-- OFFICIAL CHANNELS TAB -->
+    <div id="view-official" class="view">
+      <div class="official-head">
+        <div class="badge" style="border-color: rgba(200,255,61,0.4); color: var(--text);">
+          <span class="bang" aria-hidden="true" style="box-shadow:none;animation:none;">!</span>
+          <span data-i18n="off_badge">Important notice</span>
+        </div>
+        <h1 data-i18n="off_title">Only Official Accounts</h1>
+        <p data-i18n="off_desc">SmugYard only uses the links listed below. Always check this page before trusting any account using our name.</p>
       </div>
-      <div class="socials">
-        <a class="btn btn-ghost" href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <!-- Uncomment after registering each account:
-        <a class="btn btn-ghost" href="https://smugyard.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer">YouTube</a>
+
+      <div class="channels-list">
+        <a class="channel-card" href="https://smugyard.github.io">
+          <div class="channel-info">
+            <div class="channel-name">
+              <span data-i18n="ch_site">Website</span>
+              <span class="verified-pill" data-i18n="pill_main">Main</span>
+            </div>
+            <div class="channel-handle">https://smugyard.github.io</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="channel-card" href="mailto:smugyard@gmail.com">
+          <div class="channel-info">
+            <div class="channel-name" data-i18n="ch_email">Email</div>
+            <div class="channel-handle">smugyard@gmail.com</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="channel-card" href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer">
+          <div class="channel-info">
+            <div class="channel-name">YouTube</div>
+            <div class="channel-handle">@smugyard</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="channel-card" href="https://smugyard.itch.io" target="_blank" rel="noopener noreferrer">
+          <div class="channel-info">
+            <div class="channel-name">itch.io</div>
+            <div class="channel-handle">smugyard.itch.io</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="channel-card" href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">
+          <div class="channel-info">
+            <div class="channel-name">GitHub</div>
+            <div class="channel-handle">github.com/smugyard</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <!-- Коли скажеш посилання на Telegram — розкоментуємо цей блок:
+        <a class="channel-card" href="https://t.me/TVIY_KANAL" target="_blank" rel="noopener noreferrer">
+          <div class="channel-info">
+            <div class="channel-name">Telegram</div>
+            <div class="channel-handle">@TVIY_KANAL</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
         -->
       </div>
-      <p class="social-note">Official SmugYard accounts are listed only on this page. Any unlisted profiles are not affiliated with us.</p>
-    </section>
+
+      <div class="warning-box">
+        <div class="warning-title">
+          <span aria-hidden="true">!</span>
+          <span data-i18n="warn_title">Platforms we do NOT use</span>
+        </div>
+        <p data-i18n="warn_desc">We do not have accounts on these platforms. Any profile with the name SmugYard (or something similar) there is not ours.</p>
+        <div class="fake-tags">
+          <span class="fake-tag">✕ X (Twitter)</span>
+          <span class="fake-tag">✕ TikTok</span>
+          <span class="fake-tag">✕ Instagram</span>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" type="button" data-tab="home" data-i18n="back_home">&larr; Back to Home</button>
+    </div>
 
     <footer>
-      <span>&copy; 2026 SmugYard. All rights reserved.</span>
-      <a href="privacy.html">Privacy Policy</a>
+      <span data-i18n="footer_copy">&copy; 2026 SmugYard. All rights reserved.</span>
+      <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
     </footer>
   </main>
+
+  <script>
+    const i18n = {
+      en: {
+        meta_title: "SmugYard — Independent Mobile Games",
+        meta_desc: "SmugYard is an independent studio crafting crisp, minimal 2D mobile games.",
+        nav_home: "Home",
+        nav_official: "Official",
+        nav_privacy: "Privacy",
+        badge: "Independent Mobile Game Studio",
+        hero_title: "Small games.<br />Sharp feel.",
+        hero_desc: "SmugYard builds clean, fast-paced 2D games for Android — lightweight, responsive, and designed without visual clutter.",
+        cta_official: "Official Channels",
+        cta_games: "Games",
+        banner_title: "Check our only official accounts",
+        banner_desc: "We are NOT on X, TikTok, or Instagram. Tap to see verified links.",
+        about_label: "Philosophy",
+        about_title: "How we build",
+        c1_title: "Instant Pickup",
+        c1_desc: "Tight controls and clear goals from the first second — no slow intros or bloated menus.",
+        c2_title: "Minimal Visuals",
+        c2_desc: "High-contrast, distraction-free UI and crisp 2D motion that run smoothly on any device.",
+        c3_title: "Privacy Respect",
+        c3_desc: "No unnecessary permissions or hidden junk. Every app links to a clear privacy policy.",
+        games_label: "Releases",
+        games_title: "Games",
+        p1_title: "Project 01 — Unannounced",
+        p1_desc: "Our debut 2D Android arcade title is currently in early prototyping.",
+        p1_tag: "IN DEVELOPMENT",
+        off_badge: "Important notice",
+        off_title: "Only Official Accounts",
+        off_desc: "SmugYard only uses the links listed below. Always check this page before trusting any account using our name.",
+        ch_site: "Website",
+        pill_main: "Main",
+        ch_email: "Email",
+        warn_title: "Platforms we do NOT use",
+        warn_desc: "We do not have accounts on these platforms. Any profile with the name SmugYard (or something similar) there is not ours.",
+        back_home: "← Back to Home",
+        footer_copy: "© 2026 SmugYard. All rights reserved.",
+        footer_privacy: "Privacy Policy"
+      },
+      de: {
+        meta_title: "SmugYard — Unabhängige Mobile-Games",
+        meta_desc: "SmugYard ist ein unabhängiges Studio für klare, schnelle 2D-Mobile-Games.",
+        nav_home: "Start",
+        nav_official: "Offiziell",
+        nav_privacy: "Datenschutz",
+        badge: "Unabhängiges Mobile-Game-Studio",
+        hero_title: "Kleine Spiele.<br />Präzises Gefühl.",
+        hero_desc: "SmugYard entwickelt klare, schnelle 2D-Spiele für Android — leichtgewichtig, direkt und ohne visuellen Ballast.",
+        cta_official: "Offizielle Kanäle",
+        cta_games: "Spiele",
+        banner_title: "Unsere einzigen offiziellen Kanäle",
+        banner_desc: "Wir sind NICHT auf X, TikTok oder Instagram. Tippen für verifizierte Links.",
+        about_label: "Philosophie",
+        about_title: "Wie wir bauen",
+        c1_title: "Sofort drin",
+        c1_desc: "Direkte Steuerung und klare Ziele ab der ersten Sekunde — ohne lange Intros oder überladene Menüs.",
+        c2_title: "Minimalistische Optik",
+        c2_desc: "Kontrastreiches, ablenkungsfreies UI und flüssige 2D-Animationen, die auf jedem Gerät sauber laufen.",
+        c3_title: "Datenschutz mit Respekt",
+        c3_desc: "Keine unnötigen Berechtigungen oder versteckter Ballast. Jede App verlinkt auf eine klare Datenschutzerklärung.",
+        games_label: "Releases",
+        games_title: "Spiele",
+        p1_title: "Project 01 — Noch geheim",
+        p1_desc: "Unser erstes 2D-Arcade-Spiel für Android befindet sich aktuell im frühen Prototyping.",
+        p1_tag: "IN ENTWICKLUNG",
+        off_badge: "Wichtiger Hinweis",
+        off_title: "Einzige offizielle Konten",
+        off_desc: "SmugYard nutzt ausschließlich die unten genannten Links. Prüfe immer diese Seite, bevor du einem Profil mit unserem Namen vertraust.",
+        ch_site: "Website",
+        pill_main: "Hauptseite",
+        ch_email: "E-Mail",
+        warn_title: "Plattformen, die wir NICHT nutzen",
+        warn_desc: "Auf diesen Plattformen haben wir keine Konten. Jedes Profil namens SmugYard (oder ähnlich) gehört dort nicht zu uns.",
+        back_home: "← Zurück zur Startseite",
+        footer_copy: "© 2026 SmugYard. Alle Rechte vorbehalten.",
+        footer_privacy: "Datenschutzerklärung"
+      },
+      uk: {
+        meta_title: "SmugYard — Незалежні мобільні ігри",
+        meta_desc: "SmugYard — незалежна студія, що створює чисті й динамічні 2D-ігри для Android.",
+        nav_home: "Головна",
+        nav_official: "Офіційні",
+        nav_privacy: "Приватність",
+        badge: "Незалежна студія мобільних ігор",
+        hero_title: "Малі ігри.<br />Чітке відчуття.",
+        hero_desc: "SmugYard робить акуратні й швидкі 2D-ігри для Android — легкі, чутливі до керування та без візуального шуму.",
+        cta_official: "Офіційні канали",
+        cta_games: "Ігри",
+        banner_title: "Перевірте наші єдині офіційні акаунти",
+        banner_desc: "Нас НЕМАЄ в X, TikTok чи Instagram. Натисніть, щоб побачити всі посилання.",
+        about_label: "Підхід",
+        about_title: "Як ми робимо ігри",
+        c1_title: "З першої секунди",
+        c1_desc: "Чітке керування й зрозуміла мета одразу на старті — без довгих вступів і зайвих меню.",
+        c2_title: "Мінімалізм",
+        c2_desc: "Контрастний інтерфейс без відволікань і плавна 2D-анімація на будь-якому пристрої.",
+        c3_title: "Повага до приватності",
+        c3_desc: "Жодних зайвих дозволів і сміття. Кожна гра має посилання на зрозумілу політику конфіденційності.",
+        games_label: "Релізи",
+        games_title: "Ігри",
+        p1_title: "Project 01 — Без анонсу",
+        p1_desc: "Наша перша 2D-аркада для Android зараз на етапі раннього прототипу.",
+        p1_tag: "У РОЗРОБЦІ",
+        off_badge: "Важлива інформація",
+        off_title: "Тільки офіційні акаунти",
+        off_desc: "SmugYard використовує лише посилання нижче. Завжди перевіряйте цю сторінку перед тим, як довіряти будь-якому профілю з нашою назвою.",
+        ch_site: "Сайт",
+        pill_main: "Головний",
+        ch_email: "Пошта",
+        warn_title: "Соцмережі, яких у нас НЕМАЄ",
+        warn_desc: "У нас немає акаунтів на цих платформах. Будь-який профіль SmugYard (або схожий) там — не наш.",
+        back_home: "← На головну",
+        footer_copy: "© 2026 SmugYard. Усі права захищено.",
+        footer_privacy: "Політика конфіденційності"
+      }
+    };
+
+    function setTab(tab, updateHash = true) {
+      const target = tab === "official" ? "official" : "home";
+      document.getElementById("view-home").classList.toggle("active", target === "home");
+      document.getElementById("view-official").classList.toggle("active", target === "official");
+
+      document.querySelectorAll(".tab-link[data-tab]").forEach((el) => {
+        const isActive = el.getAttribute("data-tab") === target;
+        el.classList.toggle("active", isActive);
+        if (isActive) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
+      });
+
+      if (updateHash) {
+        const nextHash = target === "official" ? "#official" : "#home";
+        if (location.hash !== nextHash) history.pushState(null, "", nextHash);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncTabFromHash() {
+      if (location.hash === "#official") setTab("official", false);
+      else setTab("home", false);
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        setTab(el.getAttribute("data-tab"));
+      });
+    });
+    window.addEventListener("hashchange", syncTabFromHash);
+    window.addEventListener("popstate", syncTabFromHash);
+
+    function setLang(lang) {
+      if (!i18n[lang]) lang = "en";
+      const dict = i18n[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.meta_title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", dict.meta_desc);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      try { localStorage.setItem("smugyard_lang", lang); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
+    });
+
+    let initialLang = "en";
+    try {
+      const saved = localStorage.getItem("smugyard_lang");
+      if (saved && i18n[saved]) {
+        initialLang = saved;
+      } else {
+        const browser = (navigator.language || "en").toLowerCase();
+        if (browser.startsWith("uk")) initialLang = "uk";
+        else if (browser.startsWith("de")) initialLang = "de";
+      }
+    } catch (_) {}
+
+    setLang(initialLang);
+    syncTabFromHash();
+  </script>
 </body>
 </html>
