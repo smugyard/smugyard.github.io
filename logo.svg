@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171B24" />
+      <stop offset="100%" stop-color="#090B0E" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#C8FF3D" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="softGlow" cx="35%" cy="22%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#C6CDD8" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="2.5" />
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#softGlow)" />
+
+  
+  <g fill="none" stroke="url(#inkGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 222 194 H 170 A 31 31 0 0 0 170 256 H 194 A 31 31 0 0 1 194 318 H 142" />
+    <path d="M 281 194 L 327 258 L 373 194 M 327 258 V 318" />
+  </g>
+
+  
+  <circle cx="374" cy="318" r="24" fill="#C8FF3D" opacity="0.18" />
+  <circle cx="374" cy="318" r="13" fill="#C8FF3D" />
+</svg>
