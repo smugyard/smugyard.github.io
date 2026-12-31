@@ -1,872 +1,2315 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111d">
-  <meta name="description" content="SmugYard is an independent game studio building responsive 2D mobile games, seasonal worlds and a long-term path from offline play to shared online experiences.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="SmugYard — Independent Game Studio">
-  <meta property="og:description" content="A world in the making. Explore the studio, Project 01 and the Winter Edition.">
-  <meta property="og:url" content="https://smugyard.github.io/">
-  <title>SmugYard — Independent Game Studio</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="robots" content="noindex, follow" />
+  <title>SmugYard — Temporary Maintenance &amp; New Year Update</title>
+  <meta name="description" content="SmugYard is temporarily undergoing improvements over the New Year holidays. Follow our official channels for updates." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
-      color-scheme: dark;
-      --night: #07111d;
-      --night-2: #0a1928;
-      --night-3: #10263a;
-      --ice: #eaf5fb;
-      --ice-2: #c9e2ef;
-      --muted: #9eb4c3;
-      --muted-2: #6f8798;
-      --line: rgba(209,235,248,.15);
-      --line-bright: rgba(220,243,255,.28);
-      --blue: #a8d8ef;
-      --blue-bright: #d7f0ff;
-      --accent: #c9e9fa;
-      --warm: #e5cda9;
-      --red: #d75c50;
-      --max: 1440px;
-      --pad: clamp(22px, 5.2vw, 82px);
-      --header: 76px;
-      --ease: cubic-bezier(.2,.8,.2,1);
-      --display: "Arial Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --body: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --black: #050505;
+      --surface: #0b0b0d;
+      --surface-2: #121215;
+      --line: rgba(255, 255, 255, 0.13);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --ink: #f4f3ef;
+      --muted: #a9a8a2;
+      --dim: #7c7b75;
+      --paper: #f2f1ec;
+      --paper-ink: #0b0b0c;
+      --paper-muted: #4b4a46;
+      --paper-line: rgba(11, 11, 12, 0.14);
+      --signal: #d63220;
+      --signal-hover: #bc2615;
+      --signal-soft: rgba(214, 50, 32, 0.11);
+      --amber: #e2a43b;
+
+      --font-display: "Helvetica Neue", Helvetica, "Arial Nova", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --pad-x: clamp(20px, 4.5vw, 64px);
+      --max-w: 1520px;
+      --nav-h: 66px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 22px);background:var(--night);-webkit-text-size-adjust:100%;overflow-x:clip}
-    body{margin:0;background:var(--night);color:var(--ice);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-    body.menu-open{overflow:hidden}
-    ::selection{background:#d6effb;color:#07111d}
-    a{color:inherit}
-    button{font:inherit}
-    button:focus-visible,a:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px}
-    .skip-link{position:fixed;z-index:500;top:10px;left:10px;padding:10px 14px;background:var(--ice);color:var(--night);transform:translateY(-160%);transition:transform .2s}
-    .skip-link:focus{transform:translateY(0)}
-    .shell{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--pad)}
-    .mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font:10px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-    .eyebrow::before{content:"";width:25px;height:1px;background:currentColor;opacity:.8}
-    .section-pad{padding-block:clamp(88px,11vw,160px)}
-    .progress{position:fixed;z-index:200;inset:0 auto auto 0;height:2px;width:0;background:linear-gradient(90deg,#7ab7d6,#e2f5ff);box-shadow:0 0 15px #8acbea;pointer-events:none}
-    .header{position:fixed;z-index:150;inset:0 0 auto;height:var(--header);background:rgba(5,15,25,.55);border-bottom:1px solid rgba(217,240,251,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background .35s,border-color .35s}
-    .header.scrolled{background:rgba(5,15,25,.91);border-color:var(--line)}
-    .header-inner{height:100%;max-width:var(--max);padding-inline:var(--pad);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-    .brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(153,213,241,.24))}
-    .brand-name{font:700 13px/1 var(--display);letter-spacing:.19em;text-transform:uppercase}
-    .brand-name span{display:block;color:#a6c2d3;font:8px/1.5 var(--mono);letter-spacing:.22em;margin-top:5px}
-    .nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,36px)}
-    .nav a,.nav button{position:relative;padding:10px 0;border:0;background:none;color:#b1c3ce;text-decoration:none;font-size:12px;letter-spacing:.025em;cursor:pointer;transition:color .25s}
-    .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:var(--blue-bright);transition:right .35s var(--ease)}
-    .nav a:hover,.nav button:hover{color:white}
-    .nav a:hover::after{right:0}
-    .header-actions{display:flex;align-items:center;gap:12px}
-    .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-    .lang-switch button{border:0;background:transparent;color:#8da5b5;border-radius:999px;padding:6px 8px;font:9px/1 var(--mono);cursor:pointer;transition:all .2s}
-    .lang-switch button.active{background:rgba(216,240,252,.16);color:#f4fbff}
-    .header-cta{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid rgba(213,239,250,.34);border-radius:999px;color:#e9f7ff;text-decoration:none;font-size:11px;transition:background .25s,border .25s,transform .25s}
-    .header-cta:hover{background:rgba(205,235,248,.12);border-color:rgba(213,239,250,.7);transform:translateY(-1px)}
-    .header-cta i{width:6px;height:6px;border-radius:50%;background:#a7e4c4;box-shadow:0 0 10px #80d5a5}
-    .menu-button{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;color:white;align-items:center;justify-content:center;cursor:pointer}
-    .menu-button span,.menu-button span::after{display:block;width:16px;height:1px;background:#eaf5fb;content:"";transition:transform .25s}
-    .menu-button span::after{transform:translateY(5px)}
-    .menu-button[aria-expanded="true"] span{transform:rotate(45deg)}
-    .menu-button[aria-expanded="true"] span::after{transform:rotate(-90deg)}
-    .mobile-menu{display:none}
 
-    /* HERO — a quiet, cinematic winter landscape */
-    .hero{position:relative;min-height:min(900px,100svh);min-height:max(760px,100svh);display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 68% 34%,rgba(54,116,151,.36),transparent 30%),radial-gradient(ellipse at 20% 75%,rgba(19,66,99,.3),transparent 36%),linear-gradient(155deg,#081523 0%,#102b40 48%,#07111d 100%);isolation:isolate}
-    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(196,228,245,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(196,228,245,.025) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-    .hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:1;background:linear-gradient(0deg,#07111d 0%,rgba(7,17,29,.65) 32%,transparent 100%);pointer-events:none}
-    #snowCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.85}
-    .aurora{position:absolute;z-index:0;top:7%;right:-10%;width:75%;height:52%;filter:blur(34px);opacity:.42;transform:rotate(-15deg);background:linear-gradient(110deg,transparent 10%,rgba(102,194,182,.07) 28%,rgba(116,202,198,.25) 39%,rgba(112,177,223,.15) 52%,transparent 75%);clip-path:polygon(0 35%,22% 12%,43% 24%,64% 0,100% 24%,90% 62%,63% 45%,41% 76%,17% 58%);animation:aurora 18s ease-in-out infinite alternate}
-    @keyframes aurora{from{transform:translate3d(-2%,0,0) rotate(-17deg) scale(1)}to{transform:translate3d(3%,8%,0) rotate(-8deg) scale(1.12)}}
-    .hero-stars{position:absolute;inset:0;z-index:0;background-image:radial-gradient(1px 1px at 12% 20%,rgba(255,255,255,.9) 50%,transparent 70%),radial-gradient(1.5px 1.5px at 38% 12%,rgba(224,243,255,.7) 50%,transparent 70%),radial-gradient(1px 1px at 73% 18%,rgba(255,255,255,.8) 50%,transparent 70%),radial-gradient(1px 1px at 87% 43%,rgba(255,255,255,.8) 50%,transparent 70%),radial-gradient(1px 1px at 61% 58%,rgba(255,255,255,.7) 50%,transparent 70%),radial-gradient(1px 1px at 22% 65%,rgba(255,255,255,.6) 50%,transparent 70%);opacity:.65}
-    .hero-orb{position:absolute;z-index:0;width:clamp(120px,18vw,260px);aspect-ratio:1;border:1px solid rgba(220,244,255,.23);border-radius:50%;right:19%;top:19%;box-shadow:0 0 95px rgba(140,202,229,.13),inset 0 0 65px rgba(163,215,237,.07);background:radial-gradient(circle at 35% 30%,rgba(232,249,255,.24),rgba(92,151,186,.14) 38%,rgba(20,54,76,.06) 70%);animation:orbfloat 12s ease-in-out infinite alternate}
-    .hero-orb::before,.hero-orb::after{content:"";position:absolute;border:1px solid rgba(214,241,253,.12);border-radius:50%;inset:12% -13%}
-    .hero-orb::after{inset:-12% 18%;transform:rotate(42deg)}
-    @keyframes orbfloat{to{transform:translateY(-13px) rotate(5deg)}}
-    .mountain{position:absolute;z-index:0;bottom:0;left:0;width:100%;pointer-events:none}
-    .mountain.back{height:49%;opacity:.54;background:linear-gradient(155deg,#b7d3e2 0 1%,#284b64 1.3% 35%,#10283d 65%);clip-path:polygon(0 65%,10% 47%,18% 55%,31% 15%,43% 58%,53% 34%,66% 64%,78% 28%,88% 55%,100% 37%,100% 100%,0 100%)}
-    .mountain.mid{height:39%;background:linear-gradient(155deg,#d8e9f1 0 1%,#7da7bf 1.4% 5%,#1a3b54 22%,#0d2235 80%);clip-path:polygon(0 50%,13% 34%,24% 58%,37% 18%,48% 53%,62% 35%,75% 62%,88% 31%,100% 52%,100% 100%,0 100%);opacity:.92}
-    .mountain.front{height:24%;background:linear-gradient(180deg,#c7e0eb,#88aec3 40%,#29485e 100%);clip-path:polygon(0 44%,18% 29%,33% 44%,51% 22%,67% 47%,83% 30%,100% 43%,100% 100%,0 100%);opacity:.82}
-    .hero-slope{position:absolute;z-index:2;bottom:-2px;left:-5%;width:110%;height:12%;background:linear-gradient(180deg,rgba(233,247,252,.8),#e3f1f7 23%,#a7c7d7 100%);clip-path:polygon(0 55%,17% 36%,35% 52%,53% 20%,72% 45%,87% 24%,100% 42%,100% 100%,0 100%);opacity:.75}
-    .hero-content{position:relative;z-index:5;width:100%;padding-top:calc(var(--header) + 52px);padding-bottom:130px}
-    .hero-kicker{display:flex;align-items:center;gap:13px;color:#b6d2e2;font:10px var(--mono);letter-spacing:.19em;text-transform:uppercase;margin-bottom:26px}
-    .live-dot{width:7px;height:7px;border-radius:50%;background:#a9e7c7;box-shadow:0 0 12px rgba(137,229,179,.8);animation:pulse 2.2s ease infinite}
-    @keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px rgba(137,229,179,.5)}}
-    .hero h1{max-width:880px;margin:0;font:500 clamp(4.3rem,10vw,9.7rem)/.84 var(--display);letter-spacing:-.085em;text-transform:uppercase;color:#f1f8fc;text-shadow:0 8px 55px rgba(5,16,28,.32)}
-    .hero h1 .line{display:block}
-    .hero h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(222,242,251,.7);text-shadow:none;margin-left:clamp(28px,8vw,130px)}
-    .hero-deck{max-width:470px;margin:38px 0 0 clamp(2px,1vw,16px);color:#c3d6e1;font-size:clamp(14px,1.35vw,17px);line-height:1.8}
-    .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:46px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:11px}
-    .button-primary,.button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:0 20px;border-radius:3px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.035em;transition:transform .25s,background .25s,border .25s}
-    .button-primary{background:#e8f4fa;color:#0b1b2a;border:1px solid #e8f4fa}
-    .button-primary:hover{transform:translateY(-3px);background:white}
-    .button-secondary{border:1px solid rgba(221,241,251,.35);color:#ecf7fc;background:rgba(9,24,38,.22)}
-    .button-secondary:hover{transform:translateY(-3px);background:rgba(218,242,252,.12);border-color:rgba(221,241,251,.7)}
-    .button-primary .arrow,.button-secondary .arrow{font-size:18px;font-weight:300;line-height:0}
-    .hero-index{display:flex;align-items:center;gap:14px;color:#c1d9e7;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-    .hero-index::before{content:"";width:52px;height:1px;background:rgba(218,241,251,.5)}
-    .hero-stamp{position:absolute;right:var(--pad);bottom:17%;z-index:4;width:124px;height:124px;border:1px solid rgba(220,244,255,.25);border-radius:50%;display:grid;place-items:center;color:#d9edf7;font:9px/1.6 var(--mono);letter-spacing:.12em;text-align:center;transform:rotate(12deg);background:rgba(10,31,47,.22);backdrop-filter:blur(6px)}
-    .hero-stamp strong{display:block;font:600 25px/1 var(--display);letter-spacing:-.06em}
-    .hero-scroll{position:absolute;z-index:6;left:var(--pad);bottom:33px;display:flex;align-items:center;gap:13px;color:#d4e5ed;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-    .hero-scroll span:last-child{width:48px;height:1px;background:rgba(226,244,251,.6);position:relative;overflow:hidden}
-    .hero-scroll span:last-child::after{content:"";position:absolute;inset:0;background:white;transform:translateX(-100%);animation:scrollline 2s ease-in-out infinite}
-    @keyframes scrollline{to{transform:translateX(100%)}}
-
-    .ticker{overflow:hidden;border-block:1px solid rgba(12,31,47,.1);background:#dcebf2;color:#193448}
-    .ticker-track{display:flex;width:max-content;align-items:center;gap:34px;padding:17px 0;animation:ticker 38s linear infinite}
-    .ticker-item{display:flex;align-items:center;gap:34px;white-space:nowrap;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-    .ticker-item::after{content:"✳";font-size:12px;color:#638ba2}
-    @keyframes ticker{to{transform:translateX(-50%)}}
-
-    .intro{background:#eaf3f7;color:#102637;position:relative;overflow:hidden}
-    .intro::before{content:"SY";position:absolute;right:-.04em;bottom:-.38em;font:700 clamp(17rem,45vw,42rem)/.8 var(--display);letter-spacing:-.12em;color:rgba(60,106,131,.045);pointer-events:none}
-    .intro-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(40px,9vw,140px);align-items:end;position:relative}
-    .intro .eyebrow{color:#527d95}
-    .intro-title{max-width:760px;margin:28px 0 0;font:500 clamp(2.6rem,6.1vw,6.3rem)/.99 var(--display);letter-spacing:-.075em}
-    .intro-title em{font-style:normal;color:#6b91a6}
-    .intro-copy{max-width:460px;margin:0 0 6px auto;color:#526b7b;font-size:15px;line-height:1.95}
-    .intro-copy strong{color:#18354a;font-weight:600}
-    .intro-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid rgba(16,38,55,.16);margin-top:76px;padding-top:20px;color:#6d8492;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-
-    .studio{background:#091725;position:relative;overflow:hidden}
-    .studio::before{content:"";position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(transparent,rgba(194,226,242,.12),transparent)}
-    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:55px;position:relative}
-    .section-head h2{max-width:780px;margin:18px 0 0;font:500 clamp(2.7rem,6vw,6.2rem)/.96 var(--display);letter-spacing:-.075em}
-    .section-head h2 span{color:#7f9fb3}
-    .section-aside{max-width:290px;color:#8fa7b7;font-size:13px;line-height:1.8}
-    .pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .pillar{min-height:290px;padding:34px 32px 38px 0;position:relative;transition:background .3s,padding .3s}
-    .pillar+.pillar{border-left:1px solid var(--line);padding-left:32px}
-    .pillar:hover{background:linear-gradient(140deg,rgba(173,218,239,.07),transparent 65%);padding-top:28px}
-    .pillar-num{color:#8eacbf;font:10px var(--mono);letter-spacing:.13em}
-    .pillar-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(198,226,241,.22);border-radius:50%;margin:34px 0 24px;color:#cfe7f3;font-size:19px}
-    .pillar h3{margin:0 0 12px;font:500 24px/1.1 var(--display);letter-spacing:-.04em}
-    .pillar p{max-width:330px;margin:0;color:#91a9b8;font-size:13px;line-height:1.85}
-
-    .winter{position:relative;overflow:hidden;background:linear-gradient(125deg,#dcecf3 0%,#eef6f9 52%,#c9e0eb 100%);color:#102a3c}
-    .winter::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(41,88,113,.12) .7px,transparent .7px);background-size:14px 14px;opacity:.28;pointer-events:none}
-    .winter-top{display:flex;justify-content:space-between;gap:40px;align-items:flex-end;position:relative}
-    .winter .eyebrow{color:#5d8297}
-    .winter-heading{max-width:800px;margin:22px 0 0;font:500 clamp(3rem,7.4vw,7.2rem)/.9 var(--display);letter-spacing:-.085em}
-    .winter-heading span{color:#779caf}
-    .winter-intro{max-width:330px;margin:0 0 8px;color:#527083;font-size:14px;line-height:1.9}
-    .winter-scene{position:relative;isolation:isolate;min-height:440px;margin-top:62px;overflow:hidden;border:1px solid rgba(15,48,68,.12);background:linear-gradient(180deg,#102c43 0%,#32617b 48%,#a6c8d8 100%);box-shadow:0 28px 80px rgba(49,92,115,.14)}
-    .scene-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(225,244,251,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(225,244,251,.08) 1px,transparent 1px);background-size:62px 62px;opacity:.23;mask-image:linear-gradient(90deg,transparent,black 30%,black 75%,transparent)}
-    .scene-moon{position:absolute;top:15%;right:21%;width:clamp(86px,12vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0%,#e6f4fa 30%,#bbd9e7 70%,rgba(189,220,235,.4) 100%);box-shadow:0 0 45px rgba(220,244,253,.25),0 0 125px rgba(196,229,244,.18)}
-    .scene-mountain{position:absolute;bottom:0;width:100%;height:79%;clip-path:polygon(0 66%,12% 45%,22% 55%,37% 12%,51% 64%,63% 38%,76% 65%,89% 31%,100% 55%,100% 100%,0 100%)}
-    .scene-mountain.one{background:linear-gradient(150deg,#dcecf2 0 1%,#6f9cb4 1.4% 18%,#244b65 55%,#17384f 100%);opacity:.9}
-    .scene-mountain.two{height:62%;clip-path:polygon(0 48%,13% 28%,27% 59%,44% 17%,59% 52%,73% 28%,88% 54%,100% 39%,100% 100%,0 100%);background:linear-gradient(180deg,#dff0f6 0%,#91b6c8 5%,#416b83 45%,#294c63 100%)}
-    .scene-forest{position:absolute;bottom:0;left:0;right:0;height:48%;background:linear-gradient(180deg,transparent,#0b2538 72%);clip-path:polygon(0 52%,5% 13%,9% 51%,14% 1%,19% 53%,24% 18%,28% 58%,34% 4%,40% 58%,46% 17%,51% 58%,58% 2%,64% 56%,70% 20%,75% 60%,81% 8%,87% 57%,93% 17%,100% 55%,100% 100%,0 100%)}
-    .scene-lights{position:absolute;inset:auto 0 10%;height:25%;background:radial-gradient(ellipse at 45% 50%,rgba(183,225,240,.3),transparent 52%);filter:blur(15px)}
-    .scene-mark{position:absolute;left:clamp(24px,5vw,70px);bottom:40px;color:#d9edf6;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;z-index:4}
-    .scene-mark strong{display:block;font:500 clamp(28px,5vw,54px)/1 var(--display);letter-spacing:-.06em;margin-top:12px}
-    .scene-coordinates{position:absolute;right:clamp(24px,5vw,70px);bottom:45px;color:rgba(229,244,251,.72);font:9px var(--mono);letter-spacing:.13em;text-align:right;z-index:4}
-    .winter-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(17,54,77,.18);border:1px solid rgba(17,54,77,.18);margin-top:42px;position:relative}
-    .winter-card{padding:27px 26px 30px;background:rgba(242,249,252,.68);min-height:190px;transition:background .3s}
-    .winter-card:hover{background:#f8fcfe}
-    .winter-card small{font:9px var(--mono);letter-spacing:.15em;color:#6f91a3}
-    .winter-card h3{margin:24px 0 10px;font:500 20px var(--display);letter-spacing:-.03em}
-    .winter-card p{max-width:320px;margin:0;color:#617d8d;font-size:12px;line-height:1.8}
-
-    .project{background:#0b1c2b;position:relative;overflow:hidden}
-    .project::before{content:"01";position:absolute;right:-.05em;top:-.28em;color:rgba(195,229,245,.035);font:700 clamp(24rem,54vw,55rem)/1 var(--display);letter-spacing:-.12em;pointer-events:none}
-    .project-head{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin-bottom:52px;position:relative}
-    .project-title{margin:17px 0 0;font:500 clamp(4rem,11vw,10rem)/.8 var(--display);letter-spacing:-.095em}
-    .project-description{max-width:360px;margin:0 0 5px;color:#99b0bf;font-size:14px;line-height:1.9}
-    .roadmap{display:grid;grid-template-columns:.86fr 1.14fr;border:1px solid var(--line);position:relative;background:rgba(3,12,20,.18)}
-    .roadmap-nav{border-right:1px solid var(--line);padding:16px}
-    .phase-button{width:100%;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:13px;padding:22px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:#a2b7c5;text-align:left;cursor:pointer;transition:background .25s,color .25s}
-    .phase-button:last-child{border-bottom:0}
-    .phase-button:hover,.phase-button[aria-selected="true"]{background:rgba(187,225,245,.09);color:#f0f8fc}
-    .phase-number{font:10px var(--mono);color:#829daf}
-    .phase-name strong{display:block;font:500 16px/1.3 var(--display);letter-spacing:-.02em;color:inherit}
-    .phase-name small{display:block;margin-top:5px;color:#849eaf;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase}
-    .phase-status{width:7px;height:7px;border-radius:50%;background:#d7e8ef;opacity:.2}
-    .phase-button[aria-selected="true"] .phase-status{background:#a9e6c2;opacity:1;box-shadow:0 0 12px rgba(169,230,194,.6)}
-    .roadmap-content{padding:clamp(30px,5vw,68px);min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
-    .phase-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#8da9bb;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}
-    .phase-line{width:52px;height:1px;background:#8da9bb}
-    .phase-content h3{max-width:650px;margin:44px 0 20px;font:500 clamp(2.3rem,5vw,4.7rem)/.98 var(--display);letter-spacing:-.07em}
-    .phase-content p{max-width:560px;margin:0;color:#a1b6c4;font-size:14px;line-height:1.9}
-    .phase-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-    .phase-tags span{padding:7px 10px;border:1px solid var(--line);border-radius:2px;color:#a9c1d0;font:8px var(--mono);letter-spacing:.11em;text-transform:uppercase}
-    .phase-note{margin-top:24px;color:#708c9f;font:9px var(--mono);letter-spacing:.08em}
-    .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:78px;border-top:1px solid var(--line)}
-    .fact{padding:28px 16px 0 0}
-    .fact+.fact{border-left:1px solid var(--line);padding-left:24px}
-    .fact strong{display:block;font:500 clamp(2.2rem,4vw,4rem)/1 var(--display);letter-spacing:-.08em;color:#e8f5fb}
-    .fact span{display:block;margin-top:13px;color:#8ea8b8;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
-
-    .journal{background:#e8f1f5;color:#142d3e;position:relative}
-    .journal .eyebrow{color:#668a9e}
-    .journal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:44px}
-    .journal h2{margin:18px 0 0;font:500 clamp(3rem,7vw,6.8rem)/.9 var(--display);letter-spacing:-.08em}
-    .journal-link{color:#315d76;text-decoration:none;border-bottom:1px solid rgba(49,93,118,.35);padding-bottom:5px;font-size:12px;transition:color .2s,border .2s}
-    .journal-link:hover{color:#0e2638;border-color:#0e2638}
-    .news-list{border-top:1px solid rgba(17,48,67,.2)}
-    .news-item{border-bottom:1px solid rgba(17,48,67,.2)}
-    .news-trigger{width:100%;display:grid;grid-template-columns:155px 1fr 30px;align-items:center;gap:25px;padding:26px 4px;background:none;border:0;text-align:left;color:#183346;cursor:pointer}
-    .news-date{color:#668496;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-    .news-title{font:500 clamp(18px,2.2vw,25px)/1.35 var(--display);letter-spacing:-.025em}
-    .news-plus{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(17,48,67,.25);border-radius:50%;font:18px/1 var(--body);transition:transform .3s,background .3s}
-    .news-item.open .news-plus{transform:rotate(45deg);background:#193a50;color:#eef7fb}
-    .news-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
-    .news-item.open .news-body{grid-template-rows:1fr}
-    .news-body-inner{overflow:hidden}
-    .news-copy{max-width:760px;padding:0 70px 28px 180px;color:#5f7989;font-size:13px;line-height:1.9}
-    .news-copy p{margin:0 0 12px}
-
-    .official{background:#0a1a28;position:relative;overflow:hidden}
-    .official::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 90% 20%,rgba(99,159,192,.13),transparent 35%);pointer-events:none}
-    .official-head{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin-bottom:52px;position:relative;z-index:1}
-    .official h2{max-width:720px;margin:18px 0 0;font:500 clamp(2.8rem,6.5vw,6.2rem)/.95 var(--display);letter-spacing:-.08em}
-    .official-intro{max-width:330px;color:#90a8b8;font-size:13px;line-height:1.85;margin:0 0 5px}
-    .channel-list{position:relative;z-index:1;border-top:1px solid var(--line)}
-    .channel{display:grid;grid-template-columns:54px 1fr minmax(180px,auto) auto;align-items:center;gap:20px;padding:21px 5px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
-    .channel:hover{background:rgba(194,229,245,.045);padding-inline:14px}
-    .channel-num{color:#7d9bad;font:10px var(--mono)}
-    .channel-name{font:500 19px var(--display);letter-spacing:-.025em}
-    .channel-url{color:#91abba;text-decoration:none;font-size:12px;transition:color .2s}
-    .channel-url:hover{color:#eaf7fd}
-    .channel-actions{display:flex;align-items:center;gap:8px}
-    .channel-actions a,.copy-button{min-height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line-bright);border-radius:2px;background:transparent;color:#d9eaf2;text-decoration:none;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:background .2s,border .2s}
-    .channel-actions a:hover,.copy-button:hover{background:rgba(208,235,248,.12);border-color:rgba(208,235,248,.55)}
-    .copy-button.copied{border-color:rgba(157,226,187,.7);color:#bcebd0}
-    .not-official{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:44px;padding:27px 30px;border:1px solid rgba(214,139,125,.26);background:rgba(145,60,54,.07)}
-    .not-official small{display:block;color:#d28f83;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-    .not-official p{margin:8px 0 0;max-width:700px;color:#9eb0bb;font-size:12px;line-height:1.8}
-    .not-official strong{color:#d8e4eb;font-weight:500}
-    .not-badges{display:flex;gap:8px;flex-wrap:wrap}
-    .not-badges span{padding:7px 10px;border:1px solid rgba(222,145,129,.25);color:#c18e84;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-
-    .closing{position:relative;overflow:hidden;background:linear-gradient(130deg,#dcecf3,#bcd7e4);color:#122c3e;text-align:center;padding:clamp(90px,12vw,160px) var(--pad)}
-    .closing::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(255,255,255,.85),transparent 55%),radial-gradient(ellipse at 50% 0%,rgba(83,137,165,.13),transparent 48%)}
-    .closing-content{position:relative;max-width:860px;margin:auto}
-    .closing .eyebrow{justify-content:center;color:#5c8196}
-    .closing h2{margin:22px 0 26px;font:500 clamp(3.2rem,8vw,8rem)/.87 var(--display);letter-spacing:-.09em}
-    .closing p{max-width:490px;margin:0 auto 34px;color:#557183;font-size:14px;line-height:1.85}
-    .closing .button-primary{background:#122c3e;color:#eef7fb;border-color:#122c3e}
-    .closing .button-primary:hover{background:#21445d}
-
-    .footer{background:#06111c;color:#8da5b4;padding:52px 0 26px}
-    .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:48px;border-bottom:1px solid var(--line)}
-    .footer-brand p{max-width:360px;color:#829aa9;font-size:12px;line-height:1.85;margin:22px 0 16px}
-    .footer-mail{color:#d0e3ed;text-decoration:none;font-size:12px;border-bottom:1px solid rgba(209,230,240,.3);padding-bottom:4px}
-    .footer-col h3{margin:4px 0 18px;color:#e5f1f6;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}
-    .footer-links{display:grid;gap:10px}
-    .footer-links a{width:max-content;color:#91a7b5;text-decoration:none;font-size:12px;transition:color .2s}
-    .footer-links a:hover{color:#eff9fd}
-    .footer-bottom{display:flex;justify-content:space-between;gap:25px;padding-top:22px;color:#607b8c;font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-    .footer-bottom a{color:#8da8b8;text-decoration:none}
-    .footer-bottom a:hover{color:white}
-    .atmosphere-toggle{position:fixed;z-index:100;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(218,240,250,.2);border-radius:999px;background:rgba(5,17,28,.76);backdrop-filter:blur(16px);color:#d5e8f1;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.2);transition:transform .25s,background .25s}
-    .atmosphere-toggle:hover{transform:translateY(-3px);background:rgba(12,35,52,.95)}
-    .toggle-snow{width:14px;height:14px;border:1px solid rgba(214,241,251,.65);border-radius:50%;display:grid;place-items:center;font-size:10px}
-    .toast{position:fixed;z-index:220;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(213,239,250,.24);background:rgba(6,19,30,.94);color:#e8f5fb;font:10px var(--mono);letter-spacing:.08em;transition:opacity .25s,transform .25s}
-    .toast.visible{opacity:1;transform:translate(-50%,0)}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-    .clear-atmosphere .aurora{opacity:.08;animation:none}
-    .clear-atmosphere #snowCanvas{opacity:.12}
-    .clear-atmosphere .hero-orb{opacity:.5}
-    .clear-atmosphere .scene-snow{display:none}
-
-    @media(max-width:1050px){
-      :root{--header:70px}
-      .nav{gap:16px}.nav a,.nav button{font-size:11px}
-      .header-cta{display:none}
-      .hero-stamp{right:7%;bottom:13%;width:105px;height:105px}
-      .intro-grid{gap:50px}
-      .channel{grid-template-columns:40px 1fr minmax(160px,auto) auto;gap:14px}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    @media(max-width:760px){
-      :root{--header:66px;--pad:22px}
-      .nav,.header-actions>.lang-switch{display:none}
-      .menu-button{display:flex}
-      .mobile-menu{position:fixed;z-index:140;inset:var(--header) 0 0;display:flex;flex-direction:column;justify-content:center;padding:30px var(--pad) 80px;background:rgba(5,16,27,.98);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s,visibility .3s}
-      .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
-      .mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font:500 clamp(25px,8vw,38px) var(--display);letter-spacing:-.05em}
-      .mobile-menu a::after{content:"↗";font:16px var(--body);color:#86a8bd}
-      .mobile-menu .mobile-languages{display:flex;gap:8px;margin-top:28px}
-      .mobile-languages button{padding:9px 13px;border:1px solid var(--line);background:none;color:#b9ccd7;font:10px var(--mono);border-radius:2px}
-      .mobile-languages button.active{background:#e2f0f6;color:#102b3e}
-      .hero{min-height:820px;min-height:max(820px,100svh)}
-      .hero-content{padding-top:calc(var(--header) + 50px);padding-bottom:145px}
-      .hero h1{font-size:clamp(4rem,17vw,7.6rem)}
-      .hero h1 .outline{margin-left:7vw}
-      .hero-deck{max-width:390px;margin-top:28px;font-size:14px}
-      .hero-bottom{align-items:flex-start;flex-direction:column;margin-top:32px}
-      .hero-stamp{width:82px;height:82px;font-size:7px;right:8%;top:20%;bottom:auto}
-      .hero-stamp strong{font-size:18px}
-      .hero-orb{right:9%;top:24%;width:120px;opacity:.55}
-      .hero-scroll{bottom:25px}
-      .ticker-track{padding:14px 0}
-      .section-pad{padding-block:82px}
-      .intro-grid{grid-template-columns:1fr;gap:30px}
-      .intro-title{font-size:clamp(2.8rem,12vw,5.3rem)}
-      .intro-copy{margin:0;max-width:520px}
-      .intro-foot{margin-top:48px;align-items:flex-start;flex-direction:column;gap:9px}
-      .section-head,.winter-top,.project-head,.journal-head,.official-head{align-items:flex-start;flex-direction:column}
-      .section-head{margin-bottom:38px}
-      .section-aside,.winter-intro,.project-description,.official-intro{max-width:520px}
-      .pillars{grid-template-columns:1fr}
-      .pillar{min-height:0;padding:27px 4px 30px!important}
-      .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-left:4px!important}
-      .pillar-icon{margin:23px 0 18px;width:44px;height:44px}
-      .winter-heading{font-size:clamp(3.2rem,13vw,6.2rem)}
-      .winter-scene{min-height:340px;margin-top:38px}
-      .scene-moon{right:14%;top:16%;width:90px}
-      .scene-mark{bottom:27px}.scene-coordinates{bottom:30px;font-size:7px}
-      .winter-cards{grid-template-columns:1fr;margin-top:25px}
-      .winter-card{min-height:0;padding:23px}
-      .winter-card h3{margin-top:14px}
-      .project-title{font-size:clamp(4rem,20vw,7.3rem)}
-      .roadmap{grid-template-columns:1fr}
-      .roadmap-nav{border-right:0;border-bottom:1px solid var(--line);padding:9px}
-      .phase-button{padding:16px 11px}
-      .roadmap-content{min-height:345px;padding:28px 23px}
-      .phase-content h3{margin-top:35px}
-      .facts{grid-template-columns:repeat(2,1fr);row-gap:26px;margin-top:55px}
-      .fact{padding-top:22px}
-      .fact:nth-child(3){border-left:0;padding-left:0}
-      .fact+.fact{padding-left:18px}
-      .fact:nth-child(2){padding-left:18px}
-      .fact:nth-child(4){padding-left:18px}
-      .news-trigger{grid-template-columns:1fr 28px;gap:12px;padding:21px 0}
-      .news-date{grid-column:1/-1}
-      .news-title{font-size:19px}
-      .news-copy{padding:0 30px 24px 0}
-      .channel{grid-template-columns:34px 1fr auto;gap:10px;padding:18px 0}
-      .channel-name{font-size:17px}
-      .channel-url{grid-column:2;grid-row:2;font-size:10px;overflow-wrap:anywhere}
-      .channel-actions{grid-column:3;grid-row:1/3;flex-direction:column;align-items:stretch}
-      .channel-actions a,.copy-button{min-width:76px;min-height:31px;padding:0 8px;font-size:8px}
-      .not-official{grid-template-columns:1fr;padding:22px;gap:18px}
-      .footer-top{grid-template-columns:1fr 1fr;gap:32px 25px}
-      .footer-brand{grid-column:1/-1}
-      .footer-bottom{flex-direction:column;gap:10px}
-      .atmosphere-toggle{right:14px;bottom:14px;padding:9px 12px;font-size:8px}
+
+    html {
+      background: var(--black);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
     }
-    @media(max-width:390px){.hero-actions{width:100%}.button-primary,.button-secondary{flex:1;padding-inline:13px;font-size:10px}.hero-stamp{top:17%;right:6%}.footer-top{grid-template-columns:1fr}.footer-brand{grid-column:auto}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#snowCanvas{display:none}}
-  
 
-    /* SMUGYARD — NEW YEAR ART DIRECTION / 2026—27
-       Editorial scale, warmer winter details and more comfortable reading. */
-    :root{
-      --max:1600px;
-      --pad:clamp(24px,6vw,104px);
-      --header:88px;
-      --winter-gold:#d9bd8b;
-      --winter-red:#a94c49;
-      --winter-pine:#193b3b;
+    body {
+      font-family: var(--font-sans);
+      background: var(--black);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    body{font-size:17px;line-height:1.78;letter-spacing:.002em}
-    .shell{width:min(100%,var(--max))}
-    .section-pad{padding-block:clamp(108px,12.5vw,188px)}
-    .eyebrow{font-size:11px;letter-spacing:.16em;gap:15px}
-    .eyebrow::before{width:34px}
-    .header{background:rgba(5,15,25,.76)}
-    .header-inner{gap:30px}
-    .brand{gap:15px}
-    .brand img{width:39px;height:39px}
-    .brand-name{font-size:15px;letter-spacing:.2em}
-    .brand-name span{font-size:9px;letter-spacing:.2em}
-    .nav{gap:clamp(18px,2.4vw,39px)}
-    .nav a,.nav button{font-size:14px;padding-block:12px}
-    .lang-switch button{font-size:10px;padding:8px 10px}
-    .header-cta{font-size:13px;padding:12px 18px}
-    .menu-button{width:48px;height:48px}
 
-    .hero{min-height:max(880px,100svh);background:radial-gradient(ellipse at 70% 27%,rgba(75,142,163,.38),transparent 33%),radial-gradient(ellipse at 12% 70%,rgba(35,91,114,.34),transparent 39%),linear-gradient(155deg,#071421 0%,#12334a 49%,#07111d 100%)}
-    .hero::before{background-image:linear-gradient(rgba(196,228,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(196,228,245,.03) 1px,transparent 1px),radial-gradient(ellipse at 72% 18%,rgba(188,220,229,.07),transparent 38%);background-size:110px 110px,110px 110px,auto}
-    .hero-content{padding-top:calc(var(--header) + 85px);padding-bottom:160px}
-    .hero-kicker{font-size:12px;letter-spacing:.17em;margin-bottom:24px}
-    .season-ribbon{display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;margin:0 0 34px 1px;padding:10px 14px;border:1px solid rgba(217,189,139,.34);background:linear-gradient(100deg,rgba(217,189,139,.10),rgba(217,189,139,.025));color:#e6d3ad;font:10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 35px rgba(0,0,0,.08)}
-    .season-star{color:#f0d7a4;font-size:15px;line-height:1;text-shadow:0 0 16px rgba(236,199,136,.5)}
-    .season-rule{width:clamp(20px,4vw,58px);height:1px;background:linear-gradient(90deg,rgba(217,189,139,.7),transparent)}
-    .season-year{color:#a7c7d7;font-size:9px}
-    .hero h1{max-width:1180px;font-size:clamp(5.3rem,12.5vw,12.5rem);line-height:.81;letter-spacing:-.09em}
-    .hero h1 .outline{-webkit-text-stroke:1.2px rgba(222,242,251,.72);margin-left:clamp(30px,8.5vw,150px)}
-    .hero-deck{max-width:610px;margin-top:45px;font-size:clamp(17px,1.35vw,21px);line-height:1.82}
-    .hero-bottom{margin-top:57px;gap:42px}
-    .hero-actions{gap:14px}
-    .button-primary,.button-secondary{min-height:60px;padding-inline:24px;font-size:13px;letter-spacing:.025em;gap:20px}
-    .button-primary .arrow,.button-secondary .arrow{font-size:22px}
-    .hero-index{font-size:10px;letter-spacing:.16em}
-    .hero-stamp{width:148px;height:148px;border-color:rgba(217,189,139,.4);color:#e8d5b1;background:rgba(11,35,48,.35);font-size:10px}
-    .hero-stamp strong{font-size:30px}
-    .hero-scroll{font-size:10px;bottom:40px}
-    .hero-scroll span:last-child{width:66px}
-
-    .ticker{background:#e2edf0}
-    .ticker-track{padding:21px 0;gap:46px}
-    .ticker-item{font-size:10px;letter-spacing:.17em;gap:46px}
-    .ticker-item::after{color:#a77b51;font-size:15px}
-
-    .intro{background:linear-gradient(135deg,#edf4f6 0%,#e6f0f3 60%,#dce9ed 100%)}
-    .intro-grid{gap:clamp(60px,9vw,150px)}
-    .intro-title{max-width:880px;font-size:clamp(3.2rem,7vw,7.5rem);line-height:.98}
-    .intro-copy{max-width:590px;font-size:17px;line-height:1.95}
-    .intro-foot{margin-top:90px;padding-top:24px;font-size:10px;letter-spacing:.16em}
-
-    .section-head{margin-bottom:70px;gap:50px}
-    .section-head h2{max-width:920px;font-size:clamp(3.4rem,7.3vw,7.5rem);line-height:.94}
-    .section-aside{max-width:380px;font-size:16px;line-height:1.9}
-    .pillars{border-top-color:rgba(209,235,248,.22);border-bottom-color:rgba(209,235,248,.22)}
-    .pillar{min-height:355px;padding:42px 38px 44px 0}
-    .pillar+.pillar{padding-left:38px}
-    .pillar-num{font-size:11px}
-    .pillar-icon{width:62px;height:62px;margin:42px 0 30px;font-size:22px}
-    .pillar h3{font-size:29px;margin-bottom:17px}
-    .pillar p{max-width:390px;font-size:16px;line-height:1.95}
-
-    .winter{background:linear-gradient(130deg,#e1edf1 0%,#f2f7f8 50%,#d2e4eb 100%)}
-    .winter-heading{max-width:980px;font-size:clamp(3.6rem,8vw,8.1rem);line-height:.91}
-    .winter-intro{max-width:430px;font-size:16px;line-height:1.95}
-    .winter-scene{min-height:clamp(470px,43vw,650px);margin-top:78px;border:1px solid rgba(15,48,68,.16);box-shadow:0 32px 95px rgba(49,92,115,.17)}
-    .scene-grid{background-size:78px 78px}
-    .scene-moon{box-shadow:0 0 60px rgba(220,244,253,.3),0 0 165px rgba(196,229,244,.23)}
-    .scene-mark{font-size:11px;left:clamp(30px,6vw,88px);bottom:54px}
-    .scene-mark strong{font-size:clamp(40px,6vw,76px);margin-top:16px}
-    .scene-coordinates{font-size:10px;right:clamp(30px,6vw,88px);bottom:59px}
-    .winter-cards{margin-top:52px;gap:2px;background:rgba(17,54,77,.2)}
-    .winter-card{min-height:245px;padding:35px 34px 38px}
-    .winter-card small{font-size:10px}
-    .winter-card h3{font-size:25px;margin:30px 0 14px}
-    .winter-card p{max-width:410px;font-size:15px;line-height:1.9}
-
-    .project{background:radial-gradient(ellipse at 85% 22%,rgba(55,105,131,.13),transparent 36%),#0a1a28}
-    .project-title{font-size:clamp(5.2rem,13vw,12rem);margin-top:22px}
-    .project-description{max-width:470px;font-size:16px;line-height:1.95}
-    .project-head{margin-bottom:66px;gap:55px}
-    .roadmap{border-color:rgba(209,235,248,.21);box-shadow:0 28px 80px rgba(0,0,0,.12)}
-    .roadmap-nav{padding:21px}
-    .phase-button{grid-template-columns:52px 1fr auto;gap:17px;padding:27px 19px}
-    .phase-number{font-size:11px}
-    .phase-name strong{font-size:19px}
-    .phase-name small{font-size:10px;margin-top:8px}
-    .phase-status{width:9px;height:9px}
-    .roadmap-content{min-height:470px;padding:clamp(36px,5.3vw,80px)}
-    .phase-meta{font-size:10px;letter-spacing:.17em}
-    .phase-content h3{max-width:730px;margin:52px 0 25px;font-size:clamp(2.7rem,5.5vw,5.4rem)}
-    .phase-content p{max-width:680px;font-size:17px;line-height:1.95}
-    .phase-tags{gap:10px;margin-top:35px}
-    .phase-tags span{font-size:10px;padding:9px 13px}
-    .phase-note{font-size:10px;margin-top:28px}
-    .facts{margin-top:92px}
-    .fact{padding:34px 18px 0 0}
-    .fact+.fact{padding-left:30px}
-    .fact strong{font-size:clamp(2.7rem,4.7vw,4.8rem)}
-    .fact span{font-size:10px;letter-spacing:.15em;margin-top:16px}
-
-    .journal{background:#edf3f4}
-    .journal h2{font-size:clamp(3.8rem,8vw,8rem)}
-    .journal-head{margin-bottom:60px}
-    .journal-link{font-size:14px;padding-bottom:8px}
-    .news-trigger{grid-template-columns:190px 1fr 38px;gap:34px;padding:34px 6px}
-    .news-date{font-size:10px;letter-spacing:.13em}
-    .news-title{font-size:clamp(22px,2.4vw,31px);line-height:1.32}
-    .news-plus{width:36px;height:36px;font-size:22px}
-    .news-copy{max-width:900px;padding:0 90px 35px 225px;font-size:16px;line-height:1.95}
-
-    .official{background:radial-gradient(ellipse at 91% 11%,rgba(91,153,163,.16),transparent 35%),linear-gradient(135deg,#0b1c2a,#081622)}
-    .official-head{margin-bottom:64px;gap:55px}
-    .official h2{max-width:900px;font-size:clamp(3.4rem,7.2vw,7.4rem)}
-    .official-intro{max-width:440px;font-size:16px;line-height:1.95}
-    .channel{grid-template-columns:65px 1fr minmax(210px,auto) auto;gap:25px;padding:27px 9px}
-    .channel:hover{padding-inline:19px}
-    .channel-num{font-size:11px}
-    .channel-name{font-size:23px}
-    .channel-url{font-size:14px}
-    .channel-actions{gap:10px}
-    .channel-actions a,.copy-button{min-height:43px;padding-inline:16px;font-size:10px;letter-spacing:.09em}
-    .not-official{margin-top:56px;padding:34px 38px;border-color:rgba(217,151,126,.32);background:linear-gradient(110deg,rgba(145,60,54,.09),rgba(145,60,54,.035))}
-    .not-official small{font-size:10px}
-    .not-official p{max-width:820px;font-size:15px;line-height:1.9}
-    .not-badges span{font-size:9px;padding:9px 13px}
-
-    .closing{padding-block:clamp(115px,14vw,195px);background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),transparent 52%),linear-gradient(125deg,#e4eef0 0%,#cbdfe6 55%,#e8f0f2 100%)}
-    .closing h2{font-size:clamp(4.2rem,9vw,9rem)}
-    .closing p{max-width:620px;font-size:17px;line-height:1.9}
-    .footer{padding:66px 0 30px}
-    .footer-top{gap:70px;padding-bottom:58px}
-    .footer-brand p{max-width:440px;font-size:15px;line-height:1.9;margin:27px 0 19px}
-    .footer-mail{font-size:14px}
-    .footer-col h3{font-size:10px;margin-bottom:22px}
-    .footer-links{gap:13px}
-    .footer-links a{font-size:14px}
-    .footer-bottom{padding-top:28px;font-size:9px;letter-spacing:.14em}
-    .atmosphere-toggle{right:28px;bottom:25px;padding:13px 17px;font-size:10px;box-shadow:0 14px 42px rgba(0,0,0,.28)}
-    .toast{font-size:11px;padding:13px 18px}
-
-    @media(max-width:1050px){
-      :root{--header:80px;--pad:clamp(24px,4vw,48px)}
-      .nav{gap:15px}.nav a,.nav button{font-size:12px}
-      .hero h1{font-size:clamp(5rem,12vw,9rem)}
-      .channel{grid-template-columns:50px 1fr auto;gap:16px}
-      .channel-url{grid-column:2;grid-row:2}
-      .channel-actions{grid-column:3;grid-row:1/3;flex-direction:column;align-items:stretch}
+    body.modal-open {
+      overflow: hidden;
     }
-    @media(max-width:760px){
-      :root{--header:70px;--pad:22px}
-      body{font-size:16px;line-height:1.72}
-      .brand img{width:35px;height:35px}.brand-name{font-size:13px}
-      .hero{min-height:max(800px,100svh)}
-      .hero-content{padding-top:calc(var(--header) + 58px);padding-bottom:150px}
-      .hero-kicker{font-size:10px;line-height:1.6;max-width:calc(100% - 88px)}
-      .season-ribbon{font-size:8px;gap:9px;padding:9px 11px;margin-bottom:31px;letter-spacing:.1em}
-      .hero h1{font-size:clamp(4.1rem,16.5vw,7.5rem);line-height:.84}
-      .hero h1 .outline{margin-left:5vw;-webkit-text-stroke:1px rgba(222,242,251,.68)}
-      .hero-deck{font-size:16px;line-height:1.8;margin-top:31px;max-width:470px}
-      .hero-bottom{margin-top:35px;align-items:flex-start;flex-direction:column;gap:25px}
-      .button-primary,.button-secondary{min-height:54px;padding-inline:17px;font-size:12px}
-      .hero-stamp{width:72px;height:72px;top:13%;right:6%;bottom:auto;font-size:6px;opacity:.82}
-      .hero-stamp strong{font-size:17px}
-      .hero-scroll{font-size:8px;bottom:21px}
-      .ticker-track{padding:16px 0;gap:28px}.ticker-item{font-size:9px;gap:28px}
-      .section-pad{padding-block:85px}
-      .eyebrow{font-size:9px;letter-spacing:.13em}
-      .intro-grid{gap:28px}
-      .intro-title{font-size:clamp(3rem,11vw,5.7rem);line-height:.98}
-      .intro-copy{font-size:16px;line-height:1.9;margin:0;max-width:620px}
-      .intro-foot{margin-top:48px;align-items:flex-start;flex-direction:column;gap:12px;font-size:9px}
-      .section-head{margin-bottom:38px;gap:19px}
-      .section-head h2{font-size:clamp(2.8rem,11vw,5.8rem)}
-      .section-aside{font-size:15px;max-width:600px}
-      .pillars{grid-template-columns:1fr}
-      .pillar{min-height:0;padding:27px 4px 31px!important}
-      .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-left:4px!important}
-      .pillar-icon{width:48px;height:48px;margin:24px 0 19px}
-      .pillar h3{font-size:24px}
-      .pillar p{font-size:15px;max-width:560px}
-      .winter-top,.project-head,.journal-head,.official-head{align-items:flex-start;flex-direction:column;gap:22px}
-      .winter-heading{font-size:clamp(3.1rem,12vw,6.5rem)}
-      .winter-intro{font-size:15px;max-width:570px}
-      .winter-scene{min-height:350px;margin-top:39px}
-      .scene-mark{left:23px;bottom:25px;font-size:8px}.scene-mark strong{font-size:clamp(30px,9vw,48px)}
-      .scene-coordinates{right:21px;bottom:28px;font-size:7px}
-      .winter-cards{grid-template-columns:1fr;margin-top:27px}
-      .winter-card{min-height:0;padding:24px 22px 26px}
-      .winter-card h3{font-size:22px;margin:17px 0 10px}
-      .winter-card p{font-size:14px;max-width:560px}
-      .project-title{font-size:clamp(4.2rem,17vw,7.2rem)}
-      .project-description{font-size:15px;max-width:600px}
-      .project-head{margin-bottom:36px}
-      .roadmap{grid-template-columns:1fr}
-      .roadmap-nav{border-right:0;border-bottom:1px solid var(--line);padding:9px}
-      .phase-button{grid-template-columns:37px 1fr auto;padding:16px 10px;gap:11px}
-      .phase-name strong{font-size:16px}.phase-name small{font-size:9px}
-      .roadmap-content{min-height:360px;padding:28px 22px}
-      .phase-content h3{font-size:clamp(2.2rem,8vw,3.8rem);margin:35px 0 17px}
-      .phase-content p{font-size:15px;line-height:1.85}
-      .phase-tags span{font-size:8px}
-      .facts{grid-template-columns:repeat(2,1fr);row-gap:25px;margin-top:54px}
-      .fact{padding-top:22px}.fact+.fact{padding-left:17px}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(4){padding-left:17px}
-      .fact strong{font-size:clamp(2.1rem,8vw,3.2rem)}.fact span{font-size:8px;line-height:1.6}
-      .journal h2{font-size:clamp(3.1rem,12vw,6rem)}
-      .news-trigger{grid-template-columns:1fr 32px;gap:11px;padding:23px 0}
-      .news-date{grid-column:1/-1;font-size:9px}
-      .news-title{font-size:20px}.news-plus{width:31px;height:31px}
-      .news-copy{padding:0 25px 24px 0;font-size:14px}
-      .official h2{font-size:clamp(2.9rem,11vw,5.8rem)}
-      .official-intro{font-size:15px;max-width:580px}
-      .official-head{margin-bottom:37px}
-      .channel{grid-template-columns:31px 1fr auto;gap:9px;padding:19px 0}
-      .channel-name{font-size:18px}.channel-url{font-size:11px;overflow-wrap:anywhere}
-      .channel-actions{gap:6px}.channel-actions a,.copy-button{min-width:72px;min-height:33px;padding-inline:8px;font-size:8px}
-      .not-official{grid-template-columns:1fr;padding:22px;gap:18px;margin-top:33px}
-      .not-official p{font-size:14px}.not-badges span{font-size:8px}
-      .closing{padding-block:88px}
-      .closing h2{font-size:clamp(3.5rem,13vw,6.7rem)}
-      .closing p{font-size:15px}
-      .footer{padding:47px 0 24px}.footer-top{grid-template-columns:1fr 1fr;gap:32px 22px;padding-bottom:35px}
-      .footer-brand{grid-column:1/-1}.footer-brand p{font-size:14px;margin:20px 0 15px}
-      .footer-col h3{font-size:9px}.footer-links a{font-size:13px}
-      .footer-bottom{flex-direction:column;gap:11px;font-size:8px;line-height:1.7}
-      .atmosphere-toggle{right:14px;bottom:14px;padding:10px 12px;font-size:8px}
-    }
-    @media(max-width:390px){
-      .hero h1{font-size:clamp(3.65rem,16vw,5.4rem)}
-      .season-ribbon{font-size:7px;letter-spacing:.075em}
-      .hero-actions{width:100%}.button-primary,.button-secondary{flex:1;padding-inline:11px;font-size:10px}
-      .hero-stamp{top:14%;right:5%;width:75px;height:75px}
-      .channel{grid-template-columns:25px 1fr auto;gap:7px}
-      .channel-name{font-size:16px}.channel-actions a,.copy-button{min-width:63px;font-size:7px}
-      .footer-top{grid-template-columns:1fr}.footer-brand{grid-column:auto}
-    }
-    @media(prefers-reduced-motion:reduce){.season-star{animation:none}}
 
+    a { color: inherit; }
+    button { font-family: inherit; }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      height: var(--nav-h);
+      background: rgba(5, 5, 5, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-soft);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(5, 5, 5, 0.92);
+      border-bottom-color: var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+
+    .brand-logo-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #101012;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-chip-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 12px;
+      height: 36px;
+      border: 1px solid var(--line-soft);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 0 0 rgba(214, 50, 32, 0.7);
+      animation: statusPulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(214, 50, 32, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(214, 50, 32, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(214, 50, 32, 0); }
+    }
+
+    .official-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      min-height: 36px;
+      padding: 0 10px 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .official-btn:hover {
+      background: var(--ink);
+      color: var(--black);
+      border-color: var(--ink);
+    }
+
+    .excl {
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--signal);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 9px 10px;
+      min-height: 36px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+    }
+
+    /* ================= FULLSCREEN HERO STAGE ================= */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: var(--nav-h);
+      overflow: hidden;
+      background: var(--black);
+      cursor: crosshair;
+    }
+
+    #sceneCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 82% 62% at 50% 42%, rgba(5, 5, 5, 0.04) 0%, rgba(5, 5, 5, 0.62) 72%, rgba(5, 5, 5, 0.94) 100%),
+        linear-gradient(to bottom, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.08) 32%, rgba(5, 5, 5, 0.45) 72%, rgba(5, 5, 5, 0.97) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 64px) var(--pad-x) clamp(28px, 5vw, 48px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 26px;
+      pointer-events: none;
+    }
+
+    .hero-inner a,
+    .hero-inner button,
+    .interactive-zone {
+      pointer-events: auto;
+    }
+
+    .hero-top-meta {
+      margin-bottom: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kicker-line {
+      width: 30px;
+      height: 1.5px;
+      background: var(--signal);
+      display: inline-block;
+    }
+
+    .hint-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 11px;
+      border-radius: 2px;
+      background: rgba(5, 5, 5, 0.35);
+      user-select: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: end;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 6.8vw, 5.9rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      max-width: 14ch;
+      overflow-wrap: break-word;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      line-height: 1.62;
+      color: #d0cfc9;
+      max-width: 56ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-sign {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .hero-sign-bar {
+      width: 18px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.38);
+      display: inline-block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-light {
+      background: var(--ink);
+      color: var(--black);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-light:hover {
+      background: #fff;
+      border-color: #fff;
+    }
+
+    .btn-signal {
+      background: var(--signal);
+      color: #fff;
+      border: 1px solid var(--signal);
+    }
+
+    .btn-signal:hover {
+      background: var(--signal-hover);
+      border-color: var(--signal-hover);
+    }
+
+    .btn-ghost {
+      background: rgba(5, 5, 5, 0.48);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Countdown Architectural Panel */
+    .countdown-panel {
+      background: rgba(8, 8, 10, 0.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: clamp(20px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      cursor: default;
+    }
+
+    .cd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 12px;
+    }
+
+    .cd-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cd-year {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--signal);
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cd-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .cd-unit {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .cd-celebrate {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .cd-footer {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cd-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .spark-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .spark-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--ink);
+    }
+
+    /* Bottom status strip inside hero */
+    .hero-bar {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: default;
+    }
+
+    .hero-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--ink);
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-block;
+    }
+
+    .toggle-btn[data-state="clear"] .swatch {
+      background: var(--dim);
+    }
+
+    /* ================= MARQUEE BAND ================= */
+    .marquee-band {
+      width: 100%;
+      background: var(--signal);
+      color: #fff;
+      overflow: hidden;
+      padding: 12px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.22);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+
+    .marquee-chunk {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding-right: 34px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .mq-sep {
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.72);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ================= LIGHT PAPER BAND: STATUS & WHAT WE'RE DOING ================= */
+    .band-paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+      width: 100%;
+      padding: clamp(64px, 9vw, 120px) 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+      margin-bottom: 20px;
+    }
+
+    .status-heading-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--paper-ink);
+      margin-bottom: 0;
+    }
+
+    .status-heading-row h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+
+    .status-sub {
+      color: var(--paper-muted);
+      font-size: 0.98rem;
+      max-width: 44ch;
+    }
+
+    .status-table {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: clamp(44px, 6vw, 72px);
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 240px) minmax(0, 1fr) auto;
+      gap: 12px 24px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .sr-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-name {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sr-desc {
+      font-size: 0.95rem;
+      color: var(--paper-muted);
+      line-height: 1.5;
+    }
+
+    .sr-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-work {
+      background: var(--signal-soft);
+      color: var(--signal);
+      border-color: rgba(214, 50, 32, 0.35);
+    }
+
+    .badge-ok {
+      background: rgba(11, 11, 12, 0.08);
+      color: var(--paper-ink);
+      border-color: rgba(11, 11, 12, 0.18);
+    }
+
+    .badge-dev {
+      background: rgba(180, 125, 24, 0.12);
+      color: #8f5c06;
+      border-color: rgba(180, 125, 24, 0.3);
+    }
+
+    /* Quick Contact Grid on Paper */
+    .channels-quick {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .cq-card {
+      background: #fff;
+      border: 1px solid var(--paper-line);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color 0.18s ease;
+    }
+
+    .cq-card:hover {
+      border-color: var(--paper-ink);
+    }
+
+    .cq-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+      margin-bottom: 4px;
+    }
+
+    .cq-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .cq-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .paper-btn {
+      appearance: none;
+      border: 1px solid rgba(11, 11, 12, 0.25);
+      background: transparent;
+      color: var(--paper-ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-height: 38px;
+      padding: 0 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .paper-btn:hover {
+      background: var(--paper-ink);
+      color: var(--paper);
+      border-color: var(--paper-ink);
+    }
+
+    .paper-btn.copied {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #fff;
+    }
+
+    /* Absent note strip */
+    .disavow-strip {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-left: 4px solid var(--signal);
+      background: var(--signal-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--paper-ink);
+    }
+
+    .disavow-strip strong { color: var(--signal); }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--black);
+      color: var(--ink);
+      padding-top: 52px;
+      overflow: hidden;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--ink);
+    }
+
+    .footer-wordmark {
+      width: 100%;
+      padding: 14px var(--pad-x) max(12px, env(safe-area-inset-bottom));
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 17vw, 17rem);
+      font-weight: 800;
+      line-height: 0.84;
+      letter-spacing: -0.055em;
+      color: rgba(244, 243, 239, 0.085);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* ================= OVERLAY MODALS (Official + Mini Arcade) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 700px;
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: clamp(22px, 4vw, 36px);
+      transform: translateY(14px);
+      transition: transform 0.28s var(--ease);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .modal-close {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--black);
+      border-color: var(--ink);
+    }
+
+    .ch-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line-soft);
+      flex-wrap: wrap;
+    }
+
+    .ch-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .ch-info a {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .ch-info a:hover { color: var(--ink); }
+
+    .ch-acts {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dark-mini-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-height: 34px;
+      padding: 0 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .dark-mini-btn:hover {
+      background: var(--ink);
+      color: var(--black);
+      border-color: var(--ink);
+    }
+
+    .dark-mini-btn.copied {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #fff;
+    }
+
+    .modal-warn {
+      margin-top: 20px;
+      padding: 16px;
+      border-left: 3px solid var(--signal);
+      background: rgba(214, 50, 32, 0.1);
+      font-size: 0.88rem;
+      color: #e4e3dd;
+      line-height: 1.55;
+    }
+
+    .modal-warn .strike-list {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .strike-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1px solid rgba(214, 50, 32, 0.45);
+      background: rgba(5, 5, 5, 0.6);
+      color: var(--ink);
+      text-decoration: line-through;
+      text-decoration-color: var(--signal);
+    }
+
+    /* Mini Arcade Modal */
+    .game-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .game-stats strong { color: var(--ink); font-size: 0.92rem; }
+
+    #gameCanvas {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
+      background: #050506;
+      border: 1px solid var(--line);
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .game-help {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track, .pulse-dot { animation: none; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .countdown-panel {
+        max-width: 520px;
+        width: 100%;
+      }
+      .status-row {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+      }
+      .sr-desc {
+        grid-column: 2 / -1;
+      }
+      .channels-quick {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root { --nav-h: 58px; }
+      .status-chip-nav { display: none; }
+      .official-btn { padding: 0 8px 0 10px; font-size: 0.76rem; }
+      .lang-btn { padding: 8px 8px; font-size: 0.66rem; }
+      .brand-text { font-size: 0.86rem; letter-spacing: 0.06em; }
+      .hint-pill { display: none; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .status-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 14px;
+      }
+      .sr-num { display: none; }
+      .sr-desc { grid-column: 1 / -1; }
+      .cq-card { flex-direction: column; align-items: flex-start; }
+      .cq-btns { width: 100%; }
+      .paper-btn { flex: 1 1 0; }
+    }
+
+    @media (max-width: 400px) {
+      .header-inner { padding: 0 14px; gap: 8px; }
+      .brand { gap: 7px; }
+      .brand-text { font-size: 0.78rem; letter-spacing: 0.04em; }
+      .header-right { gap: 6px; }
+      .official-btn { padding: 0 6px 0 8px; font-size: 0.72rem; gap: 5px; }
+      .excl { width: 16px; height: 16px; font-size: 0.68rem; }
+      .lang-btn { padding: 8px 6px; font-size: 0.62rem; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <header class="header" id="header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="SmugYard home">
-        <img src="logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">SmugYard<span>Independent game studio</span></span>
+      <a class="brand" href="#top" aria-label="SmugYard">
+        <span class="brand-logo-wrap">
+          <img src="logo.svg" alt="" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;width:18px;height:18px;" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" stroke="#f4f3ef" stroke-width="2" />
+            <path d="M7 16L12 8L17 16" stroke="#d63220" stroke-width="2" />
+          </svg>
+        </span>
+        <span class="brand-text">SmugYard</span>
       </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#studio" data-i18n="navStudio">Studio</a>
-        <a href="#project" data-i18n="navProject">Project 01</a>
-        <a href="#journal" data-i18n="navJournal">Journal</a>
-        <a href="#winter" data-i18n="navWinter">Winter edition</a>
-      </nav>
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" class="active">EN</button>
-          <button type="button" data-lang="de">DE</button>
-          <button type="button" data-lang="uk">UK</button>
+
+      <div class="header-right">
+        <span class="status-chip-nav">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="nav_status">Maintenance</span>
+        </span>
+
+        <button class="official-btn" type="button" id="openOfficialBtn">
+          <span data-i18n="nav_official">Official</span>
+          <span class="excl" aria-hidden="true">!</span>
+        </button>
+
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="de">DE</button>
+          <button class="lang-btn" type="button" data-lang="uk">UK</button>
         </div>
-        <a class="header-cta" href="#official"><i aria-hidden="true"></i><span data-i18n="navOfficial">Official channels</span><span aria-hidden="true">↗</span></a>
-        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
       </div>
     </div>
   </header>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="#studio" data-i18n="navStudio">Studio</a>
-    <a href="#project" data-i18n="navProject">Project 01</a>
-    <a href="#journal" data-i18n="navJournal">Journal</a>
-    <a href="#winter" data-i18n="navWinter">Winter edition</a>
-    <a href="#official" data-i18n="navOfficial">Official channels</a>
-    <div class="mobile-languages" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="active">EN</button>
-      <button type="button" data-lang="de">DE</button>
-      <button type="button" data-lang="uk">UK</button>
+
+  <main id="top">
+    <!-- ============== HERO SCENE ============== -->
+    <section class="hero" id="heroScene">
+      <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-top-meta">
+          <div class="kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span data-i18n="hero_kicker">Holiday Maintenance · Dec 2026</span>
+          </div>
+          <span class="hint-pill" data-i18n="tap_hint">Click or tap anywhere for sparks</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="interactive-zone">
+            <h1 class="hero-title" data-i18n-html="hero_title">Rebuilding for<br />a stronger year.</h1>
+            <p class="hero-lead" data-i18n="hero_lead">We're running into a few technical issues with the website during the New Year holidays. It may take a little time to sort everything out properly, and we're working behind the scenes to bring it back smoother and better than before. Wishing everyone a great start to the New Year.</p>
+            <div class="hero-sign">
+              <span class="hero-sign-bar" aria-hidden="true"></span>
+              <span data-i18n="hero_sign">With love, SmugYard</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="cta_tg">Updates on Telegram &rarr;</a>
+              <button class="btn btn-signal" type="button" id="openGameBtn" data-i18n="cta_play">Play while we rebuild</button>
+              <button class="btn btn-ghost" type="button" id="openOfficialHeroBtn">
+                <span data-i18n="cta_official">Official links</span>
+                <span class="excl" aria-hidden="true">!</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="countdown-panel interactive-zone" aria-label="New Year 2027 countdown">
+            <div class="cd-header">
+              <span class="cd-label" id="cdLabel">Countdown to 2027</span>
+              <span class="cd-year">2026 &rarr; 2027</span>
+            </div>
+
+            <div id="cdCounter" class="cd-grid">
+              <div class="cd-cell">
+                <span class="cd-num" id="cdHours">00</span>
+                <span class="cd-unit" data-i18n="unit_h">Hours</span>
+              </div>
+              <div class="cd-cell">
+                <span class="cd-num" id="cdMinutes">00</span>
+                <span class="cd-unit" data-i18n="unit_m">Minutes</span>
+              </div>
+              <div class="cd-cell">
+                <span class="cd-num" id="cdSeconds">00</span>
+                <span class="cd-unit" data-i18n="unit_s">Seconds</span>
+              </div>
+            </div>
+
+            <div id="cdDone" class="cd-celebrate" style="display:none;" data-i18n="cd_done">Happy New Year 2027.</div>
+
+            <div class="cd-footer">
+              <span class="cd-note" data-i18n="cd_note">Local time on your device</span>
+              <button class="spark-btn" type="button" id="launchSparkBtn" data-i18n="spark_btn">Launch spark</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="hero-bar">
+        <div class="hero-bar-inner">
+          <span data-i18n="bar_status">Status: Site temporarily offline for upgrades</span>
+          <div class="bar-controls">
+            <button class="toggle-btn" type="button" id="seasonBtn" data-state="winter">
+              <span class="swatch" aria-hidden="true"></span>
+              <span id="seasonText">Snow: On</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-chunk">
+          <span>SmugYard</span><span class="mq-sep"></span>
+          <span data-i18n="mq_1">Website Under Improvement</span><span class="mq-sep"></span>
+          <span data-i18n="mq_2">Happy New Year 2027</span><span class="mq-sep"></span>
+          <span data-i18n="mq_3">Updates Live On Telegram</span><span class="mq-sep"></span>
+          <span data-i18n="mq_4">No X, TikTok or Instagram</span><span class="mq-sep"></span>
+        </div>
+        <div class="marquee-chunk">
+          <span>SmugYard</span><span class="mq-sep"></span>
+          <span data-i18n="mq_1">Website Under Improvement</span><span class="mq-sep"></span>
+          <span data-i18n="mq_2">Happy New Year 2027</span><span class="mq-sep"></span>
+          <span data-i18n="mq_3">Updates Live On Telegram</span><span class="mq-sep"></span>
+          <span data-i18n="mq_4">No X, TikTok or Instagram</span><span class="mq-sep"></span>
+        </div>
+      </div>
     </div>
-  </nav>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero-stars" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><div class="hero-orb" aria-hidden="true"></div>
-      <div class="mountain back" aria-hidden="true"></div><div class="mountain mid" aria-hidden="true"></div><div class="mountain front" aria-hidden="true"></div><div class="hero-slope" aria-hidden="true"></div>
-      <canvas id="snowCanvas" aria-hidden="true"></canvas>
-      <div class="shell hero-content">
-        <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="heroKicker">An independent game studio · Est. 2026</span></div>
-<div class="season-ribbon" aria-label="New Year seasonal edition"><span aria-hidden="true" class="season-star">✦</span><span data-i18n="seasonLabel">WINTER 2026—27 · NEW YEAR EDITION</span><span class="season-rule" aria-hidden="true"></span><span class="season-year">2027</span></div>
-        <h1 id="heroTitle"><span class="line" data-i18n="heroLine1">Beyond</span><span class="line outline" data-i18n="heroLine2">the ordinary.</span></h1>
-        <p class="hero-deck" data-i18n="heroDeck">We build worlds with intention — starting small, thinking long-term, and shaping every detail around the feeling of play.</p>
-        <div class="hero-bottom">
-          <div class="hero-actions">
-            <a class="button-primary" href="#project"><span data-i18n="heroExplore">Explore Project 01</span><span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="button-secondary" href="#studio"><span data-i18n="heroStudio">Discover the studio</span><span class="arrow" aria-hidden="true">↓</span></a>
+    <!-- ============== PAPER SECTION: STATUS & CONTACT ============== -->
+    <section class="band-paper">
+      <div class="container">
+        <div class="eyebrow reveal" data-i18n="st_eyebrow">Live Status Overview</div>
+
+        <div class="status-heading-row reveal">
+          <h2 data-i18n="st_title">What is happening right now</h2>
+          <p class="status-sub" data-i18n="st_sub">A quick summary while we polish the site and fix the holiday issues behind the scenes.</p>
+        </div>
+
+        <div class="status-table reveal">
+          <div class="status-row">
+            <span class="sr-num">01</span>
+            <div class="sr-name" data-i18n="r1_n">Main Website</div>
+            <div class="sr-desc" data-i18n="r1_d">Temporarily paused for technical fixes, layout upgrades, and stability checks before returning online.</div>
+            <span class="sr-badge badge-work" data-i18n="r1_b">In progress</span>
           </div>
-          <div class="hero-index" data-i18n="heroIndex">A world in the making · 001</div>
-        </div>
-      </div>
-      <div class="hero-stamp" aria-hidden="true"><div>THE YARD<strong>SY.</strong>WINTER / 26—27</div></div>
-      <div class="hero-scroll" aria-hidden="true"><span data-i18n="scroll">Scroll to explore</span><span></span></div>
-    </section>
-
-    <div class="ticker" aria-hidden="true"><div class="ticker-track">
-      <div class="ticker-item">SmugYard Studio</div><div class="ticker-item" data-i18n="ticker1">Project 01 · In development</div><div class="ticker-item" data-i18n="ticker2">Offline foundations first</div><div class="ticker-item" data-i18n="ticker3">Seasonal worlds</div><div class="ticker-item" data-i18n="ticker4">A long-term online vision</div>
-      <div class="ticker-item">SmugYard Studio</div><div class="ticker-item" data-i18n="ticker1">Project 01 · In development</div><div class="ticker-item" data-i18n="ticker2">Offline foundations first</div><div class="ticker-item" data-i18n="ticker3">Seasonal worlds</div><div class="ticker-item" data-i18n="ticker4">A long-term online vision</div>
-    </div></div>
-
-    <section class="intro section-pad" id="studio">
-      <div class="shell">
-        <div class="intro-grid">
-          <div class="reveal"><div class="eyebrow" data-i18n="introEye">01 / The studio</div><h2 class="intro-title" data-i18n-html="introTitle">Small by design.<br><em>Ambitious by nature.</em></h2></div>
-          <p class="intro-copy reveal" data-i18n-html="introCopy">SmugYard is an independent game studio focused on <strong>responsive 2D mobile experiences</strong>. We believe a strong game is not built by rushing toward a launch. It starts with a clear foundation: thoughtful controls, satisfying mechanics, and a world worth returning to.</p>
-        </div>
-        <div class="intro-foot reveal"><span data-i18n="introFoot1">Independent mindset</span><span data-i18n="introFoot2">Built with patience · Made to evolve</span><span>SMUGYARD / 2026</span></div>
-      </div>
-    </section>
-
-    <section class="studio section-pad">
-      <div class="shell">
-        <div class="section-head reveal"><div><div class="eyebrow" data-i18n="approachEye">02 / What shapes the work</div><h2 data-i18n-html="approachTitle">A foundation<br><span>before the frontier.</span></h2></div><p class="section-aside" data-i18n="approachAside">Our direction is built around three connected ideas. Each has a purpose, and each earns its place in the experience.</p></div>
-        <div class="pillars">
-          <article class="pillar reveal"><div class="pillar-num">01 — SYSTEMS</div><div class="pillar-icon" aria-hidden="true">◈</div><h3 data-i18n="pillar1Title">Core gameplay</h3><p data-i18n="pillar1Copy">Controls, timing, performance and game feel come first. The offline experience is the foundation everything else depends on.</p></article>
-          <article class="pillar reveal"><div class="pillar-num">02 — ATMOSPHERE</div><div class="pillar-icon" aria-hidden="true">✳</div><h3 data-i18n="pillar2Title">Living seasons</h3><p data-i18n="pillar2Copy">Seasonal themes and limited-time moments give the world a changing rhythm — without losing its identity.</p></article>
-          <article class="pillar reveal"><div class="pillar-num">03 — CONNECTION</div><div class="pillar-icon" aria-hidden="true">⌁</div><h3 data-i18n="pillar3Title">Shared worlds</h3><p data-i18n="pillar3Copy">Online play is a longer-term ambition: a space where players can meet, compete and create stories together.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="winter section-pad" id="winter">
-      <div class="shell">
-        <div class="winter-top reveal"><div><div class="eyebrow" data-i18n="winterEye">03 / A seasonal chapter · 2026—27</div><h2 class="winter-heading" data-i18n-html="winterTitle">A quieter season.<br><span>A brighter world.</span></h2></div><p class="winter-intro" data-i18n="winterIntro">The Winter Edition brings a new atmosphere to the Yard. A seasonal layer for the studio while Project 01 continues to take shape.</p></div>
-        <div class="winter-scene reveal" role="img" data-i18n-aria="winterSceneAlt" aria-label="An illustrated winter mountain landscape beneath a pale moon">
-          <div class="scene-grid"></div><div class="scene-moon"></div><div class="scene-mountain one"></div><div class="scene-mountain two"></div><div class="scene-forest"></div><div class="scene-lights"></div>
-          <div class="scene-mark"><span data-i18n="sceneLabel">The Yard · Winter edition</span><strong>WINTER<br>IN MOTION.</strong></div>
-          <div class="scene-coordinates">46° 28′ N<br>2026 / 27 — SMUGYARD</div>
-        </div>
-        <div class="winter-cards">
-          <article class="winter-card reveal"><small>01 / <span data-i18n="winterCard1Tag">ATMOSPHERE</span></small><h3 data-i18n="winterCard1Title">A world transformed</h3><p data-i18n="winterCard1Copy">A cold palette, distant lights and the stillness of a winter night — a different way to experience the Yard.</p></article>
-          <article class="winter-card reveal"><small>02 / <span data-i18n="winterCard2Tag">DETAIL</span></small><h3 data-i18n="winterCard2Title">Made to feel alive</h3><p data-i18n="winterCard2Copy">Subtle motion, layered scenery and small interactions make the season feel present, not pasted on.</p></article>
-          <article class="winter-card reveal"><small>03 / <span data-i18n="winterCard3Tag">WHAT'S NEXT</span></small><h3 data-i18n="winterCard3Title">The work continues</h3><p data-i18n="winterCard3Copy">Seasonal events and online play remain part of the longer-term direction for Project 01.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="project section-pad" id="project">
-      <div class="shell">
-        <div class="project-head reveal"><div><div class="eyebrow" data-i18n="projectEye">04 / Production · Interactive roadmap</div><h2 class="project-title">PROJECT 01</h2></div><p class="project-description" data-i18n="projectIntro">Our debut title is in early development. Explore the roadmap to see the intended direction — from a focused offline foundation to a connected online experience.</p></div>
-        <div class="roadmap reveal">
-          <div class="roadmap-nav" role="tablist" aria-label="Project roadmap phases">
-            <button type="button" class="phase-button" role="tab" id="phaseTab0" aria-controls="phasePanel" aria-selected="true" data-phase="0"><span class="phase-number">01</span><span class="phase-name"><strong data-i18n="phase0Name">Offline foundation</strong><small data-i18n="phase0State">Current focus</small></span><i class="phase-status" aria-hidden="true"></i></button>
-            <button type="button" class="phase-button" role="tab" id="phaseTab1" aria-controls="phasePanel" aria-selected="false" data-phase="1" tabindex="-1"><span class="phase-number">02</span><span class="phase-name"><strong data-i18n="phase1Name">Seasonal expansion</strong><small data-i18n="phase1State">Planned direction</small></span><i class="phase-status" aria-hidden="true"></i></button>
-            <button type="button" class="phase-button" role="tab" id="phaseTab2" aria-controls="phasePanel" aria-selected="false" data-phase="2" tabindex="-1"><span class="phase-number">03</span><span class="phase-name"><strong data-i18n="phase2Name">Online world</strong><small data-i18n="phase2State">Long-term vision</small></span><i class="phase-status" aria-hidden="true"></i></button>
+          <div class="status-row">
+            <span class="sr-num">02</span>
+            <div class="sr-name" data-i18n="r2_n">Project 01 Development</div>
+            <div class="sr-desc" data-i18n="r2_d">Continuing separately without interruption — building the offline foundation first before the online update.</div>
+            <span class="sr-badge badge-dev" data-i18n="r2_b">Active</span>
           </div>
-          <div class="roadmap-content" id="phasePanel" role="tabpanel" aria-labelledby="phaseTab0" tabindex="0">
-            <div class="phase-meta"><span id="phaseMeta" data-i18n="phaseMeta0">PHASE 01 / THE FOUNDATION</span><span class="phase-line"></span><span data-i18n="phaseMetaRight">PROJECT ROADMAP</span></div>
-            <div class="phase-content"><h3 id="phaseTitle" data-i18n="phaseTitle0">Make the fundamentals feel right.</h3><p id="phaseCopy" data-i18n="phaseCopy0">The first priority is a complete, enjoyable offline core: responsive controls, dependable performance and mechanics with enough depth to keep players coming back.</p><div class="phase-tags" id="phaseTags"><span data-i18n="phaseTag01">Gameplay systems</span><span data-i18n="phaseTag02">Performance</span><span data-i18n="phaseTag03">Offline play</span></div></div>
-            <div class="phase-note" data-i18n="phaseNote">Direction is indicative and may evolve during development.</div>
+          <div class="status-row">
+            <span class="sr-num">03</span>
+            <div class="sr-name" data-i18n="r3_n">Official Channels</div>
+            <div class="sr-desc" data-i18n="r3_d">Telegram, YouTube, GitHub, and studio email remain online and open while the website is being updated.</div>
+            <span class="sr-badge badge-ok" data-i18n="r3_b">Online</span>
           </div>
         </div>
-        <div class="facts reveal">
-          <div class="fact"><strong>2026</strong><span data-i18n="fact1">Studio founded</span></div>
-          <div class="fact"><strong>2D</strong><span data-i18n="fact2">Mobile game focus</span></div>
-          <div class="fact"><strong>03</strong><span data-i18n="fact3">Development phases</span></div>
-          <div class="fact"><strong>05</strong><span data-i18n="fact4">Official destinations</span></div>
+
+        <div class="eyebrow reveal" data-i18n="reach_eyebrow">Stay Connected</div>
+        <div class="channels-quick reveal">
+          <div class="cq-card">
+            <div>
+              <div class="cq-label">Telegram</div>
+              <div class="cq-value">@smugyard</div>
+            </div>
+            <div class="cq-btns">
+              <button class="paper-btn" type="button" data-copy="https://t.me/smugyard" data-i18n="btn_copy">Copy</button>
+              <a class="paper-btn" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">Open &nearr;</a>
+            </div>
+          </div>
+
+          <div class="cq-card">
+            <div>
+              <div class="cq-label" data-i18n="lbl_email">Email</div>
+              <div class="cq-value">smugyard@gmail.com</div>
+            </div>
+            <div class="cq-btns">
+              <button class="paper-btn" type="button" data-copy="smugyard@gmail.com" data-i18n="btn_copy">Copy</button>
+              <a class="paper-btn" href="mailto:smugyard@gmail.com" data-i18n="btn_mail">Write &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="disavow-strip reveal">
+          <span data-i18n-html="dis_text"><strong>Important:</strong> We are not on X (Twitter), TikTok, or Instagram. Only trust the five links listed in our Official directory.</span>
+          <button class="paper-btn" type="button" id="openOfficialPaperBtn" data-i18n="dis_btn">View all 5 links &rarr;</button>
         </div>
       </div>
-    </section>
-
-    <section class="journal section-pad" id="journal">
-      <div class="shell">
-        <div class="journal-head reveal"><div><div class="eyebrow" data-i18n="journalEye">05 / Dispatches</div><h2 data-i18n="journalTitle">Studio notes.</h2></div><a class="journal-link" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="journalLink">Follow the updates on Telegram ↗</a></div>
-        <div class="news-list reveal">
-          <article class="news-item open"><button type="button" class="news-trigger" aria-expanded="true"><span class="news-date" data-i18n="news1Date">31 December 2026</span><span class="news-title" data-i18n="news1Title">A seasonal atmosphere — and a new year ahead</span><span class="news-plus" aria-hidden="true">+</span></button><div class="news-body"><div class="news-body-inner"><div class="news-copy"><p data-i18n="news1P1">Atmosphere and small seasonal details matter to how we want SmugYard to feel. We plan to introduce seasonal updates and holiday events step by step, once the foundations are ready.</p><p data-i18n="news1P2">Thank you for being here at the start of the Yard. Here's to a strong and memorable 2027.</p></div></div></div></article>
-          <article class="news-item"><button type="button" class="news-trigger" aria-expanded="false"><span class="news-date" data-i18n="news2Date">30 December 2026</span><span class="news-title" data-i18n="news2Title">SmugYard is open — starting offline, built for online</span><span class="news-plus" aria-hidden="true">+</span></button><div class="news-body"><div class="news-body-inner"><div class="news-copy"><p data-i18n="news2P1">Day one of SmugYard. Development of our debut game is underway in an early phase. The focus is on building the core mechanics properly instead of rushing out something unfinished.</p><p data-i18n="news2P2">When the offline foundation is ready, the longer-term plan is to bring the game online. Development updates will appear here, on Telegram and on YouTube.</p></div></div></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="official section-pad" id="official">
-      <div class="shell">
-        <div class="official-head reveal"><div><div class="eyebrow" data-i18n="officialEye">06 / Trust & verification</div><h2 data-i18n-html="officialTitle">One name.<br>Five official destinations.</h2></div><p class="official-intro" data-i18n="officialIntro">These are the only official SmugYard channels. Check this directory before trusting a profile, message or download using our name.</p></div>
-        <div class="channel-list reveal">
-          <div class="channel"><span class="channel-num">01</span><span class="channel-name" data-i18n="channelWebsite">Website · Primary</span><a class="channel-url" href="https://smugyard.github.io" target="_blank" rel="noopener noreferrer">smugyard.github.io</a><div class="channel-actions"><button class="copy-button" type="button" data-copy="https://smugyard.github.io" data-i18n="copy">Copy</button><a href="https://smugyard.github.io" target="_blank" rel="noopener noreferrer" data-i18n="open">Open ↗</a></div></div>
-          <div class="channel"><span class="channel-num">02</span><span class="channel-name" data-i18n="channelEmail">Email</span><a class="channel-url" href="mailto:smugyard@gmail.com">smugyard@gmail.com</a><div class="channel-actions"><button class="copy-button" type="button" data-copy="smugyard@gmail.com" data-i18n="copy">Copy</button><a href="mailto:smugyard@gmail.com" data-i18n="write">Write ↗</a></div></div>
-          <div class="channel"><span class="channel-num">03</span><span class="channel-name">YouTube</span><a class="channel-url" href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer">youtube.com/@smugyard</a><div class="channel-actions"><button class="copy-button" type="button" data-copy="https://www.youtube.com/@smugyard" data-i18n="copy">Copy</button><a href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer" data-i18n="open">Open ↗</a></div></div>
-          <div class="channel"><span class="channel-num">04</span><span class="channel-name">Telegram</span><a class="channel-url" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer">t.me/smugyard</a><div class="channel-actions"><button class="copy-button" type="button" data-copy="https://t.me/smugyard" data-i18n="copy">Copy</button><a href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="open">Open ↗</a></div></div>
-          <div class="channel"><span class="channel-num">05</span><span class="channel-name">GitHub</span><a class="channel-url" href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">github.com/smugyard</a><div class="channel-actions"><button class="copy-button" type="button" data-copy="https://github.com/smugyard" data-i18n="copy">Copy</button><a href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="open">Open ↗</a></div></div>
-        </div>
-        <div class="not-official reveal"><div><small data-i18n="notOfficialLabel">Important · Not affiliated with SmugYard</small><p data-i18n-html="notOfficialCopy"><strong>SmugYard does not operate official accounts</strong> on the platforms listed here. Profiles using our name there are not verified by this directory.</p></div><div class="not-badges"><span>X / Twitter</span><span>TikTok</span><span>Instagram</span></div></div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="closing-content reveal"><div class="eyebrow" data-i18n="closingEye">The beginning is a place of its own</div><h2 data-i18n-html="closingTitle">See you<br>in the Yard.</h2><p data-i18n="closingCopy">Follow the official channels for honest development notes, project milestones and what's coming next.</p><a class="button-primary" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer"><span data-i18n="closingCta">Follow SmugYard</span><span class="arrow" aria-hidden="true">↗</span></a></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="shell">
-      <div class="footer-top">
-        <div class="footer-brand"><a class="brand" href="#top"><img src="logo.svg" alt="" width="32" height="32"><span class="brand-name">SmugYard<span>Independent game studio</span></span></a><p data-i18n="footerDesc">An independent game studio building responsive 2D mobile experiences, seasonal atmosphere and a thoughtful path from offline foundations to shared online play.</p><a class="footer-mail" href="mailto:smugyard@gmail.com">smugyard@gmail.com</a></div>
-        <div class="footer-col"><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#studio" data-i18n="navStudio">Studio</a><a href="#project" data-i18n="navProject">Project 01</a><a href="#journal" data-i18n="navJournal">Journal</a><a href="#winter" data-i18n="navWinter">Winter edition</a></div></div>
-        <div class="footer-col"><h3 data-i18n="footerInfo">Information</h3><div class="footer-links"><a href="#official" data-i18n="navOfficial">Official channels</a><a href="privacy.html" data-i18n="footerPrivacy">Privacy policy</a><a href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-meta">
+        <span>&copy; 2026 SmugYard</span>
+        <div class="footer-links">
+          <a href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" id="openOfficialFootBtn" data-i18n="foot_official">Official !</button>
+        </div>
       </div>
-      <div class="footer-bottom"><span>© 2026–2027 SMUGYARD. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerMade">Independent by nature · Built with intention</span><a href="privacy.html" data-i18n="footerPrivacy">Privacy policy</a></div>
     </div>
+    <div class="footer-wordmark" aria-hidden="true">SMUGYARD</div>
   </footer>
 
-  <button class="atmosphere-toggle" id="atmosphereToggle" type="button" aria-pressed="false"><span class="toggle-snow" aria-hidden="true">✳</span><span id="atmosphereLabel" data-i18n="toggleWinter">Winter atmosphere</span></button>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ============== MODAL: OFFICIAL CHANNELS ============== -->
+  <div class="modal-backdrop" id="officialModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="officialModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="officialModalTitle" data-i18n="off_title">Official SmugYard Channels</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="officialModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="ch-list">
+        <div class="ch-item">
+          <div class="ch-info">
+            <strong data-i18n="ch_site">Website</strong>
+            <a href="https://smugyard.github.io">https://smugyard.github.io</a>
+          </div>
+          <div class="ch-acts">
+            <button class="dark-mini-btn" type="button" data-copy="https://smugyard.github.io" data-i18n="btn_copy">Copy</button>
+          </div>
+        </div>
+        <div class="ch-item">
+          <div class="ch-info">
+            <strong data-i18n="lbl_email">Email</strong>
+            <a href="mailto:smugyard@gmail.com">smugyard@gmail.com</a>
+          </div>
+          <div class="ch-acts">
+            <button class="dark-mini-btn" type="button" data-copy="smugyard@gmail.com" data-i18n="btn_copy">Copy</button>
+            <a class="dark-mini-btn" href="mailto:smugyard@gmail.com" data-i18n="btn_mail">Write &nearr;</a>
+          </div>
+        </div>
+        <div class="ch-item">
+          <div class="ch-info">
+            <strong>YouTube</strong>
+            <a href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer">youtube.com/@smugyard</a>
+          </div>
+          <div class="ch-acts">
+            <button class="dark-mini-btn" type="button" data-copy="https://www.youtube.com/@smugyard" data-i18n="btn_copy">Copy</button>
+            <a class="dark-mini-btn" href="https://www.youtube.com/@smugyard" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">Open &nearr;</a>
+          </div>
+        </div>
+        <div class="ch-item">
+          <div class="ch-info">
+            <strong>Telegram</strong>
+            <a href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer">t.me/smugyard</a>
+          </div>
+          <div class="ch-acts">
+            <button class="dark-mini-btn" type="button" data-copy="https://t.me/smugyard" data-i18n="btn_copy">Copy</button>
+            <a class="dark-mini-btn" href="https://t.me/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">Open &nearr;</a>
+          </div>
+        </div>
+        <div class="ch-item">
+          <div class="ch-info">
+            <strong>GitHub</strong>
+            <a href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer">github.com/smugyard</a>
+          </div>
+          <div class="ch-acts">
+            <button class="dark-mini-btn" type="button" data-copy="https://github.com/smugyard" data-i18n="btn_copy">Copy</button>
+            <a class="dark-mini-btn" href="https://github.com/smugyard" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">Open &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-warn">
+        <div data-i18n="off_warn">We maintain zero accounts on these platforms. Any profile claiming to be SmugYard there is unofficial.</div>
+        <div class="strike-list">
+          <span class="strike-tag">X (Twitter)</span>
+          <span class="strike-tag">TikTok</span>
+          <span class="strike-tag">Instagram</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== MODAL: MINI ARCADE (ORBITAL LOCK) ============== -->
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="gameModalTitle" data-i18n="game_title">Signal Lock</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="gameModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="game-wrap">
+        <div class="game-stats">
+          <span><span data-i18n="g_score">Score</span>: <strong id="gScore">0</strong></span>
+          <span><span data-i18n="g_best">Best</span>: <strong id="gBest">0</strong></span>
+        </div>
+        <canvas id="gameCanvas" width="360" height="360" aria-label="Signal Lock mini-game"></canvas>
+        <div class="game-help">
+          <span id="gHint" data-i18n="g_hint">Tap or press Space when the marker hits the red arc.</span>
+          <button class="dark-mini-btn" type="button" id="gRestartBtn" data-i18n="g_restart">Restart</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    (() => {
-      'use strict';
-      const translations = {
-        en: {
-          skip:'Skip to content',navStudio:'Studio',navProject:'Project 01',navJournal:'Journal',navWinter:'Winter edition',navOfficial:'Official channels',
-          heroKicker:'An independent game studio · Est. 2026',seasonLabel:'WINTER 2026—27 · NEW YEAR EDITION',heroLine1:"First,",heroLine2:"the game.",heroDeck:"SmugYard is an independent studio developing 2D mobile games. Project 01 is in early development. For now, the focus is on getting the game itself right.",heroExplore:'Explore Project 01',heroStudio:'Discover the studio',heroIndex:'A world in the making · 001',scroll:'Scroll to explore',
-          ticker1:'Project 01 · In development',ticker2:'Offline foundations first',ticker3:'Seasonal worlds',ticker4:'A long-term online vision',introEye:'01 / The studio',introTitle:"One project.<br>Built properly.",introCopy:"SmugYard is an independent game studio focused on <strong>2D mobile games</strong>. Right now, we are working on Project 01: refining its controls, performance and core gameplay before moving on to bigger features.",introFoot1:"Independent studio",introFoot2:"One step at a time · No rushed launches",
-          approachEye:'02 / What shapes the work',approachTitle:"Start with<br><span>what matters.</span>",approachAside:"Three priorities guide the work on Project 01. The order is deliberate: build a solid game first, then add to the world around it.",pillar1Title:"Gameplay first",pillar1Copy:"Controls should feel direct, performance should stay stable, and the main gameplay loop should be enjoyable on its own.",pillar2Title:"Seasonal updates",pillar2Copy:"Seasonal events should add something to the world, not just change its colours. They should feel like part of the game.",pillar3Title:"Online, later",pillar3Copy:"Multiplayer is part of the long-term plan. First, the offline game needs to stand on its own.",
-          winterEye:'03 / A seasonal chapter · 2026—27',winterTitle:"Winter has arrived.<br><span>Welcome to the Yard.</span>",winterIntro:"The site has a winter look for the turn of the year. Project 01 is still in early development; this seasonal edition gives the studio a chance to share a little of the atmosphere we have in mind.",winterSceneAlt:'An illustrated winter mountain landscape beneath a pale moon',sceneLabel:'The Yard · Winter edition',winterCard1Tag:'ATMOSPHERE',winterCard1Title:'A world transformed',winterCard1Copy:'A cold palette, distant lights and the stillness of a winter night — a different way to experience the Yard.',winterCard2Tag:'DETAIL',winterCard2Title:'Made to feel alive',winterCard2Copy:'Subtle motion, layered scenery and small interactions make the season feel present, not pasted on.',winterCard3Tag:"WHAT'S NEXT",winterCard3Title:'The work continues',winterCard3Copy:'Seasonal events and online play remain part of the longer-term direction for Project 01.',
-          projectEye:'04 / Production · Interactive roadmap',projectIntro:"Project 01 is in early development. The roadmap lays out the intended order of work: finish the offline foundation, build seasonal content around it, then explore online play. The plan may change as development moves forward.",phase0Name:'Offline foundation',phase0State:'Current focus',phase1Name:'Seasonal expansion',phase1State:'Planned direction',phase2Name:'Online world',phase2State:'Long-term vision',phaseMeta0:'PHASE 01 / THE FOUNDATION',phaseMeta1:'PHASE 02 / THE WORLD',phaseMeta2:'PHASE 03 / CONNECTION',phaseMetaRight:'PROJECT ROADMAP',phaseTitle0:'Make the fundamentals feel right.',phaseCopy0:'The first priority is a complete, enjoyable offline core: responsive controls, dependable performance and mechanics with enough depth to keep players coming back.',phaseTitle1:'Give the world a changing rhythm.',phaseCopy1:'Build on the core with seasonal environments, limited-time events and meaningful reasons to return. Every update should add atmosphere without losing the identity of the game.',phaseTitle2:'Bring players into the same world.',phaseCopy2:'The long-term vision is online play — shared spaces, competition and social moments. This phase depends on a strong, stable foundation and will evolve with development.',phaseTag01:'Gameplay systems',phaseTag02:'Performance',phaseTag03:'Offline play',phaseTag11:'Seasonal events',phaseTag12:'World building',phaseTag13:'New experiences',phaseTag21:'Online systems',phaseTag22:'Multiplayer',phaseTag23:'Community',phaseNote:'Direction is indicative and may evolve during development.',fact1:'Studio founded',fact2:'Mobile game focus',fact3:'Development phases',fact4:'Official destinations',
-          journalEye:'05 / Dispatches',journalTitle:'Studio notes.',journalLink:'Follow the updates on Telegram ↗',news1Date:'31 December 2026',news1Title:'A seasonal atmosphere — and a new year ahead',news1P1:'Atmosphere and small seasonal details matter to how we want SmugYard to feel. We plan to introduce seasonal updates and holiday events step by step, once the foundations are ready.',news1P2:"Thank you for being here at the start of the Yard. Here's to a strong and memorable 2027.",news2Date:'30 December 2026',news2Title:'SmugYard is open — starting offline, built for online',news2P1:'Day one of SmugYard. Development of our debut game is underway in an early phase. The focus is on building the core mechanics properly instead of rushing out something unfinished.',news2P2:'When the offline foundation is ready, the longer-term plan is to bring the game online. Development updates will appear here, on Telegram and on YouTube.',
-          officialEye:'06 / Trust & verification',officialTitle:'One name.<br>Five official destinations.',officialIntro:'These are the only official SmugYard channels. Check this directory before trusting a profile, message or download using our name.',channelWebsite:'Website · Primary',channelEmail:'Email',copy:'Copy',open:'Open ↗',write:'Write ↗',notOfficialLabel:'Important · Not affiliated with SmugYard',notOfficialCopy:'<strong>SmugYard does not operate official accounts</strong> on the platforms listed here. Profiles using our name there are not verified by this directory.',
-          closingEye:'The beginning is a place of its own',closingTitle:'See you<br>in the Yard.',closingCopy:"Follow the official channels for confirmed updates, notes from development and announcements about Project 01.",closingCta:'Follow SmugYard',footerDesc:"An independent studio developing 2D mobile games. Project 01 is in early development, starting with an offline foundation and a longer-term goal of online play.",footerExplore:'Explore',footerInfo:'Information',footerPrivacy:'Privacy policy',rights:'All rights reserved.',footerMade:'Independent by nature · Built with intention',toggleWinter:'Winter atmosphere',toggleClear:'Clear atmosphere',copied:'Copied to clipboard',copyFailed:'Could not copy — please copy the link manually.'
-        },
-        de: {
-          skip:'Zum Inhalt springen',navStudio:'Studio',navProject:'Projekt 01',navJournal:'Journal',navWinter:'Winter-Edition',navOfficial:'Offizielle Kanäle',
-          heroKicker:'Unabhängiges Game-Studio · Gegründet 2026',seasonLabel:'WINTER 2026—27 · NEUJAHRS-EDITION',heroLine1:"Erst das",heroLine2:"Spiel.",heroDeck:"SmugYard ist ein unabhängiges Studio für 2D-Mobile-Games. Project 01 befindet sich noch in einer frühen Entwicklungsphase. Im Moment geht es darum, das Spiel selbst richtig gut zu machen.",heroExplore:'Projekt 01 entdecken',heroStudio:'Das Studio entdecken',heroIndex:'Eine Welt im Aufbau · 001',scroll:'Weiter entdecken',
-          ticker1:'Projekt 01 · In Entwicklung',ticker2:'Zuerst das Offline-Fundament',ticker3:'Saisonale Welten',ticker4:'Eine langfristige Online-Vision',introEye:'01 / Das Studio',introTitle:"Ein Projekt.<br>Sauber umgesetzt.",introCopy:"SmugYard ist ein unabhängiges Game-Studio mit Fokus auf <strong>2D-Mobile-Games</strong>. Bei Project 01 arbeiten wir zuerst an Steuerung, Performance und Kernmechaniken, bevor größere Funktionen hinzukommen.",introFoot1:"Unabhängiges Studio",introFoot2:"Schritt für Schritt · Ohne überstürzten Launch",
-          approachEye:'02 / Was unsere Arbeit prägt',approachTitle:"Zuerst das,<br><span>was wirklich zählt.</span>",approachAside:"Drei Prioritäten bestimmen die Arbeit an Project 01. Die Reihenfolge ist bewusst gewählt: Zuerst muss das Spiel überzeugen, danach wächst die Welt darum herum.",pillar1Title:"Gameplay zuerst",pillar1Copy:"Die Steuerung soll direkt reagieren, die Performance stabil bleiben und der eigentliche Spielablauf schon für sich Spaß machen.",pillar2Title:"Saisonale Updates",pillar2Copy:"Saisonale Events sollen die Spielwelt sinnvoll ergänzen und nicht nur ihre Farben ändern. Sie sollen sich wie ein Teil des Spiels anfühlen.",pillar3Title:"Online kommt später",pillar3Copy:"Mehrspieler ist Teil der langfristigen Planung. Zuerst muss das Offline-Spiel für sich allein überzeugen.",
-          winterEye:'03 / Ein saisonales Kapitel · 2026—27',winterTitle:"Der Winter ist da.<br><span>Willkommen im Yard.</span>",winterIntro:"Zum Jahreswechsel bekommt die SmugYard-Website einen winterlichen Look. Project 01 befindet sich weiterhin in einer frühen Entwicklungsphase; diese saisonale Ausgabe zeigt einen kleinen Teil der Atmosphäre, die wir uns vorstellen.",winterSceneAlt:'Illustrierte Winterberglandschaft unter einem hellen Mond',sceneLabel:'The Yard · Winter-Edition',winterCard1Tag:'ATMOSPHÄRE',winterCard1Title:'Eine Welt im Wandel',winterCard1Copy:'Kühle Farben, ferne Lichter und die Stille einer Winternacht — eine andere Art, den Yard zu erleben.',winterCard2Tag:'DETAIL',winterCard2Title:'Zum Leben erweckt',winterCard2Copy:'Dezente Bewegung, geschichtete Landschaften und kleine Interaktionen lassen die Jahreszeit lebendig wirken.',winterCard3Tag:'AUSBLICK',winterCard3Title:'Die Arbeit geht weiter',winterCard3Copy:'Saisonale Events und Online-Spiel bleiben Teil der langfristigen Ausrichtung von Project 01.',
-          projectEye:'04 / Produktion · Interaktive Roadmap',projectIntro:"Project 01 befindet sich in einer frühen Entwicklungsphase. Die Roadmap zeigt die geplante Reihenfolge: zuerst ein solides Offline-Fundament, danach saisonale Inhalte und langfristig Online-Spiel. Der Plan kann sich während der Entwicklung ändern.",phase0Name:'Offline-Fundament',phase0State:'Aktueller Fokus',phase1Name:'Saisonaler Ausbau',phase1State:'Geplante Richtung',phase2Name:'Online-Welt',phase2State:'Langfristige Vision',phaseMeta0:'PHASE 01 / DAS FUNDAMENT',phaseMeta1:'PHASE 02 / DIE WELT',phaseMeta2:'PHASE 03 / VERBINDUNG',phaseMetaRight:'PROJEKT-ROADMAP',phaseTitle0:'Die Grundlagen müssen sich richtig anfühlen.',phaseCopy0:'Priorität hat ein vollständiger, überzeugender Offline-Kern: eine direkte Steuerung, zuverlässige Performance und Mechaniken mit genug Tiefe, um Spieler wiederkommen zu lassen.',phaseTitle1:'Die Welt bekommt einen eigenen Rhythmus.',phaseCopy1:'Auf dem Kern bauen saisonale Umgebungen, zeitlich begrenzte Events und sinnvolle Gründe zur Rückkehr auf. Jedes Update soll Atmosphäre hinzufügen, ohne die Identität des Spiels zu verlieren.',phaseTitle2:'Spieler in dieselbe Welt bringen.',phaseCopy2:'Die langfristige Vision ist Online-Spiel — gemeinsame Bereiche, Wettbewerb und soziale Momente. Diese Phase setzt ein starkes, stabiles Fundament voraus und entwickelt sich mit dem Projekt.',phaseTag01:'Gameplay-Systeme',phaseTag02:'Performance',phaseTag03:'Offline-Spiel',phaseTag11:'Saisonale Events',phaseTag12:'Weltenbau',phaseTag13:'Neue Erlebnisse',phaseTag21:'Online-Systeme',phaseTag22:'Mehrspieler',phaseTag23:'Community',phaseNote:'Die Ausrichtung ist vorläufig und kann sich während der Entwicklung verändern.',fact1:'Studio gegründet',fact2:'Fokus auf Mobile Games',fact3:'Entwicklungsphasen',fact4:'Offizielle Anlaufstellen',
-          journalEye:'05 / Neuigkeiten',journalTitle:'Studio-Notizen.',journalLink:'Updates auf Telegram verfolgen ↗',news1Date:'31. Dezember 2026',news1Title:'Winterstimmung — und ein neues Jahr vor uns',news1P1:'Atmosphäre und saisonale Details sind wichtig für das Gefühl, das SmugYard vermitteln soll. Sobald das Fundament steht, möchten wir saisonale Updates und Feiertagsevents Schritt für Schritt einführen.',news1P2:'Danke, dass ihr von Anfang an dabei seid. Auf ein starkes und unvergessliches Jahr 2027.',news2Date:'30. Dezember 2026',news2Title:'SmugYard ist gestartet — zuerst offline, mit Online-Ziel',news2P1:'Der erste Tag von SmugYard. Unser Debütspiel befindet sich in einer frühen Entwicklungsphase. Der Fokus liegt darauf, die grundlegenden Mechaniken sauber aufzubauen, statt ein unfertiges Spiel zu überstürzen.',news2P2:'Sobald das Offline-Fundament bereit ist, soll das Spiel langfristig online gehen. Entwicklungsupdates erscheinen hier, auf Telegram und auf YouTube.',
-          officialEye:'06 / Vertrauen & Verifizierung',officialTitle:'Ein Name.<br>Fünf offizielle Anlaufstellen.',officialIntro:'Dies sind die einzigen offiziellen SmugYard-Kanäle. Prüfe dieses Verzeichnis, bevor du einem Profil, einer Nachricht oder einem Download unter unserem Namen vertraust.',channelWebsite:'Website · Primär',channelEmail:'E-Mail',copy:'Kopieren',open:'Öffnen ↗',write:'Schreiben ↗',notOfficialLabel:'Wichtig · Nicht mit SmugYard verbunden',notOfficialCopy:'<strong>SmugYard betreibt auf den hier aufgeführten Plattformen keine offiziellen Konten.</strong> Profile mit unserem Namen werden durch dieses Verzeichnis nicht bestätigt.',
-          closingEye:'Jeder Anfang ist ein eigener Ort',closingTitle:'Wir sehen uns<br>im Yard.',closingCopy:"Folge den offiziellen Kanälen für bestätigte Updates, Einblicke in die Entwicklung und Ankündigungen zu Project 01.",closingCta:'SmugYard folgen',footerDesc:"Ein unabhängiges Studio für 2D-Mobile-Games. Project 01 befindet sich in einer frühen Entwicklungsphase: Zuerst entsteht ein solides Offline-Fundament, langfristig ist Online-Spiel geplant.",footerExplore:'Entdecken',footerInfo:'Informationen',footerPrivacy:'Datenschutzerklärung',rights:'Alle Rechte vorbehalten.',footerMade:'Unabhängig im Denken · Mit Anspruch entwickelt',toggleWinter:'Winter-Atmosphäre',toggleClear:'Klare Atmosphäre',copied:'In die Zwischenablage kopiert',copyFailed:'Kopieren nicht möglich — bitte Link manuell kopieren.'
-        },
-        uk: {
-          skip:'Перейти до вмісту',navStudio:'Студія',navProject:'Проєкт 01',navJournal:'Новини',navWinter:'Зимова версія',navOfficial:'Офіційні канали',
-          heroKicker:'Незалежна ігрова студія · Заснована у 2026',seasonLabel:'ЗИМА 2026—27 · НОВОРІЧНЕ ВИДАННЯ',heroLine1:"Спершу —",heroLine2:"сама гра.",heroDeck:"SmugYard — незалежна студія, яка розробляє 2D-ігри для мобільних пристроїв. Project 01 ще на ранньому етапі. Зараз головне — зробити саму гру справді якісною.",heroExplore:'Відкрити проєкт 01',heroStudio:'Познайомитися зі студією',heroIndex:'Світ у процесі створення · 001',scroll:'Гортай, щоб дослідити',
-          ticker1:'Проєкт 01 · У розробці',ticker2:'Спочатку офлайн-основа',ticker3:'Сезонні світи',ticker4:'Довгострокове бачення онлайн',introEye:'01 / Студія',introTitle:"Один проєкт.<br>Зроблений як слід.",introCopy:"SmugYard — незалежна ігрова студія, що зосереджена на <strong>2D-іграх для мобільних пристроїв</strong>. У Project 01 ми спершу доводимо до ладу керування, продуктивність та основний ігровий процес — і лише потім беремося за масштабніші функції.",introFoot1:"Незалежна студія",introFoot2:"Крок за кроком · Без поспішних запусків",
-          approachEye:'02 / Що формує нашу роботу',approachTitle:"Спершу —<br><span>найважливіше.</span>",approachAside:"У Project 01 є три головні пріоритети. Порядок невипадковий: спочатку створити хорошу гру, а вже потім розвивати світ навколо неї.",pillar1Title:"Геймплей на першому місці",pillar1Copy:"Керування має бути чітким, гра — працювати стабільно, а основний ігровий процес — приносити задоволення сам по собі.",pillar2Title:"Сезонні оновлення",pillar2Copy:"Сезонні події мають доповнювати ігровий світ, а не просто змінювати його кольори. Вони повинні відчуватися частиною самої гри.",pillar3Title:"Онлайн — згодом",pillar3Copy:"Мультиплеєр є частиною довгострокового плану. Але спершу офлайн-гра має бути повноцінною та цікавою сама по собі.",
-          winterEye:'03 / Сезонний розділ · 2026—27',winterTitle:"Зима прийшла.<br><span>Ласкаво просимо в Yard.</span>",winterIntro:"До зустрічі нового року сайт SmugYard отримав зимове оформлення. Project 01 поки на ранньому етапі розробки; ця сезонна версія передає трохи атмосфери, яку ми хочемо бачити у своєму світі.",winterSceneAlt:'Ілюстрація зимових гір під світлим місяцем',sceneLabel:'The Yard · Зимова версія',winterCard1Tag:'АТМОСФЕРА',winterCard1Title:'Світ змінюється',winterCard1Copy:'Холодна палітра, далекі вогні й тиша зимової ночі — інший спосіб відчути атмосферу Yard.',winterCard2Tag:'ДЕТАЛІ',winterCard2Title:'Оживити кожен штрих',winterCard2Copy:'Ледь помітний рух, багатошарові пейзажі й невеликі інтеракції роблять сезон відчутним, а не просто доданим зверху.',winterCard3Tag:'ДАЛІ',winterCard3Title:'Робота триває',winterCard3Copy:'Сезонні події та онлайн-гра залишаються частиною довгострокового бачення Project 01.',
-          projectEye:'04 / Розробка · Інтерактивна дорожня карта',projectIntro:"Project 01 ще на ранньому етапі розробки. Roadmap показує запланований порядок роботи: спершу завершити офлайн-основу, потім додати сезонний контент, а онлайн-гру розглядати як довгострокову мету. У процесі план може змінюватися.",phase0Name:'Офлайн-основа',phase0State:'Поточний фокус',phase1Name:'Сезонний розвиток',phase1State:'Запланований напрям',phase2Name:'Онлайн-світ',phase2State:'Довгострокове бачення',phaseMeta0:'ЕТАП 01 / ФУНДАМЕНТ',phaseMeta1:'ЕТАП 02 / СВІТ',phaseMeta2:'ЕТАП 03 / ЄДНАННЯ',phaseMetaRight:'ДОРОЖНЯ КАРТА ПРОЄКТУ',phaseTitle0:'Спершу довести базу до ідеалу.',phaseCopy0:'Перший пріоритет — завершене й цікаве офлайн-ядро: чутливе керування, стабільна продуктивність і механіки з достатньою глибиною, щоб хотілося повертатися.',phaseTitle1:'Дати світу власний ритм.',phaseCopy1:'Розвивати основу сезонними середовищами, подіями на обмежений час і новими приводами повертатися. Кожне оновлення має додавати атмосферу, не втрачаючи характеру гри.',phaseTitle2:'Об’єднати гравців в одному світі.',phaseCopy2:'Довгострокове бачення — онлайн-гра: спільні простори, змагання та соціальні моменти. Цей етап залежить від міцної стабільної основи й розвиватиметься разом із проєктом.',phaseTag01:'Ігрові системи',phaseTag02:'Продуктивність',phaseTag03:'Офлайн-гра',phaseTag11:'Сезонні події',phaseTag12:'Розбудова світу',phaseTag13:'Новий досвід',phaseTag21:'Онлайн-системи',phaseTag22:'Мультиплеєр',phaseTag23:'Спільнота',phaseNote:'Це орієнтовний напрям, який може змінюватися в процесі розробки.',fact1:'Рік заснування',fact2:'Фокус на мобільних іграх',fact3:'Етапи розробки',fact4:'Офіційні майданчики',
-          journalEye:'05 / Оновлення',journalTitle:'Нотатки студії.',journalLink:'Стежити за новинами в Telegram ↗',news1Date:'31 грудня 2026',news1Title:'Зимова атмосфера — і новий рік попереду',news1P1:'Атмосфера та сезонні деталі важливі для того, як ми хочемо відчувати SmugYard. Коли основа буде готова, ми плануємо поступово додавати сезонні оновлення та святкові події.',news1P2:'Дякуємо, що ви з нами від самого початку Yard. Нехай 2027 рік буде сильним і незабутнім.',news2Date:'30 грудня 2026',news2Title:'SmugYard відкривається — спочатку офлайн, із планом на онлайн',news2P1:'Перший день SmugYard. Розробка нашої дебютної гри перебуває на ранньому етапі. Головний фокус — якісно побудувати основні механіки, а не поспішати з недопрацьованим релізом.',news2P2:'Коли офлайн-основа буде готова, довгостроковий план передбачає перехід гри в онлайн. Оновлення розробки з’являтимуться тут, у Telegram та на YouTube.',
-          officialEye:'06 / Довіра та перевірка',officialTitle:'Одне ім’я.<br>П’ять офіційних майданчиків.',officialIntro:'Це єдині офіційні канали SmugYard. Звіряйтеся з цим каталогом, перш ніж довіряти профілю, повідомленню чи файлу від нашого імені.',channelWebsite:'Вебсайт · Основний',channelEmail:'Електронна пошта',copy:'Копіювати',open:'Відкрити ↗',write:'Написати ↗',notOfficialLabel:'Увага · Не пов’язано зі SmugYard',notOfficialCopy:'<strong>SmugYard не має офіційних акаунтів</strong> на зазначених нижче платформах. Профілі з нашою назвою там не підтверджені цим каталогом.',
-          closingEye:'Початок — це окремий світ',closingTitle:'Побачимось<br>у Yard.',closingCopy:"Стежте за офіційними каналами, щоб отримувати підтверджені оновлення, нотатки про розробку та оголошення щодо Project 01.",closingCta:'Стежити за SmugYard',footerDesc:"Незалежна студія, що розробляє 2D-ігри для мобільних пристроїв. Project 01 ще на ранньому етапі: спершу ми будуємо офлайн-основу, а онлайн-гру розглядаємо як довгострокову мету.",footerExplore:'Дослідити',footerInfo:'Інформація',footerPrivacy:'Політика конфіденційності',rights:'Усі права захищено.',footerMade:'Незалежні за духом · Створюємо з ідеєю',toggleWinter:'Зимова атмосфера',toggleClear:'Чиста атмосфера',copied:'Скопійовано в буфер обміну',copyFailed:'Не вдалося скопіювати — скопіюйте посилання вручну.'
+    const i18n = {
+      en: {
+        meta_title: "SmugYard — Temporary Maintenance & New Year Update",
+        nav_status: "Maintenance",
+        nav_official: "Official",
+        hero_kicker: "Holiday Maintenance · Dec 2026",
+        tap_hint: "Click or tap anywhere for sparks",
+        hero_title: "Rebuilding for<br />a stronger year.",
+        hero_lead: "We're running into a few technical issues with the website during the New Year holidays. It may take a little time to sort everything out properly, and we're working behind the scenes to bring it back smoother and better than before. Wishing everyone a great start to the New Year.",
+        hero_sign: "With love, SmugYard",
+        cta_tg: "Updates on Telegram →",
+        cta_play: "Play while we rebuild",
+        cta_official: "Official links",
+        cd_label: "Countdown to 2027",
+        cd_done: "Happy New Year 2027.",
+        unit_h: "Hours",
+        unit_m: "Minutes",
+        unit_s: "Seconds",
+        cd_note: "Local time on your device",
+        spark_btn: "Launch spark",
+        bar_status: "Status: Site temporarily offline for upgrades",
+        snow_on: "Snow: On",
+        snow_off: "Snow: Off",
+        mq_1: "Website Under Improvement",
+        mq_2: "Happy New Year 2027",
+        mq_3: "Updates Live On Telegram",
+        mq_4: "No X, TikTok or Instagram",
+        st_eyebrow: "Live Status Overview",
+        st_title: "What is happening right now",
+        st_sub: "A quick summary while we polish the site and fix the holiday issues behind the scenes.",
+        r1_n: "Main Website",
+        r1_d: "Temporarily paused for technical fixes, layout upgrades, and stability checks before returning online.",
+        r1_b: "In progress",
+        r2_n: "Project 01 Development",
+        r2_d: "Continuing separately without interruption — building the offline foundation first before the online update.",
+        r2_b: "Active",
+        r3_n: "Official Channels",
+        r3_d: "Telegram, YouTube, GitHub, and studio email remain online and open while the website is being updated.",
+        r3_b: "Online",
+        reach_eyebrow: "Stay Connected",
+        lbl_email: "Email",
+        btn_copy: "Copy",
+        btn_copied: "Copied",
+        btn_open: "Open ↗",
+        btn_mail: "Write ↗",
+        dis_text: "<strong>Important:</strong> We are not on X (Twitter), TikTok, or Instagram. Only trust the five links listed in our Official directory.",
+        dis_btn: "View all 5 links →",
+        foot_official: "Official !",
+        off_title: "Official SmugYard Channels",
+        ch_site: "Website",
+        off_warn: "We maintain zero accounts on these platforms. Any profile claiming to be SmugYard there is unofficial.",
+        game_title: "Signal Lock",
+        g_score: "Score",
+        g_best: "Best",
+        g_hint: "Tap or press Space when the marker hits the red arc.",
+        g_miss: "Missed! Tap or press Space to retry.",
+        g_restart: "Restart"
+      },
+      de: {
+        meta_title: "SmugYard — Wartung & Neujahrs-Update",
+        nav_status: "Wartung",
+        nav_official: "Offiziell",
+        hero_kicker: "Feiertags-Wartung · Dez 2026",
+        tap_hint: "Klicke oder tippe für Funken",
+        hero_title: "Umbau für ein<br />stärkeres Jahr.",
+        hero_lead: "Über die Neujahrsfeiertage treten auf unserer Website einige technische Probleme auf. Die Behebung kann etwas Zeit in Anspruch nehmen, aber wir arbeiten im Hintergrund daran, dass alles bald sauberer und besser läuft. Euch allen einen guten Start ins neue Jahr.",
+        hero_sign: "Mit Liebe, SmugYard",
+        cta_tg: "Updates auf Telegram →",
+        cta_play: "Kurz spielen",
+        cta_official: "Offizielle Links",
+        cd_label: "Countdown bis 2027",
+        cd_done: "Frohes neues Jahr 2027.",
+        unit_h: "Stunden",
+        unit_m: "Minuten",
+        unit_s: "Sekunden",
+        cd_note: "Ortszeit deines Geräts",
+        spark_btn: "Funke starten",
+        bar_status: "Status: Website vorübergehend im Umbau",
+        snow_on: "Schnee: An",
+        snow_off: "Schnee: Aus",
+        mq_1: "Website in Überarbeitung",
+        mq_2: "Frohes neues Jahr 2027",
+        mq_3: "Updates live auf Telegram",
+        mq_4: "Kein X, TikTok oder Instagram",
+        st_eyebrow: "Status-Übersicht",
+        st_title: "Was gerade passiert",
+        st_sub: "Ein kurzer Überblick, während wir die Website reparieren und verbessern.",
+        r1_n: "Hauptwebsite",
+        r1_d: "Vorübergehend pausiert für Fehlerbehebungen, Design-Feinschliff und Stabilitätstests.",
+        r1_b: "In Arbeit",
+        r2_n: "Entwicklung Project 01",
+        r2_d: "Läuft unabhängig weiter — erst das Offline-Fundament, danach das große Online-Update.",
+        r2_b: "Aktiv",
+        r3_n: "Offizielle Kanäle",
+        r3_d: "Telegram, YouTube, GitHub und E-Mail bleiben während der Wartung normal erreichbar.",
+        r3_b: "Online",
+        reach_eyebrow: "Erreichbar bleiben",
+        lbl_email: "E-Mail",
+        btn_copy: "Kopieren",
+        btn_copied: "Kopiert",
+        btn_open: "Öffnen ↗",
+        btn_mail: "Schreiben ↗",
+        dis_text: "<strong>Wichtig:</strong> Wir sind nicht auf X (Twitter), TikTok oder Instagram. Vertraue nur den fünf Links in unserem Verzeichnis.",
+        dis_btn: "Alle 5 Links →",
+        foot_official: "Offiziell !",
+        off_title: "Offizielle SmugYard-Kanäle",
+        ch_site: "Website",
+        off_warn: "Auf diesen Plattformen haben wir keine Konten. Jedes Profil dort ist inoffiziell.",
+        game_title: "Signal Lock",
+        g_score: "Punkte",
+        g_best: "Rekord",
+        g_hint: "Tippe oder drücke Leertaste, wenn der Punkt das rote Feld trifft.",
+        g_miss: "Daneben! Tippe oder Leertaste für Neustart.",
+        g_restart: "Neu starten"
+      },
+      uk: {
+        meta_title: "SmugYard — Технічні роботи та новорічне оновлення",
+        nav_status: "Допрацювання",
+        nav_official: "Офіційні",
+        hero_kicker: "Святкове оновлення · Груд 2026",
+        tap_hint: "Клікни або тапни для іскор",
+        hero_title: "Допрацьовуємо<br />під новий рік.",
+        hero_lead: "На Новий рік та свята ми зіткнулися з певними проблемами на сайті. Виправлення й покращення можуть зайняти трохи часу, але ми працюємо над тим, щоб усе запрацювало стабільно та ще краще. Бажаємо всім гарного початку нового року.",
+        hero_sign: "З любов’ю, SmugYard",
+        cta_tg: "Новини в Telegram →",
+        cta_play: "Міні-гра поки чекаєте",
+        cta_official: "Офіційні лінки",
+        cd_label: "Відлік до 2027",
+        cd_done: "З Новим 2027 роком.",
+        unit_h: "Годин",
+        unit_m: "Хвилин",
+        unit_s: "Секунд",
+        cd_note: "За часом вашого пристрою",
+        spark_btn: "Запустити салют",
+        bar_status: "Статус: сайт тимчасово на допрацюванні",
+        snow_on: "Сніг: Увімк.",
+        snow_off: "Сніг: Вимк.",
+        mq_1: "Сайт на допрацюванні",
+        mq_2: "З Новим 2027 роком",
+        mq_3: "Оновлення в Telegram",
+        mq_4: "Без X, TikTok та Instagram",
+        st_eyebrow: "Огляд статусу",
+        st_title: "Що зараз відбувається",
+        st_sub: "Коротко про те, над чим ми працюємо, поки сайт тимчасово недоступний.",
+        r1_n: "Головний сайт",
+        r1_d: "Тимчасово на паузі для виправлення проблем, оновлення дизайну та перевірки стабільності.",
+        r1_b: "У роботі",
+        r2_n: "Розробка Project 01",
+        r2_d: "Триває окремо без зупинок — спочатку доводимо до пуття офлайн-основу перед великим онлайном.",
+        r2_b: "Активно",
+        r3_n: "Офіційні канали",
+        r3_d: "Telegram, YouTube, GitHub та пошта працюють у звичному режимі.",
+        r3_b: "Онлайн",
+        reach_eyebrow: "Будьте на зв’язку",
+        lbl_email: "Пошта",
+        btn_copy: "Копіювати",
+        btn_copied: "Скопійовано",
+        btn_open: "Відкрити ↗",
+        btn_mail: "Лист ↗",
+        dis_text: "<strong>Важливо:</strong> Нас немає в X (Twitter), TikTok чи Instagram. Довіряйте лише п’яти лінкам у нашому офіційному списку.",
+        dis_btn: "Усі 5 лінків →",
+        foot_official: "Офіційні !",
+        off_title: "Офіційні канали SmugYard",
+        ch_site: "Сайт",
+        off_warn: "Ми не ведемо жодних акаунтів на цих платформах. Усі профілі під нашою назвою там — неофіційні.",
+        game_title: "Signal Lock",
+        g_score: "Рахунок",
+        g_best: "Рекорд",
+        g_hint: "Тапни або натисни Пробіл, коли точка пройде червону дугу.",
+        g_miss: "Повз! Тапни або Пробіл, щоб спробувати ще.",
+        g_restart: "Ще раз"
+      }
+    };
+
+    let currentLang = "en";
+    let snowOn = true;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const savedSnow = localStorage.getItem("smugyard_maint_snow");
+      if (savedSnow === "off") snowOn = false;
+    } catch (_) {}
+
+    function setLang(lang) {
+      if (!i18n[lang]) lang = "en";
+      currentLang = lang;
+      const d = i18n[lang];
+      document.documentElement.lang = lang;
+      document.title = d.meta_title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k] !== undefined) el.textContent = d[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-html");
+        if (d[k] !== undefined) el.innerHTML = d[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        const active = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      updateSnowUI();
+      updateCountdown();
+      try { localStorage.setItem("smugyard_lang", lang); } catch (_) {}
+    }
+
+    function updateSnowUI() {
+      const btn = document.getElementById("seasonBtn");
+      const txt = document.getElementById("seasonText");
+      if (!btn || !txt) return;
+      btn.setAttribute("data-state", snowOn ? "winter" : "clear");
+      txt.textContent = snowOn ? i18n[currentLang].snow_on : i18n[currentLang].snow_off;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
+    });
+
+    document.getElementById("seasonBtn").addEventListener("click", () => {
+      snowOn = !snowOn;
+      try { localStorage.setItem("smugyard_maint_snow", snowOn ? "on" : "off"); } catch (_) {}
+      updateSnowUI();
+    });
+
+    // Header scroll state
+    const siteHeader = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 36);
+    }, { passive: true });
+
+    // Countdown to Jan 1, 2027 (local device time)
+    const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); }
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      const counter = document.getElementById("cdCounter");
+      const done = document.getElementById("cdDone");
+      const label = document.getElementById("cdLabel");
+      if (diff <= 0) {
+        counter.style.display = "none";
+        done.style.display = "block";
+        label.textContent = "2027";
+        return;
+      }
+      counter.style.display = "grid";
+      done.style.display = "none";
+      label.textContent = i18n[currentLang].cd_label;
+      const totalSec = Math.floor(diff / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      document.getElementById("cdHours").textContent = pad2(h);
+      document.getElementById("cdMinutes").textContent = pad2(m);
+      document.getElementById("cdSeconds").textContent = pad2(s);
+    }
+    setInterval(updateCountdown, 1000);
+
+    // Copy helper
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          ok ? resolve() : reject();
+        } catch (err) { reject(err); }
+      });
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.getAttribute("data-copy")).then(() => {
+          btn.classList.add("copied");
+          btn.textContent = i18n[currentLang].btn_copied;
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = i18n[currentLang].btn_copy;
+          }, 1500);
+        }).catch(() => {});
+      });
+    });
+
+    // Modals
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add("open");
+      m.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (id === "gameModal") startMiniGameLoop();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.classList.remove("modal-open");
+      }
+      if (id === "gameModal") stopMiniGameLoop();
+    }
+
+    ["openOfficialBtn", "openOfficialHeroBtn", "openOfficialPaperBtn", "openOfficialFootBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => openModal("officialModal"));
+    });
+
+    document.getElementById("openGameBtn").addEventListener("click", () => openModal("gameModal"));
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) closeModal(bd.id);
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id));
+      }
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      const ro = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            ro.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => ro.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("in"));
+    }
+
+    /* ============== HERO 3D HORIZON + CALIBRATION RING + SNOW + SPARKS ============== */
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+    const heroScene = document.getElementById("heroScene");
+    let cw = 0, ch = 0;
+    const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    const flakes = Array.from({ length: 105 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 2.0,
+      v: 0.012 + Math.random() * 0.025,
+      drift: (Math.random() - 0.5) * 0.008,
+      p: Math.random() * Math.PI * 2,
+      a: 0.18 + Math.random() * 0.55
+    }));
+
+    const sparks = [];
+    const shockwaves = [];
+
+    function spawnBurst(x, y) {
+      const count = 26;
+      const isCrimson = Math.random() < 0.35;
+      shockwaves.push({ x, y, r: 4, maxR: 88, a: 0.55, red: isCrimson });
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const spd = 70 + Math.random() * 190;
+        const red = i % 5 === 0 || (isCrimson && i % 2 === 0);
+        sparks.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 35,
+          life: 0,
+          maxLife: 0.75 + Math.random() * 0.65,
+          r: red ? 2.2 : 1.5,
+          red
+        });
+      }
+      if (sparks.length > 260) sparks.splice(0, sparks.length - 260);
+    }
+
+    function resizeScene() {
+      const rect = heroScene.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width;
+      ch = rect.height;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      ptr.tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      ptr.ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    }, { passive: true });
+
+    heroScene.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a, button, .countdown-panel, .hero-bar, .interactive-zone")) return;
+      const rect = heroScene.getBoundingClientRect();
+      spawnBurst(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    document.getElementById("launchSparkBtn").addEventListener("click", () => {
+      const rx = cw * (0.28 + Math.random() * 0.44);
+      const ry = ch * (0.18 + Math.random() * 0.3);
+      spawnBurst(rx, ry);
+    });
+
+    let lastMs = performance.now();
+    function renderScene(ms) {
+      const dt = Math.min(0.05, Math.max(0.001, (ms - lastMs) * 0.001));
+      lastMs = ms;
+      const t = reducedMotion ? 0.5 : ms * 0.001;
+
+      if (cw > 0 && ch > 0 && !document.hidden) {
+        ptr.x += (ptr.tx - ptr.x) * 0.04;
+        ptr.y += (ptr.ty - ptr.y) * 0.04;
+
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Architectural glow behind horizon
+        const hY = ch * (0.45 + ptr.y * 0.025);
+        const cx = cw * (0.5 - ptr.x * 0.025);
+        const rad = Math.max(cw, ch) * 0.58;
+        const glow = ctx.createRadialGradient(cx, hY, 0, cw * 0.5, hY, rad);
+        glow.addColorStop(0, snowOn ? "rgba(218, 224, 232, 0.17)" : "rgba(244, 243, 239, 0.12)");
+        glow.addColorStop(0.4, "rgba(180, 180, 175, 0.045)");
+        glow.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Recalibrating architectural rings (representing maintenance / rebuilding)
+        const ringR = Math.min(cw, ch) * 0.23;
+        const ringCy = hY - ringR * 0.05;
+        ctx.save();
+        ctx.translate(cx, ringCy);
+
+        // Horizon base line
+        ctx.strokeStyle = "rgba(244, 243, 239, 0.15)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-cw, 0);
+        ctx.lineTo(cw, 0);
+        ctx.stroke();
+
+        // Outer fine ticks ring
+        ctx.rotate(t * 0.08);
+        ctx.strokeStyle = "rgba(244, 243, 239, 0.12)";
+        ctx.beginPath();
+        ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          const len = i % 6 === 0 ? 12 : 5;
+          ctx.strokeStyle = i % 12 === 0 ? "rgba(214, 50, 32, 0.72)" : "rgba(244, 243, 239, 0.18)";
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (ringR - len), Math.sin(a) * (ringR - len));
+          ctx.lineTo(Math.cos(a) * ringR, Math.sin(a) * ringR);
+          ctx.stroke();
         }
-      };
-      const phaseData = {
-        en:[['phaseMeta0','phaseTitle0','phaseCopy0',['phaseTag01','phaseTag02','phaseTag03']],['phaseMeta1','phaseTitle1','phaseCopy1',['phaseTag11','phaseTag12','phaseTag13']],['phaseMeta2','phaseTitle2','phaseCopy2',['phaseTag21','phaseTag22','phaseTag23']]],
-        de:[['phaseMeta0','phaseTitle0','phaseCopy0',['phaseTag01','phaseTag02','phaseTag03']],['phaseMeta1','phaseTitle1','phaseCopy1',['phaseTag11','phaseTag12','phaseTag13']],['phaseMeta2','phaseTitle2','phaseCopy2',['phaseTag21','phaseTag22','phaseTag23']]],
-        uk:[['phaseMeta0','phaseTitle0','phaseCopy0',['phaseTag01','phaseTag02','phaseTag03']],['phaseMeta1','phaseTitle1','phaseCopy1',['phaseTag11','phaseTag12','phaseTag13']],['phaseMeta2','phaseTitle2','phaseCopy2',['phaseTag21','phaseTag22','phaseTag23']]]
-      };
-      const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
-      const safelyGet=(key,fallback)=>{try{return localStorage.getItem(key)||fallback}catch(_){return fallback}};
-      const safelySet=(key,value)=>{try{localStorage.setItem(key,value)}catch(_){/* local preference storage is optional */}};
-      let lang=['en','de','uk'].includes(safelyGet('smugyard-language','en'))?safelyGet('smugyard-language','en'):'en';
-      let phase=0;
-      function applyLanguage(next){
-        if(!translations[next])return;lang=next;document.documentElement.lang=lang;safelySet('smugyard-language',lang);
-        $$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key]!==undefined)el.textContent=translations[lang][key]});
-        $$('[data-i18n-html]').forEach(el=>{const key=el.dataset.i18nHtml;if(translations[lang][key]!==undefined)el.innerHTML=translations[lang][key]});
-        $$('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(translations[lang][key]!==undefined)el.setAttribute('aria-label',translations[lang][key])});
-        $$('[data-lang]').forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle('active',active);if(active)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current')});
-        updatePhase(phase);updateAtmosphereLabel();
-        document.title=lang==='uk'?'SmugYard — Незалежна ігрова студія':lang==='de'?'SmugYard — Unabhängiges Game-Studio':'SmugYard — Independent Game Studio';
+
+        // Counter-rotating crimson calibration arc
+        ctx.rotate(-t * 0.36);
+        ctx.strokeStyle = "rgba(214, 50, 32, 0.78)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, ringR + 11, 0, Math.PI * 0.42);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(244, 243, 239, 0.32)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, ringR * 0.68, Math.PI * 0.85, Math.PI * 1.45);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 3D perspective undulating grid below horizon
+        const rows = 24;
+        const cols = 34;
+        const fov = Math.min(cw, ch) * 0.92;
+        const camX = ptr.x * 2.1;
+        const sp = t * 0.52;
+
+        ctx.lineWidth = 1;
+        for (let r = rows; r >= 1; r--) {
+          const z = r * 1.18 + 1.85;
+          const alpha = Math.max(0, Math.min(0.4, (1 - r / (rows + 2)) * 0.5));
+          ctx.strokeStyle = `rgba(240, 239, 234, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          for (let c = 0; c <= cols; c++) {
+            const xNorm = (c / cols - 0.5) * 2;
+            const wx = xNorm * 25 - camX;
+            const wave =
+              Math.sin(wx * 0.31 + z * 0.23 - sp) * 0.88 +
+              Math.cos(wx * 0.17 - z * 0.3 + sp * 0.55) * 0.68;
+            const ridge = Math.pow(Math.min(1, Math.abs(xNorm)), 1.75) * 2.6;
+            const wy = 3.2 - wave * 0.6 - ridge * 0.52;
+            const px = cw * 0.5 + (wx / z) * fov;
+            const py = hY + (wy / z) * fov;
+            if (c === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+
+        // Depth radials
+        ctx.strokeStyle = "rgba(240, 239, 234, 0.05)";
+        for (let c = -8; c <= 8; c++) {
+          const wx = c * 2.7 - camX;
+          ctx.beginPath();
+          ctx.moveTo(cw * 0.5 + (wx / 32) * fov, hY + (2.6 / 32) * fov);
+          ctx.lineTo(cw * 0.5 + (wx / 2.9) * fov, ch + 20);
+          ctx.stroke();
+        }
+
+        // Winter snow
+        const count = snowOn ? flakes.length : 20;
+        for (let i = 0; i < count; i++) {
+          const f = flakes[i];
+          const y = ((f.y + t * (snowOn ? f.v : f.v * 0.22)) % 1.06) - 0.03;
+          const x = (f.x + Math.sin(t * 0.5 + f.p) * 0.016 + t * f.drift + 10) % 1;
+          const a = snowOn ? f.a : f.a * 0.3;
+          ctx.fillStyle = `rgba(244, 243, 239, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x * cw + ptr.x * 8 * f.r, y * ch, snowOn ? f.r : f.r * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Shockwaves
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += 155 * dt;
+          sw.a -= 0.9 * dt;
+          if (sw.a <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = sw.red
+            ? `rgba(214, 50, 32, ${sw.a.toFixed(3)})`
+            : `rgba(244, 243, 239, ${sw.a.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Festive spark particles
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          p.vy += 120 * dt;
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const a = 1 - p.life / p.maxLife;
+          ctx.fillStyle = p.red
+            ? `rgba(214, 50, 32, ${a.toFixed(3)})`
+            : `rgba(244, 243, 239, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (0.4 + a * 0.6), 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-      $$('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.lang)));
-      function updatePhase(index){
-        phase=index;const data=translations[lang],keys=phaseData[lang][index];
-        $('#phaseMeta').textContent=data[keys[0]];$('#phaseTitle').textContent=data[keys[1]];$('#phaseCopy').textContent=data[keys[2]];
-        $('#phaseTags').replaceChildren(...keys[3].map(key=>{const span=document.createElement('span');span.textContent=data[key];return span}));
-        $$('.phase-button').forEach((btn,i)=>{const selected=i===index;btn.setAttribute('aria-selected',String(selected));btn.tabIndex=selected?0:-1});
-        $('#phasePanel').setAttribute('aria-labelledby','phaseTab'+index);
+
+      if (!reducedMotion) requestAnimationFrame(renderScene);
+    }
+
+    window.addEventListener("resize", resizeScene);
+
+    /* ============== MINI ARCADE: SIGNAL LOCK ============== */
+    const gCanvas = document.getElementById("gameCanvas");
+    const gCtx = gCanvas.getContext("2d");
+    let gRunning = false;
+    let gRaf = null;
+    let gLast = 0;
+    let gScore = 0;
+    let gBest = 0;
+    let gAngle = 0;
+    let gDir = 1;
+    let gSpeed = 2.05;
+    let gTargetStart = 0.8;
+    let gTargetSize = 0.68;
+    let gFailed = false;
+    let gFlash = 0;
+
+    try {
+      gBest = Number(localStorage.getItem("smugyard_signallock_best") || 0) || 0;
+    } catch (_) {}
+    document.getElementById("gBest").textContent = String(gBest);
+
+    function resetMiniGame() {
+      gScore = 0;
+      gAngle = 0;
+      gDir = 1;
+      gSpeed = 2.05;
+      gTargetSize = 0.68;
+      gTargetStart = Math.random() * Math.PI * 2;
+      gFailed = false;
+      gFlash = 0;
+      document.getElementById("gScore").textContent = "0";
+      document.getElementById("gHint").textContent = i18n[currentLang].g_hint;
+    }
+
+    function normAngle(a) {
+      let x = a % (Math.PI * 2);
+      if (x < 0) x += Math.PI * 2;
+      return x;
+    }
+
+    function triggerGameAction() {
+      if (gFailed) {
+        resetMiniGame();
+        return;
       }
-      $$('.phase-button').forEach((btn,index)=>btn.addEventListener('click',()=>updatePhase(index)));
-      $$('.phase-button').forEach((btn,index)=>btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:2))%3;$$('.phase-button')[next].focus();updatePhase(next)}}));
-      $$('.news-trigger').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.news-item'),open=!item.classList.contains('open');item.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open))}));
-      const menuButton=$('#menuButton'),mobileMenu=$('#mobileMenu');
-      function closeMenu(){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label',lang==='uk'?'Відкрити меню':'Open menu');mobileMenu.classList.remove('open');mobileMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}
-      menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');mobileMenu.classList.toggle('open',open);mobileMenu.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});
-      $$('a',mobileMenu).forEach(a=>a.addEventListener('click',closeMenu));
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-      let atmosphere=safelyGet('smugyard-atmosphere','winter')==='clear'?'clear':'winter';
-      function updateAtmosphereLabel(){const clear=atmosphere==='clear';$('#atmosphereLabel').textContent=translations[lang][clear?'toggleClear':'toggleWinter'];$('#atmosphereToggle').setAttribute('aria-pressed',String(clear));document.body.classList.toggle('clear-atmosphere',clear)}
-      $('#atmosphereToggle').addEventListener('click',()=>{atmosphere=atmosphere==='winter'?'clear':'winter';safelySet('smugyard-atmosphere',atmosphere);updateAtmosphereLabel()});
-      const toast=$('#toast');let toastTimer;
-      function showToast(message){toast.textContent=message;toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),2200)}
-      $$('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const value=btn.dataset.copy;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy failed')}btn.classList.add('copied');showToast(translations[lang].copied);setTimeout(()=>btn.classList.remove('copied'),1600)}catch(_){showToast(translations[lang].copyFailed)}}));
-      const header=$('#header'),progress=$('#progress');
-      function onScroll(){const y=window.scrollY,range=document.documentElement.scrollHeight-window.innerHeight;header.classList.toggle('scrolled',y>24);progress.style.width=(range>0?Math.min(100,y/range*100):0)+'%'}
-      window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-      const revealObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'}):null;
-      $$('.reveal').forEach(el=>{if(revealObserver)revealObserver.observe(el);else el.classList.add('visible')});
-      const canvas=$('#snowCanvas'),ctx=canvas.getContext('2d',{alpha:true}),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let flakes=[],cw=0,ch=0,raf=0;
-      function resizeSnow(){const dpr=Math.min(window.devicePixelRatio||1,2);cw=canvas.clientWidth;ch=canvas.clientHeight;canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(110,Math.max(28,Math.round(cw*ch/12500)));flakes=Array.from({length:count},()=>({x:Math.random()*cw,y:Math.random()*ch,r:.5+Math.random()*1.7,s:.25+Math.random()*.75,d:(Math.random()-.5)*.4,a:.25+Math.random()*.55}))}
-      function drawSnow(){ctx.clearRect(0,0,cw,ch);if(!document.body.classList.contains('clear-atmosphere')){for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(231,246,253,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d+Math.sin(f.y*.008)*.18;if(f.y>ch+4){f.y=-4;f.x=Math.random()*cw}if(f.x>cw+4)f.x=-4;if(f.x< -4)f.x=cw+4}}if(!reduced)raf=requestAnimationFrame(drawSnow)}
-      if(ctx&&!reduced){resizeSnow();drawSnow();window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resizeSnow();drawSnow()},{passive:true})}else if(ctx){resizeSnow();drawSnow()}
-      applyLanguage(lang);updatePhase(0);updateAtmosphereLabel();
-    })();
+      const a = normAngle(gAngle);
+      const s = normAngle(gTargetStart);
+      const diff = normAngle(a - s);
+      if (diff <= gTargetSize + 0.08) {
+        gScore++;
+        gFlash = 1;
+        gDir *= -1;
+        gSpeed = Math.min(4.6, 2.05 + gScore * 0.14);
+        gTargetSize = Math.max(0.32, 0.68 - gScore * 0.02);
+        gTargetStart = normAngle(a + Math.PI * (0.55 + Math.random() * 0.9));
+        document.getElementById("gScore").textContent = String(gScore);
+        if (gScore > gBest) {
+          gBest = gScore;
+          document.getElementById("gBest").textContent = String(gBest);
+          try { localStorage.setItem("smugyard_signallock_best", String(gBest)); } catch (_) {}
+        }
+      } else {
+        gFailed = true;
+        gFlash = -1;
+        document.getElementById("gHint").textContent = i18n[currentLang].g_miss;
+      }
+    }
+
+    function drawMiniGame(ms) {
+      if (!gRunning) return;
+      const dt = Math.min(0.05, Math.max(0.001, (ms - gLast) * 0.001));
+      gLast = ms;
+
+      if (!gFailed) gAngle = normAngle(gAngle + gDir * gSpeed * dt);
+      if (gFlash > 0) gFlash = Math.max(0, gFlash - dt * 3.5);
+      if (gFlash < 0) gFlash = Math.min(0, gFlash + dt * 2.5);
+
+      const w = gCanvas.width;
+      const h = gCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const R = 114;
+
+      gCtx.fillStyle = "#050506";
+      gCtx.fillRect(0, 0, w, h);
+
+      if (gFlash > 0) {
+        gCtx.fillStyle = `rgba(244, 243, 239, ${(gFlash * 0.12).toFixed(3)})`;
+        gCtx.fillRect(0, 0, w, h);
+      } else if (gFlash < 0) {
+        gCtx.fillStyle = `rgba(214, 50, 32, ${(-gFlash * 0.18).toFixed(3)})`;
+        gCtx.fillRect(0, 0, w, h);
+      }
+
+      // Guide ring
+      gCtx.strokeStyle = "rgba(244, 243, 239, 0.14)";
+      gCtx.lineWidth = 14;
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, R, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      // Target red arc
+      gCtx.strokeStyle = gFailed ? "rgba(214, 50, 32, 0.4)" : "#d63220";
+      gCtx.lineWidth = 14;
+      gCtx.lineCap = "butt";
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, R, gTargetStart, gTargetStart + gTargetSize);
+      gCtx.stroke();
+
+      // Moving runner marker
+      const px = cx + Math.cos(gAngle) * R;
+      const py = cy + Math.sin(gAngle) * R;
+      gCtx.fillStyle = "#f4f3ef";
+      gCtx.beginPath();
+      gCtx.arc(px, py, 9, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Center score display
+      gCtx.fillStyle = gFailed ? "#d63220" : "#f4f3ef";
+      gCtx.font = "700 54px 'Helvetica Neue', Arial, sans-serif";
+      gCtx.textAlign = "center";
+      gCtx.textBaseline = "middle";
+      gCtx.fillText(String(gScore), cx, cy + 2);
+
+      gRaf = requestAnimationFrame(drawMiniGame);
+    }
+
+    function startMiniGameLoop() {
+      resetMiniGame();
+      gRunning = true;
+      gLast = performance.now();
+      gRaf = requestAnimationFrame(drawMiniGame);
+    }
+
+    function stopMiniGameLoop() {
+      gRunning = false;
+      if (gRaf) cancelAnimationFrame(gRaf);
+    }
+
+    gCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      triggerGameAction();
+    });
+
+    document.getElementById("gRestartBtn").addEventListener("click", resetMiniGame);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.getElementById("gameModal").classList.contains("open")) {
+        e.preventDefault();
+        triggerGameAction();
+      }
+    });
+
+    // Boot
+    let initLang = "en";
+    try {
+      const saved = localStorage.getItem("smugyard_lang");
+      if (saved && i18n[saved]) initLang = saved;
+      else {
+        const nav = (navigator.language || "en").toLowerCase();
+        if (nav.startsWith("uk")) initLang = "uk";
+        else if (nav.startsWith("de")) initLang = "de";
+      }
+    } catch (_) {}
+
+    setLang(initLang);
+    resizeScene();
+    updateCountdown();
+    requestAnimationFrame(renderScene);
   </script>
 </body>
 </html>
