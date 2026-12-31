@@ -357,6 +357,254 @@
     }
     @media(max-width:390px){.hero-actions{width:100%}.button-primary,.button-secondary{flex:1;padding-inline:13px;font-size:10px}.hero-stamp{top:17%;right:6%}.footer-top{grid-template-columns:1fr}.footer-brand{grid-column:auto}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#snowCanvas{display:none}}
+  
+
+    /* SMUGYARD — NEW YEAR ART DIRECTION / 2026—27
+       Editorial scale, warmer winter details and more comfortable reading. */
+    :root{
+      --max:1600px;
+      --pad:clamp(24px,6vw,104px);
+      --header:88px;
+      --winter-gold:#d9bd8b;
+      --winter-red:#a94c49;
+      --winter-pine:#193b3b;
+    }
+    body{font-size:17px;line-height:1.78;letter-spacing:.002em}
+    .shell{width:min(100%,var(--max))}
+    .section-pad{padding-block:clamp(108px,12.5vw,188px)}
+    .eyebrow{font-size:11px;letter-spacing:.16em;gap:15px}
+    .eyebrow::before{width:34px}
+    .header{background:rgba(5,15,25,.76)}
+    .header-inner{gap:30px}
+    .brand{gap:15px}
+    .brand img{width:39px;height:39px}
+    .brand-name{font-size:15px;letter-spacing:.2em}
+    .brand-name span{font-size:9px;letter-spacing:.2em}
+    .nav{gap:clamp(18px,2.4vw,39px)}
+    .nav a,.nav button{font-size:14px;padding-block:12px}
+    .lang-switch button{font-size:10px;padding:8px 10px}
+    .header-cta{font-size:13px;padding:12px 18px}
+    .menu-button{width:48px;height:48px}
+
+    .hero{min-height:max(880px,100svh);background:radial-gradient(ellipse at 70% 27%,rgba(75,142,163,.38),transparent 33%),radial-gradient(ellipse at 12% 70%,rgba(35,91,114,.34),transparent 39%),linear-gradient(155deg,#071421 0%,#12334a 49%,#07111d 100%)}
+    .hero::before{background-image:linear-gradient(rgba(196,228,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(196,228,245,.03) 1px,transparent 1px),radial-gradient(ellipse at 72% 18%,rgba(188,220,229,.07),transparent 38%);background-size:110px 110px,110px 110px,auto}
+    .hero-content{padding-top:calc(var(--header) + 85px);padding-bottom:160px}
+    .hero-kicker{font-size:12px;letter-spacing:.17em;margin-bottom:24px}
+    .season-ribbon{display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;margin:0 0 34px 1px;padding:10px 14px;border:1px solid rgba(217,189,139,.34);background:linear-gradient(100deg,rgba(217,189,139,.10),rgba(217,189,139,.025));color:#e6d3ad;font:10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 35px rgba(0,0,0,.08)}
+    .season-star{color:#f0d7a4;font-size:15px;line-height:1;text-shadow:0 0 16px rgba(236,199,136,.5)}
+    .season-rule{width:clamp(20px,4vw,58px);height:1px;background:linear-gradient(90deg,rgba(217,189,139,.7),transparent)}
+    .season-year{color:#a7c7d7;font-size:9px}
+    .hero h1{max-width:1180px;font-size:clamp(5.3rem,12.5vw,12.5rem);line-height:.81;letter-spacing:-.09em}
+    .hero h1 .outline{-webkit-text-stroke:1.2px rgba(222,242,251,.72);margin-left:clamp(30px,8.5vw,150px)}
+    .hero-deck{max-width:610px;margin-top:45px;font-size:clamp(17px,1.35vw,21px);line-height:1.82}
+    .hero-bottom{margin-top:57px;gap:42px}
+    .hero-actions{gap:14px}
+    .button-primary,.button-secondary{min-height:60px;padding-inline:24px;font-size:13px;letter-spacing:.025em;gap:20px}
+    .button-primary .arrow,.button-secondary .arrow{font-size:22px}
+    .hero-index{font-size:10px;letter-spacing:.16em}
+    .hero-stamp{width:148px;height:148px;border-color:rgba(217,189,139,.4);color:#e8d5b1;background:rgba(11,35,48,.35);font-size:10px}
+    .hero-stamp strong{font-size:30px}
+    .hero-scroll{font-size:10px;bottom:40px}
+    .hero-scroll span:last-child{width:66px}
+
+    .ticker{background:#e2edf0}
+    .ticker-track{padding:21px 0;gap:46px}
+    .ticker-item{font-size:10px;letter-spacing:.17em;gap:46px}
+    .ticker-item::after{color:#a77b51;font-size:15px}
+
+    .intro{background:linear-gradient(135deg,#edf4f6 0%,#e6f0f3 60%,#dce9ed 100%)}
+    .intro-grid{gap:clamp(60px,9vw,150px)}
+    .intro-title{max-width:880px;font-size:clamp(3.2rem,7vw,7.5rem);line-height:.98}
+    .intro-copy{max-width:590px;font-size:17px;line-height:1.95}
+    .intro-foot{margin-top:90px;padding-top:24px;font-size:10px;letter-spacing:.16em}
+
+    .section-head{margin-bottom:70px;gap:50px}
+    .section-head h2{max-width:920px;font-size:clamp(3.4rem,7.3vw,7.5rem);line-height:.94}
+    .section-aside{max-width:380px;font-size:16px;line-height:1.9}
+    .pillars{border-top-color:rgba(209,235,248,.22);border-bottom-color:rgba(209,235,248,.22)}
+    .pillar{min-height:355px;padding:42px 38px 44px 0}
+    .pillar+.pillar{padding-left:38px}
+    .pillar-num{font-size:11px}
+    .pillar-icon{width:62px;height:62px;margin:42px 0 30px;font-size:22px}
+    .pillar h3{font-size:29px;margin-bottom:17px}
+    .pillar p{max-width:390px;font-size:16px;line-height:1.95}
+
+    .winter{background:linear-gradient(130deg,#e1edf1 0%,#f2f7f8 50%,#d2e4eb 100%)}
+    .winter-heading{max-width:980px;font-size:clamp(3.6rem,8vw,8.1rem);line-height:.91}
+    .winter-intro{max-width:430px;font-size:16px;line-height:1.95}
+    .winter-scene{min-height:clamp(470px,43vw,650px);margin-top:78px;border:1px solid rgba(15,48,68,.16);box-shadow:0 32px 95px rgba(49,92,115,.17)}
+    .scene-grid{background-size:78px 78px}
+    .scene-moon{box-shadow:0 0 60px rgba(220,244,253,.3),0 0 165px rgba(196,229,244,.23)}
+    .scene-mark{font-size:11px;left:clamp(30px,6vw,88px);bottom:54px}
+    .scene-mark strong{font-size:clamp(40px,6vw,76px);margin-top:16px}
+    .scene-coordinates{font-size:10px;right:clamp(30px,6vw,88px);bottom:59px}
+    .winter-cards{margin-top:52px;gap:2px;background:rgba(17,54,77,.2)}
+    .winter-card{min-height:245px;padding:35px 34px 38px}
+    .winter-card small{font-size:10px}
+    .winter-card h3{font-size:25px;margin:30px 0 14px}
+    .winter-card p{max-width:410px;font-size:15px;line-height:1.9}
+
+    .project{background:radial-gradient(ellipse at 85% 22%,rgba(55,105,131,.13),transparent 36%),#0a1a28}
+    .project-title{font-size:clamp(5.2rem,13vw,12rem);margin-top:22px}
+    .project-description{max-width:470px;font-size:16px;line-height:1.95}
+    .project-head{margin-bottom:66px;gap:55px}
+    .roadmap{border-color:rgba(209,235,248,.21);box-shadow:0 28px 80px rgba(0,0,0,.12)}
+    .roadmap-nav{padding:21px}
+    .phase-button{grid-template-columns:52px 1fr auto;gap:17px;padding:27px 19px}
+    .phase-number{font-size:11px}
+    .phase-name strong{font-size:19px}
+    .phase-name small{font-size:10px;margin-top:8px}
+    .phase-status{width:9px;height:9px}
+    .roadmap-content{min-height:470px;padding:clamp(36px,5.3vw,80px)}
+    .phase-meta{font-size:10px;letter-spacing:.17em}
+    .phase-content h3{max-width:730px;margin:52px 0 25px;font-size:clamp(2.7rem,5.5vw,5.4rem)}
+    .phase-content p{max-width:680px;font-size:17px;line-height:1.95}
+    .phase-tags{gap:10px;margin-top:35px}
+    .phase-tags span{font-size:10px;padding:9px 13px}
+    .phase-note{font-size:10px;margin-top:28px}
+    .facts{margin-top:92px}
+    .fact{padding:34px 18px 0 0}
+    .fact+.fact{padding-left:30px}
+    .fact strong{font-size:clamp(2.7rem,4.7vw,4.8rem)}
+    .fact span{font-size:10px;letter-spacing:.15em;margin-top:16px}
+
+    .journal{background:#edf3f4}
+    .journal h2{font-size:clamp(3.8rem,8vw,8rem)}
+    .journal-head{margin-bottom:60px}
+    .journal-link{font-size:14px;padding-bottom:8px}
+    .news-trigger{grid-template-columns:190px 1fr 38px;gap:34px;padding:34px 6px}
+    .news-date{font-size:10px;letter-spacing:.13em}
+    .news-title{font-size:clamp(22px,2.4vw,31px);line-height:1.32}
+    .news-plus{width:36px;height:36px;font-size:22px}
+    .news-copy{max-width:900px;padding:0 90px 35px 225px;font-size:16px;line-height:1.95}
+
+    .official{background:radial-gradient(ellipse at 91% 11%,rgba(91,153,163,.16),transparent 35%),linear-gradient(135deg,#0b1c2a,#081622)}
+    .official-head{margin-bottom:64px;gap:55px}
+    .official h2{max-width:900px;font-size:clamp(3.4rem,7.2vw,7.4rem)}
+    .official-intro{max-width:440px;font-size:16px;line-height:1.95}
+    .channel{grid-template-columns:65px 1fr minmax(210px,auto) auto;gap:25px;padding:27px 9px}
+    .channel:hover{padding-inline:19px}
+    .channel-num{font-size:11px}
+    .channel-name{font-size:23px}
+    .channel-url{font-size:14px}
+    .channel-actions{gap:10px}
+    .channel-actions a,.copy-button{min-height:43px;padding-inline:16px;font-size:10px;letter-spacing:.09em}
+    .not-official{margin-top:56px;padding:34px 38px;border-color:rgba(217,151,126,.32);background:linear-gradient(110deg,rgba(145,60,54,.09),rgba(145,60,54,.035))}
+    .not-official small{font-size:10px}
+    .not-official p{max-width:820px;font-size:15px;line-height:1.9}
+    .not-badges span{font-size:9px;padding:9px 13px}
+
+    .closing{padding-block:clamp(115px,14vw,195px);background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),transparent 52%),linear-gradient(125deg,#e4eef0 0%,#cbdfe6 55%,#e8f0f2 100%)}
+    .closing h2{font-size:clamp(4.2rem,9vw,9rem)}
+    .closing p{max-width:620px;font-size:17px;line-height:1.9}
+    .footer{padding:66px 0 30px}
+    .footer-top{gap:70px;padding-bottom:58px}
+    .footer-brand p{max-width:440px;font-size:15px;line-height:1.9;margin:27px 0 19px}
+    .footer-mail{font-size:14px}
+    .footer-col h3{font-size:10px;margin-bottom:22px}
+    .footer-links{gap:13px}
+    .footer-links a{font-size:14px}
+    .footer-bottom{padding-top:28px;font-size:9px;letter-spacing:.14em}
+    .atmosphere-toggle{right:28px;bottom:25px;padding:13px 17px;font-size:10px;box-shadow:0 14px 42px rgba(0,0,0,.28)}
+    .toast{font-size:11px;padding:13px 18px}
+
+    @media(max-width:1050px){
+      :root{--header:80px;--pad:clamp(24px,4vw,48px)}
+      .nav{gap:15px}.nav a,.nav button{font-size:12px}
+      .hero h1{font-size:clamp(5rem,12vw,9rem)}
+      .channel{grid-template-columns:50px 1fr auto;gap:16px}
+      .channel-url{grid-column:2;grid-row:2}
+      .channel-actions{grid-column:3;grid-row:1/3;flex-direction:column;align-items:stretch}
+    }
+    @media(max-width:760px){
+      :root{--header:70px;--pad:22px}
+      body{font-size:16px;line-height:1.72}
+      .brand img{width:35px;height:35px}.brand-name{font-size:13px}
+      .hero{min-height:max(800px,100svh)}
+      .hero-content{padding-top:calc(var(--header) + 58px);padding-bottom:150px}
+      .hero-kicker{font-size:10px;line-height:1.6;max-width:calc(100% - 88px)}
+      .season-ribbon{font-size:8px;gap:9px;padding:9px 11px;margin-bottom:31px;letter-spacing:.1em}
+      .hero h1{font-size:clamp(4.1rem,16.5vw,7.5rem);line-height:.84}
+      .hero h1 .outline{margin-left:5vw;-webkit-text-stroke:1px rgba(222,242,251,.68)}
+      .hero-deck{font-size:16px;line-height:1.8;margin-top:31px;max-width:470px}
+      .hero-bottom{margin-top:35px;align-items:flex-start;flex-direction:column;gap:25px}
+      .button-primary,.button-secondary{min-height:54px;padding-inline:17px;font-size:12px}
+      .hero-stamp{width:72px;height:72px;top:13%;right:6%;bottom:auto;font-size:6px;opacity:.82}
+      .hero-stamp strong{font-size:17px}
+      .hero-scroll{font-size:8px;bottom:21px}
+      .ticker-track{padding:16px 0;gap:28px}.ticker-item{font-size:9px;gap:28px}
+      .section-pad{padding-block:85px}
+      .eyebrow{font-size:9px;letter-spacing:.13em}
+      .intro-grid{gap:28px}
+      .intro-title{font-size:clamp(3rem,11vw,5.7rem);line-height:.98}
+      .intro-copy{font-size:16px;line-height:1.9;margin:0;max-width:620px}
+      .intro-foot{margin-top:48px;align-items:flex-start;flex-direction:column;gap:12px;font-size:9px}
+      .section-head{margin-bottom:38px;gap:19px}
+      .section-head h2{font-size:clamp(2.8rem,11vw,5.8rem)}
+      .section-aside{font-size:15px;max-width:600px}
+      .pillars{grid-template-columns:1fr}
+      .pillar{min-height:0;padding:27px 4px 31px!important}
+      .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-left:4px!important}
+      .pillar-icon{width:48px;height:48px;margin:24px 0 19px}
+      .pillar h3{font-size:24px}
+      .pillar p{font-size:15px;max-width:560px}
+      .winter-top,.project-head,.journal-head,.official-head{align-items:flex-start;flex-direction:column;gap:22px}
+      .winter-heading{font-size:clamp(3.1rem,12vw,6.5rem)}
+      .winter-intro{font-size:15px;max-width:570px}
+      .winter-scene{min-height:350px;margin-top:39px}
+      .scene-mark{left:23px;bottom:25px;font-size:8px}.scene-mark strong{font-size:clamp(30px,9vw,48px)}
+      .scene-coordinates{right:21px;bottom:28px;font-size:7px}
+      .winter-cards{grid-template-columns:1fr;margin-top:27px}
+      .winter-card{min-height:0;padding:24px 22px 26px}
+      .winter-card h3{font-size:22px;margin:17px 0 10px}
+      .winter-card p{font-size:14px;max-width:560px}
+      .project-title{font-size:clamp(4.2rem,17vw,7.2rem)}
+      .project-description{font-size:15px;max-width:600px}
+      .project-head{margin-bottom:36px}
+      .roadmap{grid-template-columns:1fr}
+      .roadmap-nav{border-right:0;border-bottom:1px solid var(--line);padding:9px}
+      .phase-button{grid-template-columns:37px 1fr auto;padding:16px 10px;gap:11px}
+      .phase-name strong{font-size:16px}.phase-name small{font-size:9px}
+      .roadmap-content{min-height:360px;padding:28px 22px}
+      .phase-content h3{font-size:clamp(2.2rem,8vw,3.8rem);margin:35px 0 17px}
+      .phase-content p{font-size:15px;line-height:1.85}
+      .phase-tags span{font-size:8px}
+      .facts{grid-template-columns:repeat(2,1fr);row-gap:25px;margin-top:54px}
+      .fact{padding-top:22px}.fact+.fact{padding-left:17px}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(4){padding-left:17px}
+      .fact strong{font-size:clamp(2.1rem,8vw,3.2rem)}.fact span{font-size:8px;line-height:1.6}
+      .journal h2{font-size:clamp(3.1rem,12vw,6rem)}
+      .news-trigger{grid-template-columns:1fr 32px;gap:11px;padding:23px 0}
+      .news-date{grid-column:1/-1;font-size:9px}
+      .news-title{font-size:20px}.news-plus{width:31px;height:31px}
+      .news-copy{padding:0 25px 24px 0;font-size:14px}
+      .official h2{font-size:clamp(2.9rem,11vw,5.8rem)}
+      .official-intro{font-size:15px;max-width:580px}
+      .official-head{margin-bottom:37px}
+      .channel{grid-template-columns:31px 1fr auto;gap:9px;padding:19px 0}
+      .channel-name{font-size:18px}.channel-url{font-size:11px;overflow-wrap:anywhere}
+      .channel-actions{gap:6px}.channel-actions a,.copy-button{min-width:72px;min-height:33px;padding-inline:8px;font-size:8px}
+      .not-official{grid-template-columns:1fr;padding:22px;gap:18px;margin-top:33px}
+      .not-official p{font-size:14px}.not-badges span{font-size:8px}
+      .closing{padding-block:88px}
+      .closing h2{font-size:clamp(3.5rem,13vw,6.7rem)}
+      .closing p{font-size:15px}
+      .footer{padding:47px 0 24px}.footer-top{grid-template-columns:1fr 1fr;gap:32px 22px;padding-bottom:35px}
+      .footer-brand{grid-column:1/-1}.footer-brand p{font-size:14px;margin:20px 0 15px}
+      .footer-col h3{font-size:9px}.footer-links a{font-size:13px}
+      .footer-bottom{flex-direction:column;gap:11px;font-size:8px;line-height:1.7}
+      .atmosphere-toggle{right:14px;bottom:14px;padding:10px 12px;font-size:8px}
+    }
+    @media(max-width:390px){
+      .hero h1{font-size:clamp(3.65rem,16vw,5.4rem)}
+      .season-ribbon{font-size:7px;letter-spacing:.075em}
+      .hero-actions{width:100%}.button-primary,.button-secondary{flex:1;padding-inline:11px;font-size:10px}
+      .hero-stamp{top:14%;right:5%;width:75px;height:75px}
+      .channel{grid-template-columns:25px 1fr auto;gap:7px}
+      .channel-name{font-size:16px}.channel-actions a,.copy-button{min-width:63px;font-size:7px}
+      .footer-top{grid-template-columns:1fr}.footer-brand{grid-column:auto}
+    }
+    @media(prefers-reduced-motion:reduce){.season-star{animation:none}}
+
   </style>
 </head>
 <body>
@@ -405,6 +653,7 @@
       <canvas id="snowCanvas" aria-hidden="true"></canvas>
       <div class="shell hero-content">
         <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="heroKicker">An independent game studio · Est. 2026</span></div>
+<div class="season-ribbon" aria-label="New Year seasonal edition"><span aria-hidden="true" class="season-star">✦</span><span data-i18n="seasonLabel">WINTER 2026—27 · NEW YEAR EDITION</span><span class="season-rule" aria-hidden="true"></span><span class="season-year">2027</span></div>
         <h1 id="heroTitle"><span class="line" data-i18n="heroLine1">Beyond</span><span class="line outline" data-i18n="heroLine2">the ordinary.</span></h1>
         <p class="hero-deck" data-i18n="heroDeck">We build worlds with intention — starting small, thinking long-term, and shaping every detail around the feeling of play.</p>
         <div class="hero-bottom">
@@ -534,36 +783,36 @@
       const translations = {
         en: {
           skip:'Skip to content',navStudio:'Studio',navProject:'Project 01',navJournal:'Journal',navWinter:'Winter edition',navOfficial:'Official channels',
-          heroKicker:'An independent game studio · Est. 2026',heroLine1:'Beyond',heroLine2:'the ordinary.',heroDeck:'We build worlds with intention — starting small, thinking long-term, and shaping every detail around the feeling of play.',heroExplore:'Explore Project 01',heroStudio:'Discover the studio',heroIndex:'A world in the making · 001',scroll:'Scroll to explore',
-          ticker1:'Project 01 · In development',ticker2:'Offline foundations first',ticker3:'Seasonal worlds',ticker4:'A long-term online vision',introEye:'01 / The studio',introTitle:'Small by design.<br>Ambitious by nature.',introCopy:'SmugYard is an independent game studio focused on <strong>responsive 2D mobile experiences</strong>. We believe a strong game is not built by rushing toward a launch. It starts with a clear foundation: thoughtful controls, satisfying mechanics, and a world worth returning to.',introFoot1:'Independent mindset',introFoot2:'Built with patience · Made to evolve',
-          approachEye:'02 / What shapes the work',approachTitle:'A foundation<br><span>before the frontier.</span>',approachAside:'Our direction is built around three connected ideas. Each has a purpose, and each earns its place in the experience.',pillar1Title:'Core gameplay',pillar1Copy:'Controls, timing, performance and game feel come first. The offline experience is the foundation everything else depends on.',pillar2Title:'Living seasons',pillar2Copy:'Seasonal themes and limited-time moments give the world a changing rhythm — without losing its identity.',pillar3Title:'Shared worlds',pillar3Copy:'Online play is a longer-term ambition: a space where players can meet, compete and create stories together.',
-          winterEye:'03 / A seasonal chapter · 2026—27',winterTitle:'A quieter season.<br><span>A brighter world.</span>',winterIntro:'The Winter Edition brings a new atmosphere to the Yard. A seasonal layer for the studio while Project 01 continues to take shape.',winterSceneAlt:'An illustrated winter mountain landscape beneath a pale moon',sceneLabel:'The Yard · Winter edition',winterCard1Tag:'ATMOSPHERE',winterCard1Title:'A world transformed',winterCard1Copy:'A cold palette, distant lights and the stillness of a winter night — a different way to experience the Yard.',winterCard2Tag:'DETAIL',winterCard2Title:'Made to feel alive',winterCard2Copy:'Subtle motion, layered scenery and small interactions make the season feel present, not pasted on.',winterCard3Tag:"WHAT'S NEXT",winterCard3Title:'The work continues',winterCard3Copy:'Seasonal events and online play remain part of the longer-term direction for Project 01.',
-          projectEye:'04 / Production · Interactive roadmap',projectIntro:'Our debut title is in early development. Explore the roadmap to see the intended direction — from a focused offline foundation to a connected online experience.',phase0Name:'Offline foundation',phase0State:'Current focus',phase1Name:'Seasonal expansion',phase1State:'Planned direction',phase2Name:'Online world',phase2State:'Long-term vision',phaseMeta0:'PHASE 01 / THE FOUNDATION',phaseMeta1:'PHASE 02 / THE WORLD',phaseMeta2:'PHASE 03 / CONNECTION',phaseMetaRight:'PROJECT ROADMAP',phaseTitle0:'Make the fundamentals feel right.',phaseCopy0:'The first priority is a complete, enjoyable offline core: responsive controls, dependable performance and mechanics with enough depth to keep players coming back.',phaseTitle1:'Give the world a changing rhythm.',phaseCopy1:'Build on the core with seasonal environments, limited-time events and meaningful reasons to return. Every update should add atmosphere without losing the identity of the game.',phaseTitle2:'Bring players into the same world.',phaseCopy2:'The long-term vision is online play — shared spaces, competition and social moments. This phase depends on a strong, stable foundation and will evolve with development.',phaseTag01:'Gameplay systems',phaseTag02:'Performance',phaseTag03:'Offline play',phaseTag11:'Seasonal events',phaseTag12:'World building',phaseTag13:'New experiences',phaseTag21:'Online systems',phaseTag22:'Multiplayer',phaseTag23:'Community',phaseNote:'Direction is indicative and may evolve during development.',fact1:'Studio founded',fact2:'Mobile game focus',fact3:'Development phases',fact4:'Official destinations',
+          heroKicker:'An independent game studio · Est. 2026',seasonLabel:'WINTER 2026—27 · NEW YEAR EDITION',heroLine1:"First,",heroLine2:"the game.",heroDeck:"SmugYard is an independent studio developing 2D mobile games. Project 01 is in early development. For now, the focus is on getting the game itself right.",heroExplore:'Explore Project 01',heroStudio:'Discover the studio',heroIndex:'A world in the making · 001',scroll:'Scroll to explore',
+          ticker1:'Project 01 · In development',ticker2:'Offline foundations first',ticker3:'Seasonal worlds',ticker4:'A long-term online vision',introEye:'01 / The studio',introTitle:"One project.<br>Built properly.",introCopy:"SmugYard is an independent game studio focused on <strong>2D mobile games</strong>. Right now, we are working on Project 01: refining its controls, performance and core gameplay before moving on to bigger features.",introFoot1:"Independent studio",introFoot2:"One step at a time · No rushed launches",
+          approachEye:'02 / What shapes the work',approachTitle:"Start with<br><span>what matters.</span>",approachAside:"Three priorities guide the work on Project 01. The order is deliberate: build a solid game first, then add to the world around it.",pillar1Title:"Gameplay first",pillar1Copy:"Controls should feel direct, performance should stay stable, and the main gameplay loop should be enjoyable on its own.",pillar2Title:"Seasonal updates",pillar2Copy:"Seasonal events should add something to the world, not just change its colours. They should feel like part of the game.",pillar3Title:"Online, later",pillar3Copy:"Multiplayer is part of the long-term plan. First, the offline game needs to stand on its own.",
+          winterEye:'03 / A seasonal chapter · 2026—27',winterTitle:"Winter has arrived.<br><span>Welcome to the Yard.</span>",winterIntro:"The site has a winter look for the turn of the year. Project 01 is still in early development; this seasonal edition gives the studio a chance to share a little of the atmosphere we have in mind.",winterSceneAlt:'An illustrated winter mountain landscape beneath a pale moon',sceneLabel:'The Yard · Winter edition',winterCard1Tag:'ATMOSPHERE',winterCard1Title:'A world transformed',winterCard1Copy:'A cold palette, distant lights and the stillness of a winter night — a different way to experience the Yard.',winterCard2Tag:'DETAIL',winterCard2Title:'Made to feel alive',winterCard2Copy:'Subtle motion, layered scenery and small interactions make the season feel present, not pasted on.',winterCard3Tag:"WHAT'S NEXT",winterCard3Title:'The work continues',winterCard3Copy:'Seasonal events and online play remain part of the longer-term direction for Project 01.',
+          projectEye:'04 / Production · Interactive roadmap',projectIntro:"Project 01 is in early development. The roadmap lays out the intended order of work: finish the offline foundation, build seasonal content around it, then explore online play. The plan may change as development moves forward.",phase0Name:'Offline foundation',phase0State:'Current focus',phase1Name:'Seasonal expansion',phase1State:'Planned direction',phase2Name:'Online world',phase2State:'Long-term vision',phaseMeta0:'PHASE 01 / THE FOUNDATION',phaseMeta1:'PHASE 02 / THE WORLD',phaseMeta2:'PHASE 03 / CONNECTION',phaseMetaRight:'PROJECT ROADMAP',phaseTitle0:'Make the fundamentals feel right.',phaseCopy0:'The first priority is a complete, enjoyable offline core: responsive controls, dependable performance and mechanics with enough depth to keep players coming back.',phaseTitle1:'Give the world a changing rhythm.',phaseCopy1:'Build on the core with seasonal environments, limited-time events and meaningful reasons to return. Every update should add atmosphere without losing the identity of the game.',phaseTitle2:'Bring players into the same world.',phaseCopy2:'The long-term vision is online play — shared spaces, competition and social moments. This phase depends on a strong, stable foundation and will evolve with development.',phaseTag01:'Gameplay systems',phaseTag02:'Performance',phaseTag03:'Offline play',phaseTag11:'Seasonal events',phaseTag12:'World building',phaseTag13:'New experiences',phaseTag21:'Online systems',phaseTag22:'Multiplayer',phaseTag23:'Community',phaseNote:'Direction is indicative and may evolve during development.',fact1:'Studio founded',fact2:'Mobile game focus',fact3:'Development phases',fact4:'Official destinations',
           journalEye:'05 / Dispatches',journalTitle:'Studio notes.',journalLink:'Follow the updates on Telegram ↗',news1Date:'31 December 2026',news1Title:'A seasonal atmosphere — and a new year ahead',news1P1:'Atmosphere and small seasonal details matter to how we want SmugYard to feel. We plan to introduce seasonal updates and holiday events step by step, once the foundations are ready.',news1P2:"Thank you for being here at the start of the Yard. Here's to a strong and memorable 2027.",news2Date:'30 December 2026',news2Title:'SmugYard is open — starting offline, built for online',news2P1:'Day one of SmugYard. Development of our debut game is underway in an early phase. The focus is on building the core mechanics properly instead of rushing out something unfinished.',news2P2:'When the offline foundation is ready, the longer-term plan is to bring the game online. Development updates will appear here, on Telegram and on YouTube.',
           officialEye:'06 / Trust & verification',officialTitle:'One name.<br>Five official destinations.',officialIntro:'These are the only official SmugYard channels. Check this directory before trusting a profile, message or download using our name.',channelWebsite:'Website · Primary',channelEmail:'Email',copy:'Copy',open:'Open ↗',write:'Write ↗',notOfficialLabel:'Important · Not affiliated with SmugYard',notOfficialCopy:'<strong>SmugYard does not operate official accounts</strong> on the platforms listed here. Profiles using our name there are not verified by this directory.',
-          closingEye:'The beginning is a place of its own',closingTitle:'See you<br>in the Yard.',closingCopy:"Follow the official channels for honest development notes, project milestones and what's coming next.",closingCta:'Follow SmugYard',footerDesc:'An independent game studio building responsive 2D mobile experiences, seasonal atmosphere and a thoughtful path from offline foundations to shared online play.',footerExplore:'Explore',footerInfo:'Information',footerPrivacy:'Privacy policy',rights:'All rights reserved.',footerMade:'Independent by nature · Built with intention',toggleWinter:'Winter atmosphere',toggleClear:'Clear atmosphere',copied:'Copied to clipboard',copyFailed:'Could not copy — please copy the link manually.'
+          closingEye:'The beginning is a place of its own',closingTitle:'See you<br>in the Yard.',closingCopy:"Follow the official channels for confirmed updates, notes from development and announcements about Project 01.",closingCta:'Follow SmugYard',footerDesc:"An independent studio developing 2D mobile games. Project 01 is in early development, starting with an offline foundation and a longer-term goal of online play.",footerExplore:'Explore',footerInfo:'Information',footerPrivacy:'Privacy policy',rights:'All rights reserved.',footerMade:'Independent by nature · Built with intention',toggleWinter:'Winter atmosphere',toggleClear:'Clear atmosphere',copied:'Copied to clipboard',copyFailed:'Could not copy — please copy the link manually.'
         },
         de: {
           skip:'Zum Inhalt springen',navStudio:'Studio',navProject:'Projekt 01',navJournal:'Journal',navWinter:'Winter-Edition',navOfficial:'Offizielle Kanäle',
-          heroKicker:'Unabhängiges Game-Studio · Gegründet 2026',heroLine1:'Jenseits',heroLine2:'des Gewöhnlichen.',heroDeck:'Wir erschaffen Welten mit Anspruch — beginnen fokussiert, denken langfristig und gestalten jedes Detail rund um das Gefühl des Spielens.',heroExplore:'Projekt 01 entdecken',heroStudio:'Das Studio entdecken',heroIndex:'Eine Welt im Aufbau · 001',scroll:'Weiter entdecken',
-          ticker1:'Projekt 01 · In Entwicklung',ticker2:'Zuerst das Offline-Fundament',ticker3:'Saisonale Welten',ticker4:'Eine langfristige Online-Vision',introEye:'01 / Das Studio',introTitle:'Bewusst fokussiert.<br><em>Von Natur aus ambitioniert.</em>',introCopy:'SmugYard ist ein unabhängiges Game-Studio mit Fokus auf <strong>reaktionsschnelle 2D-Mobile-Erlebnisse</strong>. Ein gutes Spiel entsteht nicht durch einen überstürzten Launch. Es beginnt mit einem klaren Fundament: durchdachte Steuerung, überzeugende Mechaniken und eine Welt, zu der man gern zurückkehrt.',introFoot1:'Unabhängige Denkweise',introFoot2:'Mit Geduld entwickelt · Für Veränderung geschaffen',
-          approachEye:'02 / Was unsere Arbeit prägt',approachTitle:'Ein Fundament<br><span>vor dem Aufbruch.</span>',approachAside:'Unsere Ausrichtung basiert auf drei miteinander verbundenen Ideen. Jede hat einen Zweck und ihren festen Platz im Spielerlebnis.',pillar1Title:'Gameplay im Kern',pillar1Copy:'Steuerung, Timing, Performance und Spielgefühl stehen an erster Stelle. Das Offline-Erlebnis bildet das Fundament für alles Weitere.',pillar2Title:'Lebendige Jahreszeiten',pillar2Copy:'Saisonale Themen und zeitlich begrenzte Momente geben der Welt einen wechselnden Rhythmus, ohne ihre Identität zu verlieren.',pillar3Title:'Gemeinsame Welten',pillar3Copy:'Online-Spiel ist ein langfristiges Ziel: ein Ort, an dem Spieler zusammenkommen, sich messen und gemeinsam Geschichten erleben.',
-          winterEye:'03 / Ein saisonales Kapitel · 2026—27',winterTitle:'Eine ruhigere Zeit.<br><span>Eine hellere Welt.</span>',winterIntro:'Die Winter-Edition bringt eine neue Atmosphäre in den Yard. Eine saisonale Ebene für das Studio, während Project 01 weiter Gestalt annimmt.',winterSceneAlt:'Illustrierte Winterberglandschaft unter einem hellen Mond',sceneLabel:'The Yard · Winter-Edition',winterCard1Tag:'ATMOSPHÄRE',winterCard1Title:'Eine Welt im Wandel',winterCard1Copy:'Kühle Farben, ferne Lichter und die Stille einer Winternacht — eine andere Art, den Yard zu erleben.',winterCard2Tag:'DETAIL',winterCard2Title:'Zum Leben erweckt',winterCard2Copy:'Dezente Bewegung, geschichtete Landschaften und kleine Interaktionen lassen die Jahreszeit lebendig wirken.',winterCard3Tag:'AUSBLICK',winterCard3Title:'Die Arbeit geht weiter',winterCard3Copy:'Saisonale Events und Online-Spiel bleiben Teil der langfristigen Ausrichtung von Project 01.',
-          projectEye:'04 / Produktion · Interaktive Roadmap',projectIntro:'Unser Debüttitel befindet sich in einer frühen Entwicklungsphase. Die Roadmap zeigt die geplante Richtung — vom fokussierten Offline-Fundament bis zum vernetzten Online-Erlebnis.',phase0Name:'Offline-Fundament',phase0State:'Aktueller Fokus',phase1Name:'Saisonaler Ausbau',phase1State:'Geplante Richtung',phase2Name:'Online-Welt',phase2State:'Langfristige Vision',phaseMeta0:'PHASE 01 / DAS FUNDAMENT',phaseMeta1:'PHASE 02 / DIE WELT',phaseMeta2:'PHASE 03 / VERBINDUNG',phaseMetaRight:'PROJEKT-ROADMAP',phaseTitle0:'Die Grundlagen müssen sich richtig anfühlen.',phaseCopy0:'Priorität hat ein vollständiger, überzeugender Offline-Kern: eine direkte Steuerung, zuverlässige Performance und Mechaniken mit genug Tiefe, um Spieler wiederkommen zu lassen.',phaseTitle1:'Die Welt bekommt einen eigenen Rhythmus.',phaseCopy1:'Auf dem Kern bauen saisonale Umgebungen, zeitlich begrenzte Events und sinnvolle Gründe zur Rückkehr auf. Jedes Update soll Atmosphäre hinzufügen, ohne die Identität des Spiels zu verlieren.',phaseTitle2:'Spieler in dieselbe Welt bringen.',phaseCopy2:'Die langfristige Vision ist Online-Spiel — gemeinsame Bereiche, Wettbewerb und soziale Momente. Diese Phase setzt ein starkes, stabiles Fundament voraus und entwickelt sich mit dem Projekt.',phaseTag01:'Gameplay-Systeme',phaseTag02:'Performance',phaseTag03:'Offline-Spiel',phaseTag11:'Saisonale Events',phaseTag12:'Weltenbau',phaseTag13:'Neue Erlebnisse',phaseTag21:'Online-Systeme',phaseTag22:'Mehrspieler',phaseTag23:'Community',phaseNote:'Die Ausrichtung ist vorläufig und kann sich während der Entwicklung verändern.',fact1:'Studio gegründet',fact2:'Fokus auf Mobile Games',fact3:'Entwicklungsphasen',fact4:'Offizielle Anlaufstellen',
+          heroKicker:'Unabhängiges Game-Studio · Gegründet 2026',seasonLabel:'WINTER 2026—27 · NEUJAHRS-EDITION',heroLine1:"Erst das",heroLine2:"Spiel.",heroDeck:"SmugYard ist ein unabhängiges Studio für 2D-Mobile-Games. Project 01 befindet sich noch in einer frühen Entwicklungsphase. Im Moment geht es darum, das Spiel selbst richtig gut zu machen.",heroExplore:'Projekt 01 entdecken',heroStudio:'Das Studio entdecken',heroIndex:'Eine Welt im Aufbau · 001',scroll:'Weiter entdecken',
+          ticker1:'Projekt 01 · In Entwicklung',ticker2:'Zuerst das Offline-Fundament',ticker3:'Saisonale Welten',ticker4:'Eine langfristige Online-Vision',introEye:'01 / Das Studio',introTitle:"Ein Projekt.<br>Sauber umgesetzt.",introCopy:"SmugYard ist ein unabhängiges Game-Studio mit Fokus auf <strong>2D-Mobile-Games</strong>. Bei Project 01 arbeiten wir zuerst an Steuerung, Performance und Kernmechaniken, bevor größere Funktionen hinzukommen.",introFoot1:"Unabhängiges Studio",introFoot2:"Schritt für Schritt · Ohne überstürzten Launch",
+          approachEye:'02 / Was unsere Arbeit prägt',approachTitle:"Zuerst das,<br><span>was wirklich zählt.</span>",approachAside:"Drei Prioritäten bestimmen die Arbeit an Project 01. Die Reihenfolge ist bewusst gewählt: Zuerst muss das Spiel überzeugen, danach wächst die Welt darum herum.",pillar1Title:"Gameplay zuerst",pillar1Copy:"Die Steuerung soll direkt reagieren, die Performance stabil bleiben und der eigentliche Spielablauf schon für sich Spaß machen.",pillar2Title:"Saisonale Updates",pillar2Copy:"Saisonale Events sollen die Spielwelt sinnvoll ergänzen und nicht nur ihre Farben ändern. Sie sollen sich wie ein Teil des Spiels anfühlen.",pillar3Title:"Online kommt später",pillar3Copy:"Mehrspieler ist Teil der langfristigen Planung. Zuerst muss das Offline-Spiel für sich allein überzeugen.",
+          winterEye:'03 / Ein saisonales Kapitel · 2026—27',winterTitle:"Der Winter ist da.<br><span>Willkommen im Yard.</span>",winterIntro:"Zum Jahreswechsel bekommt die SmugYard-Website einen winterlichen Look. Project 01 befindet sich weiterhin in einer frühen Entwicklungsphase; diese saisonale Ausgabe zeigt einen kleinen Teil der Atmosphäre, die wir uns vorstellen.",winterSceneAlt:'Illustrierte Winterberglandschaft unter einem hellen Mond',sceneLabel:'The Yard · Winter-Edition',winterCard1Tag:'ATMOSPHÄRE',winterCard1Title:'Eine Welt im Wandel',winterCard1Copy:'Kühle Farben, ferne Lichter und die Stille einer Winternacht — eine andere Art, den Yard zu erleben.',winterCard2Tag:'DETAIL',winterCard2Title:'Zum Leben erweckt',winterCard2Copy:'Dezente Bewegung, geschichtete Landschaften und kleine Interaktionen lassen die Jahreszeit lebendig wirken.',winterCard3Tag:'AUSBLICK',winterCard3Title:'Die Arbeit geht weiter',winterCard3Copy:'Saisonale Events und Online-Spiel bleiben Teil der langfristigen Ausrichtung von Project 01.',
+          projectEye:'04 / Produktion · Interaktive Roadmap',projectIntro:"Project 01 befindet sich in einer frühen Entwicklungsphase. Die Roadmap zeigt die geplante Reihenfolge: zuerst ein solides Offline-Fundament, danach saisonale Inhalte und langfristig Online-Spiel. Der Plan kann sich während der Entwicklung ändern.",phase0Name:'Offline-Fundament',phase0State:'Aktueller Fokus',phase1Name:'Saisonaler Ausbau',phase1State:'Geplante Richtung',phase2Name:'Online-Welt',phase2State:'Langfristige Vision',phaseMeta0:'PHASE 01 / DAS FUNDAMENT',phaseMeta1:'PHASE 02 / DIE WELT',phaseMeta2:'PHASE 03 / VERBINDUNG',phaseMetaRight:'PROJEKT-ROADMAP',phaseTitle0:'Die Grundlagen müssen sich richtig anfühlen.',phaseCopy0:'Priorität hat ein vollständiger, überzeugender Offline-Kern: eine direkte Steuerung, zuverlässige Performance und Mechaniken mit genug Tiefe, um Spieler wiederkommen zu lassen.',phaseTitle1:'Die Welt bekommt einen eigenen Rhythmus.',phaseCopy1:'Auf dem Kern bauen saisonale Umgebungen, zeitlich begrenzte Events und sinnvolle Gründe zur Rückkehr auf. Jedes Update soll Atmosphäre hinzufügen, ohne die Identität des Spiels zu verlieren.',phaseTitle2:'Spieler in dieselbe Welt bringen.',phaseCopy2:'Die langfristige Vision ist Online-Spiel — gemeinsame Bereiche, Wettbewerb und soziale Momente. Diese Phase setzt ein starkes, stabiles Fundament voraus und entwickelt sich mit dem Projekt.',phaseTag01:'Gameplay-Systeme',phaseTag02:'Performance',phaseTag03:'Offline-Spiel',phaseTag11:'Saisonale Events',phaseTag12:'Weltenbau',phaseTag13:'Neue Erlebnisse',phaseTag21:'Online-Systeme',phaseTag22:'Mehrspieler',phaseTag23:'Community',phaseNote:'Die Ausrichtung ist vorläufig und kann sich während der Entwicklung verändern.',fact1:'Studio gegründet',fact2:'Fokus auf Mobile Games',fact3:'Entwicklungsphasen',fact4:'Offizielle Anlaufstellen',
           journalEye:'05 / Neuigkeiten',journalTitle:'Studio-Notizen.',journalLink:'Updates auf Telegram verfolgen ↗',news1Date:'31. Dezember 2026',news1Title:'Winterstimmung — und ein neues Jahr vor uns',news1P1:'Atmosphäre und saisonale Details sind wichtig für das Gefühl, das SmugYard vermitteln soll. Sobald das Fundament steht, möchten wir saisonale Updates und Feiertagsevents Schritt für Schritt einführen.',news1P2:'Danke, dass ihr von Anfang an dabei seid. Auf ein starkes und unvergessliches Jahr 2027.',news2Date:'30. Dezember 2026',news2Title:'SmugYard ist gestartet — zuerst offline, mit Online-Ziel',news2P1:'Der erste Tag von SmugYard. Unser Debütspiel befindet sich in einer frühen Entwicklungsphase. Der Fokus liegt darauf, die grundlegenden Mechaniken sauber aufzubauen, statt ein unfertiges Spiel zu überstürzen.',news2P2:'Sobald das Offline-Fundament bereit ist, soll das Spiel langfristig online gehen. Entwicklungsupdates erscheinen hier, auf Telegram und auf YouTube.',
           officialEye:'06 / Vertrauen & Verifizierung',officialTitle:'Ein Name.<br>Fünf offizielle Anlaufstellen.',officialIntro:'Dies sind die einzigen offiziellen SmugYard-Kanäle. Prüfe dieses Verzeichnis, bevor du einem Profil, einer Nachricht oder einem Download unter unserem Namen vertraust.',channelWebsite:'Website · Primär',channelEmail:'E-Mail',copy:'Kopieren',open:'Öffnen ↗',write:'Schreiben ↗',notOfficialLabel:'Wichtig · Nicht mit SmugYard verbunden',notOfficialCopy:'<strong>SmugYard betreibt auf den hier aufgeführten Plattformen keine offiziellen Konten.</strong> Profile mit unserem Namen werden durch dieses Verzeichnis nicht bestätigt.',
-          closingEye:'Jeder Anfang ist ein eigener Ort',closingTitle:'Wir sehen uns<br>im Yard.',closingCopy:'Folge den offiziellen Kanälen für ehrliche Entwicklungsberichte, Projektmeilensteine und Neuigkeiten.',closingCta:'SmugYard folgen',footerDesc:'Ein unabhängiges Game-Studio für reaktionsschnelle 2D-Mobile-Erlebnisse, saisonale Atmosphäre und einen durchdachten Weg vom Offline-Fundament zum gemeinsamen Online-Spiel.',footerExplore:'Entdecken',footerInfo:'Informationen',footerPrivacy:'Datenschutzerklärung',rights:'Alle Rechte vorbehalten.',footerMade:'Unabhängig im Denken · Mit Anspruch entwickelt',toggleWinter:'Winter-Atmosphäre',toggleClear:'Klare Atmosphäre',copied:'In die Zwischenablage kopiert',copyFailed:'Kopieren nicht möglich — bitte Link manuell kopieren.'
+          closingEye:'Jeder Anfang ist ein eigener Ort',closingTitle:'Wir sehen uns<br>im Yard.',closingCopy:"Folge den offiziellen Kanälen für bestätigte Updates, Einblicke in die Entwicklung und Ankündigungen zu Project 01.",closingCta:'SmugYard folgen',footerDesc:"Ein unabhängiges Studio für 2D-Mobile-Games. Project 01 befindet sich in einer frühen Entwicklungsphase: Zuerst entsteht ein solides Offline-Fundament, langfristig ist Online-Spiel geplant.",footerExplore:'Entdecken',footerInfo:'Informationen',footerPrivacy:'Datenschutzerklärung',rights:'Alle Rechte vorbehalten.',footerMade:'Unabhängig im Denken · Mit Anspruch entwickelt',toggleWinter:'Winter-Atmosphäre',toggleClear:'Klare Atmosphäre',copied:'In die Zwischenablage kopiert',copyFailed:'Kopieren nicht möglich — bitte Link manuell kopieren.'
         },
         uk: {
           skip:'Перейти до вмісту',navStudio:'Студія',navProject:'Проєкт 01',navJournal:'Новини',navWinter:'Зимова версія',navOfficial:'Офіційні канали',
-          heroKicker:'Незалежна ігрова студія · Заснована у 2026',heroLine1:'За межами',heroLine2:'звичайного.',heroDeck:'Ми створюємо світи з ідеєю — починаємо з малого, мислимо на перспективу й продумуємо кожну деталь заради відчуття гри.',heroExplore:'Відкрити проєкт 01',heroStudio:'Познайомитися зі студією',heroIndex:'Світ у процесі створення · 001',scroll:'Гортай, щоб дослідити',
-          ticker1:'Проєкт 01 · У розробці',ticker2:'Спочатку офлайн-основа',ticker3:'Сезонні світи',ticker4:'Довгострокове бачення онлайн',introEye:'01 / Студія',introTitle:'Свідомо компактні.<br><em>Амбітні за задумом.</em>',introCopy:'SmugYard — незалежна ігрова студія, зосереджена на <strong>динамічних 2D-іграх для мобільних пристроїв</strong>. Ми віримо, що сильну гру не створюють поспіхом заради релізу. Усе починається з надійної основи: продуманого керування, приємних механік і світу, до якого хочеться повертатися.',introFoot1:'Незалежне мислення',introFoot2:'Створюємо з терпінням · Розвиваємо з часом',
-          approachEye:'02 / Що формує нашу роботу',approachTitle:'Міцна основа<br><span>перед новими горизонтами.</span>',approachAside:'Наш напрям тримається на трьох пов’язаних ідеях. Кожна має свою роль і формує цілісний ігровий досвід.',pillar1Title:'Основа геймплею',pillar1Copy:'Керування, таймінги, продуктивність і відчуття гри — передусім. Офлайн-досвід є фундаментом для всього наступного.',pillar2Title:'Живі сезони',pillar2Copy:'Сезонні теми й події на обмежений час змінюють ритм світу, не руйнуючи його власного характеру.',pillar3Title:'Спільні світи',pillar3Copy:'Онлайн-гра — наша довгострокова мета: простір, де гравці зможуть зустрічатися, змагатися й разом створювати історії.',
-          winterEye:'03 / Сезонний розділ · 2026—27',winterTitle:'Тихіша пора.<br><span>Яскравіший світ.</span>',winterIntro:'Зимова версія приносить у Yard нову атмосферу. Сезонний настрій для студії, поки Project 01 продовжує набувати форми.',winterSceneAlt:'Ілюстрація зимових гір під світлим місяцем',sceneLabel:'The Yard · Зимова версія',winterCard1Tag:'АТМОСФЕРА',winterCard1Title:'Світ змінюється',winterCard1Copy:'Холодна палітра, далекі вогні й тиша зимової ночі — інший спосіб відчути атмосферу Yard.',winterCard2Tag:'ДЕТАЛІ',winterCard2Title:'Оживити кожен штрих',winterCard2Copy:'Ледь помітний рух, багатошарові пейзажі й невеликі інтеракції роблять сезон відчутним, а не просто доданим зверху.',winterCard3Tag:'ДАЛІ',winterCard3Title:'Робота триває',winterCard3Copy:'Сезонні події та онлайн-гра залишаються частиною довгострокового бачення Project 01.',
-          projectEye:'04 / Розробка · Інтерактивна дорожня карта',projectIntro:'Наша дебютна гра перебуває на ранньому етапі розробки. Дорожня карта показує задуманий напрям — від повноцінної офлайн-основи до спільного онлайн-досвіду.',phase0Name:'Офлайн-основа',phase0State:'Поточний фокус',phase1Name:'Сезонний розвиток',phase1State:'Запланований напрям',phase2Name:'Онлайн-світ',phase2State:'Довгострокове бачення',phaseMeta0:'ЕТАП 01 / ФУНДАМЕНТ',phaseMeta1:'ЕТАП 02 / СВІТ',phaseMeta2:'ЕТАП 03 / ЄДНАННЯ',phaseMetaRight:'ДОРОЖНЯ КАРТА ПРОЄКТУ',phaseTitle0:'Спершу довести базу до ідеалу.',phaseCopy0:'Перший пріоритет — завершене й цікаве офлайн-ядро: чутливе керування, стабільна продуктивність і механіки з достатньою глибиною, щоб хотілося повертатися.',phaseTitle1:'Дати світу власний ритм.',phaseCopy1:'Розвивати основу сезонними середовищами, подіями на обмежений час і новими приводами повертатися. Кожне оновлення має додавати атмосферу, не втрачаючи характеру гри.',phaseTitle2:'Об’єднати гравців в одному світі.',phaseCopy2:'Довгострокове бачення — онлайн-гра: спільні простори, змагання та соціальні моменти. Цей етап залежить від міцної стабільної основи й розвиватиметься разом із проєктом.',phaseTag01:'Ігрові системи',phaseTag02:'Продуктивність',phaseTag03:'Офлайн-гра',phaseTag11:'Сезонні події',phaseTag12:'Розбудова світу',phaseTag13:'Новий досвід',phaseTag21:'Онлайн-системи',phaseTag22:'Мультиплеєр',phaseTag23:'Спільнота',phaseNote:'Це орієнтовний напрям, який може змінюватися в процесі розробки.',fact1:'Рік заснування',fact2:'Фокус на мобільних іграх',fact3:'Етапи розробки',fact4:'Офіційні майданчики',
+          heroKicker:'Незалежна ігрова студія · Заснована у 2026',seasonLabel:'ЗИМА 2026—27 · НОВОРІЧНЕ ВИДАННЯ',heroLine1:"Спершу —",heroLine2:"сама гра.",heroDeck:"SmugYard — незалежна студія, яка розробляє 2D-ігри для мобільних пристроїв. Project 01 ще на ранньому етапі. Зараз головне — зробити саму гру справді якісною.",heroExplore:'Відкрити проєкт 01',heroStudio:'Познайомитися зі студією',heroIndex:'Світ у процесі створення · 001',scroll:'Гортай, щоб дослідити',
+          ticker1:'Проєкт 01 · У розробці',ticker2:'Спочатку офлайн-основа',ticker3:'Сезонні світи',ticker4:'Довгострокове бачення онлайн',introEye:'01 / Студія',introTitle:"Один проєкт.<br>Зроблений як слід.",introCopy:"SmugYard — незалежна ігрова студія, що зосереджена на <strong>2D-іграх для мобільних пристроїв</strong>. У Project 01 ми спершу доводимо до ладу керування, продуктивність та основний ігровий процес — і лише потім беремося за масштабніші функції.",introFoot1:"Незалежна студія",introFoot2:"Крок за кроком · Без поспішних запусків",
+          approachEye:'02 / Що формує нашу роботу',approachTitle:"Спершу —<br><span>найважливіше.</span>",approachAside:"У Project 01 є три головні пріоритети. Порядок невипадковий: спочатку створити хорошу гру, а вже потім розвивати світ навколо неї.",pillar1Title:"Геймплей на першому місці",pillar1Copy:"Керування має бути чітким, гра — працювати стабільно, а основний ігровий процес — приносити задоволення сам по собі.",pillar2Title:"Сезонні оновлення",pillar2Copy:"Сезонні події мають доповнювати ігровий світ, а не просто змінювати його кольори. Вони повинні відчуватися частиною самої гри.",pillar3Title:"Онлайн — згодом",pillar3Copy:"Мультиплеєр є частиною довгострокового плану. Але спершу офлайн-гра має бути повноцінною та цікавою сама по собі.",
+          winterEye:'03 / Сезонний розділ · 2026—27',winterTitle:"Зима прийшла.<br><span>Ласкаво просимо в Yard.</span>",winterIntro:"До зустрічі нового року сайт SmugYard отримав зимове оформлення. Project 01 поки на ранньому етапі розробки; ця сезонна версія передає трохи атмосфери, яку ми хочемо бачити у своєму світі.",winterSceneAlt:'Ілюстрація зимових гір під світлим місяцем',sceneLabel:'The Yard · Зимова версія',winterCard1Tag:'АТМОСФЕРА',winterCard1Title:'Світ змінюється',winterCard1Copy:'Холодна палітра, далекі вогні й тиша зимової ночі — інший спосіб відчути атмосферу Yard.',winterCard2Tag:'ДЕТАЛІ',winterCard2Title:'Оживити кожен штрих',winterCard2Copy:'Ледь помітний рух, багатошарові пейзажі й невеликі інтеракції роблять сезон відчутним, а не просто доданим зверху.',winterCard3Tag:'ДАЛІ',winterCard3Title:'Робота триває',winterCard3Copy:'Сезонні події та онлайн-гра залишаються частиною довгострокового бачення Project 01.',
+          projectEye:'04 / Розробка · Інтерактивна дорожня карта',projectIntro:"Project 01 ще на ранньому етапі розробки. Roadmap показує запланований порядок роботи: спершу завершити офлайн-основу, потім додати сезонний контент, а онлайн-гру розглядати як довгострокову мету. У процесі план може змінюватися.",phase0Name:'Офлайн-основа',phase0State:'Поточний фокус',phase1Name:'Сезонний розвиток',phase1State:'Запланований напрям',phase2Name:'Онлайн-світ',phase2State:'Довгострокове бачення',phaseMeta0:'ЕТАП 01 / ФУНДАМЕНТ',phaseMeta1:'ЕТАП 02 / СВІТ',phaseMeta2:'ЕТАП 03 / ЄДНАННЯ',phaseMetaRight:'ДОРОЖНЯ КАРТА ПРОЄКТУ',phaseTitle0:'Спершу довести базу до ідеалу.',phaseCopy0:'Перший пріоритет — завершене й цікаве офлайн-ядро: чутливе керування, стабільна продуктивність і механіки з достатньою глибиною, щоб хотілося повертатися.',phaseTitle1:'Дати світу власний ритм.',phaseCopy1:'Розвивати основу сезонними середовищами, подіями на обмежений час і новими приводами повертатися. Кожне оновлення має додавати атмосферу, не втрачаючи характеру гри.',phaseTitle2:'Об’єднати гравців в одному світі.',phaseCopy2:'Довгострокове бачення — онлайн-гра: спільні простори, змагання та соціальні моменти. Цей етап залежить від міцної стабільної основи й розвиватиметься разом із проєктом.',phaseTag01:'Ігрові системи',phaseTag02:'Продуктивність',phaseTag03:'Офлайн-гра',phaseTag11:'Сезонні події',phaseTag12:'Розбудова світу',phaseTag13:'Новий досвід',phaseTag21:'Онлайн-системи',phaseTag22:'Мультиплеєр',phaseTag23:'Спільнота',phaseNote:'Це орієнтовний напрям, який може змінюватися в процесі розробки.',fact1:'Рік заснування',fact2:'Фокус на мобільних іграх',fact3:'Етапи розробки',fact4:'Офіційні майданчики',
           journalEye:'05 / Оновлення',journalTitle:'Нотатки студії.',journalLink:'Стежити за новинами в Telegram ↗',news1Date:'31 грудня 2026',news1Title:'Зимова атмосфера — і новий рік попереду',news1P1:'Атмосфера та сезонні деталі важливі для того, як ми хочемо відчувати SmugYard. Коли основа буде готова, ми плануємо поступово додавати сезонні оновлення та святкові події.',news1P2:'Дякуємо, що ви з нами від самого початку Yard. Нехай 2027 рік буде сильним і незабутнім.',news2Date:'30 грудня 2026',news2Title:'SmugYard відкривається — спочатку офлайн, із планом на онлайн',news2P1:'Перший день SmugYard. Розробка нашої дебютної гри перебуває на ранньому етапі. Головний фокус — якісно побудувати основні механіки, а не поспішати з недопрацьованим релізом.',news2P2:'Коли офлайн-основа буде готова, довгостроковий план передбачає перехід гри в онлайн. Оновлення розробки з’являтимуться тут, у Telegram та на YouTube.',
           officialEye:'06 / Довіра та перевірка',officialTitle:'Одне ім’я.<br>П’ять офіційних майданчиків.',officialIntro:'Це єдині офіційні канали SmugYard. Звіряйтеся з цим каталогом, перш ніж довіряти профілю, повідомленню чи файлу від нашого імені.',channelWebsite:'Вебсайт · Основний',channelEmail:'Електронна пошта',copy:'Копіювати',open:'Відкрити ↗',write:'Написати ↗',notOfficialLabel:'Увага · Не пов’язано зі SmugYard',notOfficialCopy:'<strong>SmugYard не має офіційних акаунтів</strong> на зазначених нижче платформах. Профілі з нашою назвою там не підтверджені цим каталогом.',
-          closingEye:'Початок — це окремий світ',closingTitle:'Побачимось<br>у Yard.',closingCopy:'Стежте за офіційними каналами, щоб читати чесні нотатки про розробку, етапи проєкту й наші наступні кроки.',closingCta:'Стежити за SmugYard',footerDesc:'Незалежна ігрова студія, що створює динамічні 2D-ігри для мобільних пристроїв, сезонну атмосферу й продуманий шлях від офлайн-основи до спільної онлайн-гри.',footerExplore:'Дослідити',footerInfo:'Інформація',footerPrivacy:'Політика конфіденційності',rights:'Усі права захищено.',footerMade:'Незалежні за духом · Створюємо з ідеєю',toggleWinter:'Зимова атмосфера',toggleClear:'Чиста атмосфера',copied:'Скопійовано в буфер обміну',copyFailed:'Не вдалося скопіювати — скопіюйте посилання вручну.'
+          closingEye:'Початок — це окремий світ',closingTitle:'Побачимось<br>у Yard.',closingCopy:"Стежте за офіційними каналами, щоб отримувати підтверджені оновлення, нотатки про розробку та оголошення щодо Project 01.",closingCta:'Стежити за SmugYard',footerDesc:"Незалежна студія, що розробляє 2D-ігри для мобільних пристроїв. Project 01 ще на ранньому етапі: спершу ми будуємо офлайн-основу, а онлайн-гру розглядаємо як довгострокову мету.",footerExplore:'Дослідити',footerInfo:'Інформація',footerPrivacy:'Політика конфіденційності',rights:'Усі права захищено.',footerMade:'Незалежні за духом · Створюємо з ідеєю',toggleWinter:'Зимова атмосфера',toggleClear:'Чиста атмосфера',copied:'Скопійовано в буфер обміну',copyFailed:'Не вдалося скопіювати — скопіюйте посилання вручну.'
         }
       };
       const phaseData = {
