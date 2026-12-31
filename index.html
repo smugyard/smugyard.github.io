@@ -1640,9 +1640,548 @@
         padding: 20px;
       }
     }
+  
+    /* ================= WINTER EDITION & POLISH ================= */
+    :root {
+      --winter-ink: #e8edf1;
+      --winter-muted: #aeb8c2;
+      --winter-line: rgba(224, 234, 242, 0.15);
+      --winter-accent: #d7e2eb;
+      --scroll-progress: 0%;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 220;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: var(--scroll-progress);
+      background: linear-gradient(90deg, var(--signal) 0%, #d9e3eb 100%);
+      pointer-events: none;
+      transition: width 90ms linear;
+    }
+
+    .view.active {
+      animation: viewArrive 0.48s var(--ease) both;
+    }
+
+    @keyframes viewArrive {
+      from { opacity: 0.78; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-header,
+    .nav-item,
+    .official-pill,
+    .btn,
+    .news-item,
+    .channel-row,
+    .footer-col a,
+    .footer-col button {
+      transition-timing-function: var(--ease);
+    }
+
+    .btn:hover,
+    .winter-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .winter-chapter {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(78px, 10vw, 142px) 0 clamp(80px, 10vw, 136px);
+      color: var(--winter-ink);
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(119, 145, 169, 0.13), transparent 42%),
+        linear-gradient(145deg, #11171d 0%, #0c1116 52%, #090c10 100%);
+    }
+
+    .winter-chapter::before,
+    .winter-chapter::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .winter-chapter::before {
+      width: min(60vw, 760px);
+      height: min(60vw, 760px);
+      right: -22%;
+      top: 12%;
+      border: 1px solid rgba(222, 234, 244, 0.055);
+      border-radius: 50%;
+      box-shadow: 0 0 0 46px rgba(222, 234, 244, 0.018), 0 0 0 92px rgba(222, 234, 244, 0.014);
+    }
+
+    .winter-chapter::after {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(222, 234, 244, 0.16), transparent);
+    }
+
+    .winter-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.65fr);
+      align-items: end;
+      gap: clamp(28px, 6vw, 90px);
+      margin-bottom: clamp(34px, 5vw, 64px);
+    }
+
+    .winter-heading .section-eyebrow {
+      color: #aab7c3;
+      margin-bottom: 22px;
+    }
+
+    .winter-heading .section-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--signal);
+      display: inline-block;
+    }
+
+    .winter-heading h2 {
+      max-width: 13ch;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.6vw, 6.1rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+      font-weight: 650;
+    }
+
+    .winter-heading h2 span {
+      color: #aab9c7;
+    }
+
+    .winter-intro {
+      max-width: 42ch;
+      padding-bottom: 5px;
+      color: var(--winter-muted);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.72;
+    }
+
+    .winter-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      min-height: 390px;
+      border: 1px solid var(--winter-line);
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.16);
+    }
+
+    .winter-art {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      isolation: isolate;
+      background: #18212b;
+    }
+
+    .winter-art-sky {
+      position: absolute;
+      inset: 0;
+      z-index: -5;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(219, 231, 240, 0.2), transparent 27%),
+        linear-gradient(160deg, #53616e 0%, #293744 38%, #151f28 100%);
+      transition: background 0.7s ease;
+    }
+
+    .winter-stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.72;
+      background-image:
+        radial-gradient(circle, rgba(245, 249, 252, 0.92) 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(245, 249, 252, 0.55) 1px, transparent 1.7px);
+      background-size: 94px 86px, 137px 121px;
+      background-position: 8px 18px, 44px 59px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+    }
+
+    .winter-moon {
+      position: absolute;
+      width: clamp(56px, 8vw, 92px);
+      aspect-ratio: 1;
+      top: 14%;
+      right: 17%;
+      border-radius: 50%;
+      background: #e4e9ec;
+      box-shadow: 0 0 38px rgba(224, 236, 244, 0.24), 0 0 100px rgba(224, 236, 244, 0.12);
+      transition: background 0.7s ease, box-shadow 0.7s ease;
+    }
+
+    .winter-mountain {
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .winter-mountain-back {
+      height: 76%;
+      z-index: -3;
+      background: #74818b;
+      opacity: 0.68;
+      clip-path: polygon(0 70%, 12% 42%, 20% 58%, 35% 18%, 45% 51%, 58% 10%, 70% 48%, 83% 26%, 100% 66%, 100% 100%, 0 100%);
+    }
+
+    .winter-mountain-mid {
+      height: 59%;
+      z-index: -2;
+      background: #465461;
+      clip-path: polygon(0 57%, 15% 28%, 26% 62%, 43% 17%, 56% 55%, 72% 25%, 86% 54%, 100% 33%, 100% 100%, 0 100%);
+    }
+
+    .winter-mountain-front {
+      height: 40%;
+      z-index: -1;
+      background: linear-gradient(155deg, #293744 0%, #17232d 100%);
+      clip-path: polygon(0 30%, 18% 0, 31% 32%, 49% 8%, 62% 38%, 79% 4%, 100% 37%, 100% 100%, 0 100%);
+    }
+
+    .winter-pines {
+      position: absolute;
+      bottom: 18%;
+      z-index: 1;
+      display: flex;
+      align-items: end;
+      gap: 7px;
+      opacity: 0.9;
+    }
+
+    .winter-pines-left { left: 9%; }
+    .winter-pines-right { right: 9%; bottom: 17%; }
+
+    .winter-pines i {
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 48px solid #111b23;
+      filter: drop-shadow(0 0 1px rgba(230, 238, 244, 0.12));
+    }
+
+    .winter-pines i:nth-child(2) { border-left-width: 16px; border-right-width: 16px; border-bottom-width: 62px; }
+    .winter-pines i:nth-child(3) { border-bottom-width: 38px; }
+
+    .winter-cabin {
+      position: absolute;
+      z-index: 2;
+      bottom: 21%;
+      right: 27%;
+      width: 54px;
+      height: 36px;
+      background: #121b22;
+      border-top: 2px solid rgba(222, 232, 239, 0.4);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .winter-cabin::before {
+      content: "";
+      position: absolute;
+      width: 66px;
+      height: 30px;
+      left: -6px;
+      top: -20px;
+      background: #202c36;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .winter-cabin span {
+      position: absolute;
+      width: 9px;
+      height: 12px;
+      left: 10px;
+      bottom: 8px;
+      background: #d8a36a;
+      box-shadow: 0 0 14px 5px rgba(216, 163, 106, 0.34);
+    }
+
+    .winter-cabin span::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      width: 8px;
+      height: 12px;
+      background: #d8a36a;
+      opacity: 0.82;
+    }
+
+    .winter-art-bottom {
+      position: absolute;
+      z-index: 4;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(242, 246, 249, 0.78);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.11em;
+    }
+
+    .winter-drift {
+      position: absolute;
+      inset: -20% -10%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.38;
+      background-image:
+        radial-gradient(circle, #fff 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1.8px);
+      background-size: 73px 87px, 119px 133px;
+      animation: winterDrift 24s linear infinite;
+    }
+
+    @keyframes winterDrift {
+      from { transform: translate3d(0, -3%, 0); }
+      to { transform: translate3d(-2%, 9%, 0); }
+    }
+
+    .winter-feature-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(28px, 4vw, 54px);
+    }
+
+    .winter-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      color: #b7c1ca;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.075em;
+      margin-bottom: 25px;
+    }
+
+    .winter-meta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a9bac8;
+      box-shadow: 0 0 0 4px rgba(169, 186, 200, 0.1);
+    }
+
+    .winter-meta-state {
+      margin-left: 5px;
+      color: #8d9ba7;
+    }
+
+    .winter-feature-copy h3 {
+      max-width: 12ch;
+      color: #f0f3f5;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 3.1rem);
+      font-weight: 620;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .winter-feature-copy p {
+      max-width: 48ch;
+      color: #aeb8c2;
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+
+    .winter-link {
+      margin-top: 28px;
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid rgba(234, 240, 245, 0.5);
+      background: transparent;
+      color: #f0f3f5;
+      padding: 0 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .winter-link:hover { border-color: var(--signal); color: #fff; }
+
+    .winter-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--winter-line);
+      border-bottom: 1px solid var(--winter-line);
+      margin-top: clamp(30px, 4vw, 48px);
+    }
+
+    .winter-card {
+      position: relative;
+      min-height: 210px;
+      padding: 28px clamp(20px, 2.5vw, 34px) 30px 0;
+    }
+
+    .winter-card + .winter-card {
+      border-left: 1px solid var(--winter-line);
+      padding-left: clamp(20px, 2.5vw, 34px);
+    }
+
+    .winter-card-index {
+      display: block;
+      margin-bottom: 20px;
+      color: #8f9eaa;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+
+    .winter-card-mark {
+      position: absolute;
+      right: 30px;
+      top: 25px;
+      width: 36px;
+      height: 36px;
+      opacity: 0.72;
+    }
+
+    .winter-mark-snow i,
+    .winter-mark-snow b {
+      position: absolute;
+      left: 17px;
+      top: 2px;
+      width: 1px;
+      height: 32px;
+      background: #c9d6df;
+    }
+
+    .winter-mark-snow b { transform: rotate(60deg); }
+    .winter-mark-snow::after {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 2px;
+      width: 1px;
+      height: 32px;
+      background: #c9d6df;
+      transform: rotate(-60deg);
+    }
+
+    .winter-mark-core i {
+      position: absolute;
+      inset: 4px;
+      border: 1px solid #aebdca;
+      border-radius: 50%;
+    }
+
+    .winter-mark-core b {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      left: 14px;
+      top: 14px;
+      background: var(--signal);
+    }
+
+    .winter-mark-next i {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #aebdca;
+      border-radius: 50%;
+    }
+
+    .winter-mark-next b {
+      position: absolute;
+      width: 22px;
+      height: 1px;
+      right: -4px;
+      top: 17px;
+      background: var(--signal);
+      transform: rotate(-38deg);
+      transform-origin: right center;
+    }
+
+    .winter-card h3 {
+      max-width: 19ch;
+      color: #e9eef2;
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 620;
+      letter-spacing: -0.02em;
+      margin-bottom: 9px;
+    }
+
+    .winter-card p {
+      max-width: 36ch;
+      color: #9eabb6;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    body[data-season="clear"] .winter-art-sky {
+      background:
+        radial-gradient(circle at 72% 28%, rgba(248, 229, 198, 0.23), transparent 28%),
+        linear-gradient(160deg, #68727a 0%, #3b4650 42%, #202a31 100%);
+    }
+
+    body[data-season="clear"] .winter-moon {
+      background: #f0dfc8;
+      box-shadow: 0 0 38px rgba(241, 220, 187, 0.2), 0 0 100px rgba(241, 220, 187, 0.08);
+    }
+
+    body[data-season="clear"] .winter-drift { opacity: 0.09; animation-play-state: paused; }
+
+    .winter-chapter .reveal { transition-duration: 0.72s; }
+
+    @media (max-width: 980px) {
+      .winter-heading { grid-template-columns: 1fr; gap: 22px; }
+      .winter-intro { max-width: 58ch; }
+      .winter-feature { grid-template-columns: 1fr; }
+      .winter-art { min-height: 350px; }
+      .winter-feature-copy { min-height: 290px; }
+    }
+
+    @media (max-width: 720px) {
+      .winter-cards { grid-template-columns: 1fr; }
+      .winter-card,
+      .winter-card + .winter-card {
+        min-height: 0;
+        padding: 25px 48px 25px 0;
+        border-left: 0;
+      }
+      .winter-card + .winter-card { border-top: 1px solid var(--winter-line); }
+      .winter-card-index { margin-bottom: 12px; }
+      .winter-card-mark { right: 5px; top: 23px; }
+      .winter-art { min-height: 290px; }
+      .winter-feature-copy { padding: 28px 24px 32px; }
+      .winter-heading h2 { font-size: clamp(2.6rem, 12vw, 4.5rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view.active { animation: none; }
+      .winter-drift { animation: none !important; }
+      .scroll-progress { transition: none; }
+      .btn:hover, .winter-link:hover { transform: none; }
+    }
+
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="#home" data-route="home" aria-label="SmugYard Home">
@@ -1654,6 +2193,7 @@
         <a class="nav-item active" href="#studio" data-route="studio" data-i18n="nav_studio">Studio</a>
         <a class="nav-item" href="#games" data-route="games" data-i18n="nav_games">Project 01</a>
         <a class="nav-item" href="#news" data-route="news" data-i18n="nav_news">News</a>
+        <a class="nav-item" href="#season" data-route="season" data-i18n="nav_season">Winter</a>
         <a class="nav-item" href="privacy.html" data-i18n="nav_privacy">Privacy</a>
       </nav>
 
@@ -1682,6 +2222,7 @@
       <button class="drawer-link" type="button" data-route="studio" data-i18n="nav_studio">Studio</button>
       <button class="drawer-link" type="button" data-route="games" data-i18n="nav_games">Project 01</button>
       <button class="drawer-link" type="button" data-route="news" data-i18n="nav_news">News</button>
+      <button class="drawer-link" type="button" data-route="season" data-i18n="nav_season">Winter</button>
       <button class="drawer-link drawer-link-official" type="button" data-route="official">
         <span data-i18n="nav_official">Official</span>
         <span class="excl" style="width:28px;height:28px;font-size:1rem;" aria-hidden="true">!</span>
@@ -1806,6 +2347,76 @@
           </div>
           <span class="verify-call-arrow" data-i18n="vc_cta">Open official list &rarr;</span>
         </a>
+      </div>
+    </section>
+
+
+    <!-- WINTER EDITION: A SMALL SEASONAL CHAPTER -->
+    <section class="winter-chapter" id="season">
+      <div class="container">
+        <div class="winter-heading reveal">
+          <div class="winter-heading-main">
+            <div class="section-eyebrow">
+              <span data-i18n="season_eyebrow">Seasonal edition · Winter 2026—27</span>
+            </div>
+            <h2 data-i18n-html="season_heading">A quieter season.<br /><span>A new beginning.</span></h2>
+          </div>
+          <p class="winter-intro" data-i18n="season_intro">A little more atmosphere across the Yard. The winter edition gives the studio a different feel while the work on Project 01 continues.</p>
+        </div>
+
+        <div class="winter-feature reveal">
+          <div class="winter-art" aria-hidden="true">
+            <div class="winter-art-sky"></div>
+            <div class="winter-stars"></div>
+            <div class="winter-moon"></div>
+            <div class="winter-mountain winter-mountain-back"></div>
+            <div class="winter-mountain winter-mountain-mid"></div>
+            <div class="winter-mountain winter-mountain-front"></div>
+            <div class="winter-pines winter-pines-left"><i></i><i></i><i></i></div>
+            <div class="winter-pines winter-pines-right"><i></i><i></i><i></i></div>
+            <div class="winter-cabin"><span></span></div>
+            <div class="winter-art-bottom">
+              <span data-i18n="season_art_label">THE YARD · WINTER EDITION</span>
+              <span data-i18n="season_art_year">2026 / 27</span>
+            </div>
+            <div class="winter-drift" aria-hidden="true"></div>
+          </div>
+
+          <div class="winter-feature-copy">
+            <div class="winter-meta">
+              <span class="winter-meta-dot"></span>
+              <span data-i18n="season_feature_kicker">A seasonal atmosphere</span>
+              <span class="winter-meta-state" data-i18n="season_feature_state">Website edition · Live</span>
+            </div>
+            <h3 data-i18n="season_feature_title">Winter, built into the details.</h3>
+            <p data-i18n="season_feature_desc">The snowfall, colder tones, and quiet winter landscape are part of this site’s seasonal look. Project 01 remains focused on its offline foundation; in-game seasonal events are a future step, not a live feature yet.</p>
+            <button class="winter-link" type="button" data-route="games">
+              <span data-i18n="season_cta">See what we’re building</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="winter-cards">
+          <article class="winter-card reveal">
+            <span class="winter-card-index">01</span>
+            <div class="winter-card-mark winter-mark-snow" aria-hidden="true"><i></i><b></b></div>
+            <h3 data-i18n="season_card1_title">A change of atmosphere</h3>
+            <p data-i18n="season_card1_desc">A restrained winter layer across the site, with a choice between snowfall and a clear, quieter scene.</p>
+          </article>
+          <article class="winter-card reveal">
+            <span class="winter-card-index">02</span>
+            <div class="winter-card-mark winter-mark-core" aria-hidden="true"><i></i><b></b></div>
+            <h3 data-i18n="season_card2_title">Foundation comes first</h3>
+            <p data-i18n="season_card2_desc">The current priority stays the same: make the offline game feel right before adding more layers.</p>
+          </article>
+          <article class="winter-card reveal">
+            <span class="winter-card-index">03</span>
+            <div class="winter-card-mark winter-mark-next" aria-hidden="true"><i></i><b></b></div>
+            <h3 data-i18n="season_card3_title">Room for what’s next</h3>
+            <p data-i18n="season_card3_desc">Seasonal events and online play remain part of the longer-term direction for Project 01.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2036,6 +2647,7 @@
             <li><button type="button" data-route="studio" data-i18n="nav_studio">Studio</button></li>
             <li><button type="button" data-route="games" data-i18n="nav_games">Project 01</button></li>
             <li><button type="button" data-route="news" data-i18n="nav_news">News</button></li>
+            <li><button type="button" data-route="season" data-i18n="nav_season">Winter</button></li>
             <li><button type="button" data-route="official" data-i18n="foot_official">Official Accounts !</button></li>
             <li><a href="privacy.html" data-i18n="foot_privacy">Privacy Policy</a></li>
           </ul>
@@ -2360,6 +2972,67 @@
       }
     };
 
+
+    Object.assign(i18n.en, {
+      nav_season: "Winter",
+      season_eyebrow: "Seasonal edition · Winter 2026—27",
+      season_heading: "A quieter season.<br /><span>A new beginning.</span>",
+      season_intro: "A little more atmosphere across the Yard. The winter edition gives the studio a different feel while the work on Project 01 continues.",
+      season_art_label: "THE YARD · WINTER EDITION",
+      season_art_year: "2026 / 27",
+      season_feature_kicker: "A seasonal atmosphere",
+      season_feature_state: "Website edition · Live",
+      season_feature_title: "Winter, built into the details.",
+      season_feature_desc: "The snowfall, colder tones, and quiet winter landscape are part of this site’s seasonal look. Project 01 remains focused on its offline foundation; in-game seasonal events are a future step, not a live feature yet.",
+      season_cta: "See what we’re building",
+      season_card1_title: "A change of atmosphere",
+      season_card1_desc: "A restrained winter layer across the site, with a choice between snowfall and a clear, quieter scene.",
+      season_card2_title: "Foundation comes first",
+      season_card2_desc: "The current priority stays the same: make the offline game feel right before adding more layers.",
+      season_card3_title: "Room for what’s next",
+      season_card3_desc: "Seasonal events and online play remain part of the longer-term direction for Project 01."
+    });
+
+    Object.assign(i18n.de, {
+      nav_season: "Winter",
+      season_eyebrow: "Saisonale Ausgabe · Winter 2026—27",
+      season_heading: "Eine ruhigere Zeit.<br /><span>Ein neuer Anfang.</span>",
+      season_intro: "Ein wenig mehr Atmosphäre im Yard. Die Winterausgabe gibt dem Studio einen anderen Charakter, während die Arbeit an Project 01 weitergeht.",
+      season_art_label: "THE YARD · WINTERAUSGABE",
+      season_art_year: "2026 / 27",
+      season_feature_kicker: "Saisonale Atmosphäre",
+      season_feature_state: "Website-Ausgabe · Aktiv",
+      season_feature_title: "Winter steckt in den Details.",
+      season_feature_desc: "Schneefall, kühlere Farben und eine stille Winterlandschaft prägen den saisonalen Look dieser Website. Project 01 konzentriert sich weiterhin auf das Offline-Fundament; saisonale In-Game-Events sind ein späterer Schritt und noch nicht verfügbar.",
+      season_cta: "Unser aktuelles Projekt ansehen",
+      season_card1_title: "Eine andere Atmosphäre",
+      season_card1_desc: "Eine dezente Winterebene für die Website – mit der Wahl zwischen Schneefall und einer klaren, ruhigeren Ansicht.",
+      season_card2_title: "Das Fundament zuerst",
+      season_card2_desc: "Die aktuelle Priorität bleibt unverändert: Das Offline-Spielgefühl muss stimmen, bevor weitere Ebenen hinzukommen.",
+      season_card3_title: "Platz für das, was kommt",
+      season_card3_desc: "Saisonale Events und Online-Spiel bleiben Teil der langfristigen Ausrichtung von Project 01."
+    });
+
+    Object.assign(i18n.uk, {
+      nav_season: "Зима",
+      season_eyebrow: "Сезонне видання · Зима 2026—27",
+      season_heading: "Трохи спокійніша пора.<br /><span>Новий початок.</span>",
+      season_intro: "Трохи більше атмосфери по всьому Yard. Зимове оформлення додає студії нового настрою, поки робота над Project 01 триває.",
+      season_art_label: "THE YARD · ЗИМОВЕ ВИДАННЯ",
+      season_art_year: "2026 / 27",
+      season_feature_kicker: "Сезонна атмосфера",
+      season_feature_state: "Зимова версія сайту · Активна",
+      season_feature_title: "Зима — у дрібницях.",
+      season_feature_desc: "Сніг, холодніші відтінки й спокійний зимовий пейзаж — частина сезонного вигляду цього сайту. Project 01 поки зосереджений на офлайн-основі; зимові ігрові події — майбутній етап, а не вже доступна функція.",
+      season_cta: "Подивитися, що ми створюємо",
+      season_card1_title: "Інша атмосфера",
+      season_card1_desc: "Стримане зимове оформлення сайту з можливістю обрати снігопад або чистішу, спокійнішу сцену.",
+      season_card2_title: "Спочатку — основа",
+      season_card2_desc: "Головний пріоритет незмінний: спершу потрібно довести до ладу офлайн-геймплей.",
+      season_card3_title: "Місце для майбутнього",
+      season_card3_desc: "Сезонні події та онлайн-гра залишаються частиною довгострокового плану Project 01."
+    });
+
     let currentLang = "en";
     let currentView = "studio";
     let currentPhase = 0;
@@ -2376,6 +3049,8 @@
       const label = document.getElementById("seasonLabel");
       if (!btn || !label) return;
       btn.setAttribute("data-season", seasonMode);
+      btn.setAttribute("aria-pressed", String(seasonMode === "winter"));
+      document.body.dataset.season = seasonMode;
       label.textContent = seasonMode === "winter" ? i18n[currentLang].atm_winter : i18n[currentLang].atm_clear;
     }
 
@@ -2467,7 +3142,7 @@
       officialView.classList.remove("active");
       studioView.classList.add("active");
 
-      const sectionId = (route === "games" || route === "news" || route === "studio") ? route : "home";
+      const sectionId = (route === "games" || route === "news" || route === "studio" || route === "season") ? route : "home";
       updateNavActive(sectionId === "home" ? "studio" : sectionId);
 
       if (opts.updateHash !== false) {
@@ -2502,7 +3177,7 @@
     function syncFromHash(initial) {
       const h = (location.hash || "").replace("#", "");
       if (h === "official") navigateTo("official", { updateHash: false, instant: initial });
-      else if (h === "games" || h === "news" || h === "studio") navigateTo(h, { updateHash: false, instant: initial });
+      else if (h === "games" || h === "news" || h === "studio" || h === "season") navigateTo(h, { updateHash: false, instant: initial });
       else navigateTo("home", { updateHash: false, instant: initial });
     }
     window.addEventListener("hashchange", () => syncFromHash(false));
@@ -2511,6 +3186,9 @@
     // Scroll header state
     function onScroll() {
       siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      document.documentElement.style.setProperty("--scroll-progress", `${Math.min(100, Math.max(0, progress)).toFixed(2)}%`);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
