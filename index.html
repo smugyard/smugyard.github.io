@@ -427,9 +427,60 @@
       color: var(--muted);
     }
 
+    /* Subtle New Year 2027 note */
+    .holiday-note {
+      margin-top: 18px;
+      padding: 13px 15px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      border-left: 2px solid rgba(214, 50, 32, 0.62);
+      background: linear-gradient(135deg, rgba(214, 50, 32, 0.055) 0%, rgba(244, 243, 239, 0.025) 55%, rgba(8, 8, 10, 0.45) 100%);
+    }
+
+    .holiday-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .holiday-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 8px rgba(214, 50, 32, 0.72);
+      flex-shrink: 0;
+    }
+
+    .holiday-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--stone-soft);
+    }
+
+    .holiday-body {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 0.84rem;
+      line-height: 1.54;
+      color: var(--stone-soft);
+    }
+
+    .holiday-sign {
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+      letter-spacing: 0.01em;
+    }
+
     /* Compact 3-cell facts strip */
     .meta-grid {
-      margin-top: 22px;
+      margin-top: 18px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1px;
@@ -826,6 +877,14 @@
         right: 18px;
       }
 
+      .holiday-note {
+        padding: 12px 13px 11px;
+      }
+
+      .holiday-body {
+        font-size: 0.82rem;
+      }
+
       .meta-grid {
         grid-template-columns: 1fr;
       }
@@ -936,6 +995,15 @@
             <h1 class="title">SmugYard<span class="title-dot">.</span></h1>
             <p class="slogan">Small games. Sharp feel.</p>
             <p class="lead" data-i18n="lead">We are updating the site and quietly working on our first project. This compact page stays live while improvements are underway.</p>
+
+            <div class="holiday-note" role="note" aria-label="New Year 2027">
+              <div class="holiday-head">
+                <span class="holiday-dot" aria-hidden="true"></span>
+                <span class="holiday-kicker" data-i18n="holiday_kicker">Happy New Year · 2027</span>
+              </div>
+              <p class="holiday-body" data-i18n="holiday_body">Despite all the work underway, we wish you happy holidays and a great start to 2027. We’re constantly working to improve everything and putting all our free time into it.</p>
+              <p class="holiday-sign" data-i18n="holiday_sign">With love, the SmugYard team.</p>
+            </div>
 
             <div class="meta-grid">
               <div class="meta-cell">
@@ -1109,6 +1177,9 @@
           snow_off: "Snow: Off",
           status_badge: "Site update · Work in progress",
           lead: "We are updating the site and quietly working on our first project. This compact page stays live while improvements are underway.",
+          holiday_kicker: "Happy New Year · 2027",
+          holiday_body: "Despite all the work underway, we wish you happy holidays and a great start to 2027. We’re constantly working to improve everything and putting all our free time into it.",
+          holiday_sign: "With love, the SmugYard team.",
           meta_status_l: "Status",
           meta_status_v: "In progress",
           meta_focus_l: "Focus",
@@ -1143,6 +1214,9 @@
           snow_off: "Schnee: Aus",
           status_badge: "Website-Update · In Arbeit",
           lead: "Wir überarbeiten die Website und arbeiten am ersten Projekt. Diese kompakte Seite bleibt online, während die Änderungen laufen.",
+          holiday_kicker: "Frohes neues Jahr · 2027",
+          holiday_body: "Trotz aller laufenden Arbeiten wünschen wir euch schöne Feiertage und einen großartigen Start ins Jahr 2027. Wir arbeiten ständig daran, alles zu verbessern, und stecken all unsere freie Zeit hinein.",
+          holiday_sign: "Mit Liebe, das SmugYard-Team.",
           meta_status_l: "Status",
           meta_status_v: "In Arbeit",
           meta_focus_l: "Fokus",
@@ -1177,6 +1251,9 @@
           snow_off: "Сніг: Вимк.",
           status_badge: "Оновлення сайту · Ведуться роботи",
           lead: "Ми оновлюємо сайт і працюємо над першим проєктом. Поки тривають роботи, ця компактна сторінка тримає все головне в одному місці.",
+          holiday_kicker: "З Новим роком · 2027",
+          holiday_body: "Попри всі оновлення, щиро вітаємо вас зі святами та бажаємо гарного початку 2027 року. Ми постійно працюємо над покращенням усього і вкладаємо в це весь свій вільний час.",
+          holiday_sign: "З любов’ю, команда SmugYard.",
           meta_status_l: "Статус",
           meta_status_v: "У розробці",
           meta_focus_l: "Фокус",
